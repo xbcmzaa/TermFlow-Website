@@ -39,9 +39,16 @@ RDP and VNC slots must stay empty until real-device acceptance is complete.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages using the official Pages actions.
-The Astro config sets `base: '/TermFlow-Website'`, so internal links and assets resolve correctly under the
-project subpath. `public/.nojekyll` keeps the `_astro` asset directory intact.
+Live at **https://xbcmzaa.github.io/TermFlow-Website/**.
+
+Current publishing path: `dist/` is pushed to the `gh-pages` branch and GitHub Pages serves it
+(Source = branch `gh-pages`, `/`). `public/.nojekyll` keeps the `_astro` asset directory intact.
+
+The Actions workflow is kept at `.github/deploy.yml.disabled` because the deployment token does not
+have `Workflows: write`; pushing any file under `.github/workflows/` is rejected. Once that permission
+is granted, move it back to `.github/workflows/deploy.yml` and switch Pages Source to GitHub Actions.
+
+See `docs/TF_WEBSITE_01_DEPLOYMENT.md` for the exact release commands.
 
 ## Content rules
 

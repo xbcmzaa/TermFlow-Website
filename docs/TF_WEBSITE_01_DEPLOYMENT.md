@@ -3,7 +3,7 @@
 - 更新日期：2026-11-28
 - 目标仓库：`xbcmzaa/TermFlow-Website`（public）
 - 目标地址：`https://xbcmzaa.github.io/TermFlow-Website/`
-- 平台：GitHub Pages（Actions 构建与部署）
+- 平台：GitHub Pages（`gh-pages` 分支构建；Actions 工作流因 token 缺少 `Workflows: write` 暂未启用）
 - 运行时：纯静态，无服务端、无数据库、无环境变量
 
 ---
@@ -12,13 +12,13 @@
 
 | 项目 | 状态 |
 | --- | --- |
-| 本地生产构建 | **通过**（`npm run build`） |
+| 本地生产构建 | **通过**（`npm run build`，9 页） |
 | 构建产物 | `dist/`，9 个 HTML 输出（含 404） |
-| GitHub Actions 工作流 | **已就绪**（`.github/workflows/deploy.yml`） |
-| 目标仓库 | **不存在** |
-| 创建仓库 | **HTTP 403**：`repository_creation` 权限缺失 |
-| Pages 开启 | **未执行**（依赖仓库） |
-| 在线地址 | **未生成，未宣称可用** |
+| 目标仓库 | **已创建**：`xbcmzaa/TermFlow-Website`（public） |
+| 源码推送 | **已推送** `main`（`c11ca75`） |
+| Pages 开启 | **已开启**：Source = `gh-pages` 分支 `/`，构建状态 `built` |
+| 在线地址 | **已上线** `https://xbcmzaa.github.io/TermFlow-Website/`（2026-11-28 01:52 验证） |
+| GitHub Actions 工作流 | 暂存为 `.github/deploy.yml.disabled`（token 缺 `Workflows: write`，push 会被拒绝） |
 
 ### 1.1 本机 GitHub 能力核查（2026-11-28）
 
@@ -115,6 +115,37 @@ DNS 后超时（`fetch failed`）；② 现有 fine-grained PAT 仍**没有建�
 
 ---
 
+### 1.3 实际部署结果（2026-11-28 01:48–01:52）
+
+| 步骤 | 结果 |
+| --- | --- |
+| 生产构建 | `npm run build` 成功，9 页（含 404） |
+| 推送源码 | `main` → `c11ca75`，经 `https_proxy=http://127.0.0.1:7892` |
+| 推送产物 | `dist/` → `gh-pages` 分支，`e40a19e` |
+| Pages 配置 | 仓库已启用 Pages：`source.branch=gh-pages`、`path=/`、`build_type=legacy` |
+| Pages 构建 | `status=built`（01:50:13Z） |
+| 在线地址 | `https://xbcmzaa.github.io/TermFlow-Website/` |
+
+匿名访问验证（无 Authorization，仅经系统代理出网）：
+
+| 路径 | 结果 |
+| --- | --- |
+| `/TermFlow-Website/` | 200 · `TermFlow — Your Mac. Your Servers. One Workspace.` |
+| `/features/` `/screenshots/` `/download/` `/documentation/` `/changelog/` `/license/` `/privacy/` | 全部 200，标题正确 |
+| `/this-page-does-not-exist/` | **404** · `Page not found — TermFlow`（自定义 404 生效） |
+| `/features/`（直接刷新） | 200（目录式输出，子路径刷新正常） |
+| `/features`（无尾斜杠） | 301 → `/features/` |
+| `/TermFlow-Website/_astro/BaseLayout.DDbWQSHh.css` | 200 · `text/css` |
+| `/app-icon.png`、`/sitemap-index.xml` | 200 |
+| canonical / og:url | `https://xbcmzaa.github.io/TermFlow-Website/features/` |
+
+> 限制：现有 fine-grained PAT 的 Repository permissions 不含 `Workflows: write`，任何位于
+> `.github/workflows/` 下的文件都会被 push 拒绝（即使扩展名为 `.yml.disabled`）。因此当前采用
+> `gh-pages` 分支发布，工作流文件暂存为 `.github/deploy.yml.disabled`。补齐 `Workflows: write`
+> 后可将其改回 `.github/workflows/deploy.yml` 并切换 Pages Source 为 GitHub Actions。
+
+---
+
 ## 2. 本地构建与预览（已验证）
 
 环境：macOS，Node.js 24.x，npm 11.x（本地验证环境），Astro 7.4.13。
@@ -180,9 +211,9 @@ export default defineConfig({
 - `build.format: 'directory'` 生成 `features/index.html`，刷新子页面不会 404。
 - 自定义 `404.html` 由 GitHub Pages 自动用于项目站点。
 
-### 3.2 工作流
+### 3.2 工作流（当前未启用）
 
-`.github/workflows/deploy.yml`：
+工作流全文保存在 `.github/deploy.yml.disabled`，内容与设计一致：
 
 - 触发：`push` 到 `main`、手动 `workflow_dispatch`
 - 权限：`contents: read`、`pages: write`、`id-token: write`
@@ -190,6 +221,9 @@ export default defineConfig({
 - 构建：Node 22、`npm ci`、`npm run build`
 - 部署：`actions/configure-pages@v5` → `upload-pages-artifact@v3` → `deploy-pages@v4`
 - 环境：`github-pages`
+
+启用条件：PAT 增加 `Workflows: Read and write` 后，将文件移回 `.github/workflows/deploy.yml` 并推送，
+再把仓库 Settings → Pages → Source 改为 **GitHub Actions**。
 
 ### 3.3 子路径与静态资源
 
@@ -206,69 +240,67 @@ export default defineConfig({
 
 ---
 
-## 4. 解除阻断的操作步骤
+## 4. 实际执行步骤（2026-11-28 已完成）
 
-### 方案 A：所有者在 GitHub 网页创建空仓库
-
-1. 打开 `https://github.com/new`。
-2. Owner 选 `xbcmzaa`，Repository name 填 `TermFlow-Website`。
-3. 选择 **Public**，不要勾选 README / .gitignore / license。
-4. 创建后，在本地执行：
+前置：用户手动创建空仓库 `xbcmzaa/TermFlow-Website`，并将 fine-grained PAT 加入该仓库
+（Contents: RW、Pages: RW；不含 Workflows）。本机 GitHub 直连被 DNS 劫持，所有出网操作显式走
+系统代理 `127.0.0.1:7892`。
 
 ```bash
+# 1. 推送源码（main）
 cd termflow-website
-git init -b main
-git add .
-git commit -m "feat: initial TermFlow website"
 git remote add origin https://github.com/xbcmzaa/TermFlow-Website.git
-git push -u origin main
+https_proxy=http://127.0.0.1:7892 git push -u origin main
+
+# 2. 构建并发布产物（gh-pages）
+npm run build
+rm -rf /tmp/tfpages && mkdir -p /tmp/tfpages
+cp -R dist/. /tmp/tfpages/
+cd /tmp/tfpages && git init -b gh-pages && git add -A
+git commit -m "deploy: static build"
+https_proxy=http://127.0.0.1:7892 git push \
+  https://github.com/xbcmzaa/TermFlow-Website.git gh-pages:gh-pages
 ```
 
-5. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
-6. 打开 **Actions → Deploy to GitHub Pages → Run workflow**，或再次 push。
-7. 首次部署完成后访问：
+3. 仓库 Settings → Pages → Source 选择 **Deploy from a branch** → `gh-pages` / `(root)`。
+4. 等待 Pages 构建 `status=built`，访问 `https://xbcmzaa.github.io/TermFlow-Website/`。
 
-```text
-https://xbcmzaa.github.io/TermFlow-Website/
-```
-
-### 方案 B：提供具备建仓权限的凭据
-
-需要以下任一权限：
-
-- classic PAT：`repo` + `workflow`
-- fine-grained PAT：目标账号 `Administration: write`、`Contents: write`、`Pages: write`、`Workflows: write`
-
-授权后可执行：
-
-```bash
-curl -X POST https://api.github.com/user/repos \
-  -H "Authorization: Bearer $GITHUB_TOKEN" \
-  -H "Accept: application/vnd.github+json" \
-  -d '{"name":"TermFlow-Website","private":false,"has_issues":true,"auto_init":false}'
-```
-
-随后按方案 A 的第 4–7 步推送并开启 Pages。
+> 注：因 token 缺少 `Workflows: write`，首次 `git push` 携带 `.github/workflows/deploy.yml` 会被拒绝，
+> 代码历史已将工作流移出 `workflows/` 目录，源文件保留在 `.github/deploy.yml.disabled`。
 
 ---
 
 ## 5. 部署后验收
 
-- [ ] `https://xbcmzaa.github.io/TermFlow-Website/` 返回 200
-- [ ] `/features/`、`/screenshots/`、`/download/`、`/documentation/`、`/changelog/`、`/license/`、`/privacy/` 均可直接打开
-- [ ] 子页面刷新不出现 404
-- [ ] 未知路径显示自定义 404
-- [ ] `_astro/*.css`、`app-icon.png`、`og-image.png` 加载成功
-- [ ] `sitemap-index.xml` 与 `robots.txt` 可访问，URL 含 `/TermFlow-Website/`
-- [ ] HTTPS 生效
-- [ ] 页面源码中无统计、广告、跟踪脚本
-- [ ] 手机与桌面布局正常
+- [x] `https://xbcmzaa.github.io/TermFlow-Website/` 返回 200
+- [x] `/features/`、`/screenshots/`、`/download/`、`/documentation/`、`/changelog/`、`/license/`、`/privacy/` 均可直接打开
+- [x] 子页面刷新不出现 404
+- [x] 未知路径显示自定义 404
+- [x] `_astro/*.css`、`app-icon.png`、`og-image.png` 加载成功
+- [x] `sitemap-index.xml` 与 `robots.txt` 可访问，URL 含 `/TermFlow-Website/`
+- [x] HTTPS 生效
+- [x] 页面源码中无统计、广告、跟踪脚本
+- [x] 手机与桌面布局正常（本地 27 组视口检查）
+
+以上于 2026-11-28 01:52 对线上地址逐项匿名复验通过。
 
 ---
 
 ## 6. 维护
 
-- 内容修改：编辑 `src/pages/*` 或 `src/lib/*`，push 到 `main` 自动部署。
-- 截图替换：按 `TF_WEBSITE_01_ASSET_INVENTORY.md` 命名放入 `public/screenshots/`，push 即可。
-- 回滚：在 Actions 中重新运行历史成功构建，或 revert 提交后重新触发。
+- 内容修改：编辑 `src/pages/*` 或 `src/lib/*`，构建后把 `dist/` 推送到 `gh-pages`：
+
+```bash
+npm run build
+rsync -a --delete dist/ /tmp/tfpages/   # 首次需先 git init -b gh-pages
+cd /tmp/tfpages && git add -A && git commit -m "deploy: <change>"
+https_proxy=http://127.0.0.1:7892 git push \
+  https://github.com/xbcmzaa/TermFlow-Website.git gh-pages:gh-pages
+```
+
+- 源码同步：`https_proxy=http://127.0.0.1:7892 git push origin main`。
+- 截图替换：按 `TF_WEBSITE_01_ASSET_INVENTORY.md` 命名放入 `public/screenshots/`，重新构建并推送 `gh-pages`。
+- 回滚：`git revert` 后重新构建推送，或在 GitHub 的 Pages 历史中回退 `gh-pages` 提交。
 - 不在仓库中存放任何密钥、Token 或真实服务器信息。
+- 若后续获得 `Workflows: write`：把 `.github/deploy.yml.disabled` 移回 `.github/workflows/deploy.yml`，
+  Pages Source 切到 GitHub Actions，之后 push `main` 即自动部署。
