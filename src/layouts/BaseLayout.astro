@@ -13,7 +13,7 @@ import '../styles/global.css';
 const { title, description = SITE.description, image = '/og-image.png', noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const pageTitle = title ? `${title} — TermFlow` : SITE.title;
-const canonicalPath = Astro.url.pathname.endsWith('/404.html') ? withBase('/', base) : Astro.url.pathname;
+const canonicalPath = Astro.url.pathname.includes('404') ? withBase('/', base) : Astro.url.pathname;
 const canonical = new URL(canonicalPath, Astro.site ?? 'https://xbcmzaa.github.io').href;
 const ogImage = new URL(withBase(image, base), Astro.site ?? 'https://xbcmzaa.github.io').href;
 

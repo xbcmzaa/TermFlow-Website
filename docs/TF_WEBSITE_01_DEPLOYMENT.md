@@ -13,7 +13,7 @@
 | 项目 | 状态 |
 | --- | --- |
 | 本地生产构建 | **通过**（`npm run build`） |
-| 构建产物 | `dist/`，10 个 HTML 输出（含 404） |
+| 构建产物 | `dist/`，9 个 HTML 输出（含 404） |
 | GitHub Actions 工作流 | **已就绪**（`.github/workflows/deploy.yml`） |
 | 目标仓库 | **不存在** |
 | 创建仓库 | **HTTP 403**：当前凭据无建仓权限 |
@@ -27,7 +27,7 @@
 
 ## 2. 本地构建与预览（已验证）
 
-环境：macOS，Node.js 24.x，npm 11.x，Astro 7.4.13。
+环境：macOS，Node.js 24.x，npm 11.x（本地验证环境），Astro 7.4.13。
 
 ```bash
 cd termflow-website

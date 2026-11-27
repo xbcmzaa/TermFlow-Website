@@ -32,9 +32,9 @@
 ### 2.1 仓库状态
 
 - 当前 HEAD：`52536c0 chore(release): 版本号升至 0.40.1`
-- 工作区存在未提交变更（约 33 个修改、7 个删除、若干未跟踪文件），属于 TermFlow 自身的发布准备工作；官网项目未触碰这些文件。
+- 工作区存在未提交变更，属于 TermFlow 自身的发布准备工作；官网项目未触碰这些文件。
 - 应用 bundle 版本：`CFBundleShortVersionString = 0.40.1`
-- 本地 DMG：`build/TermFlow-0.40.1-macOS.dmg`，约 44 MB，仅本地验证用途。
+- 本地 DMG：`build/TermFlow-0.40.1-macOS.dmg`，约 42 MB，仅本地验证用途。
 
 ### 2.2 发布判定
 
