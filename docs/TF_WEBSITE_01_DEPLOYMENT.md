@@ -30,10 +30,27 @@
 | 创建仓库 API | `POST /user/repos` → 403 `Resource not accessible by personal access token` | 缺 `repository_creation: write`（响应头 `x-accepted-github-permissions: administration=write; repository_creation=write`） |
 | GitHub 插件 | 已安装 `trae-remote-official:github 0.1.2` | 连接器 MCP 状态 `stopped`、`hasTools=false`，日志报 `Unauthorized`；无 GitHub MCP 工具暴露 |
 | GitHub connector Token | 仅日志中为掩码 `ghu_...` | 不可用，不能导出或复用 |
+| 本机到 GitHub 的网络出口 | `api.github.com` → TCP `Connection refused`；`github.com` → 15s 超时 | 当前 shell 无法直连 GitHub（检测到 aTrust 零信任客户端在运行） |
 
 > 阻断原因：现有 fine-grained PAT 仅对 `xbcmzaa/TermFlow` 有仓库级权限，缺少账号级
 > “Repository creation” 权限；GitHub 插件连接器 OAuth 已失效（Unauthorized），MCP 未启动。
 > 没有任何一条本机凭据可以在不改变权限的情况下创建 `xbcmzaa/TermFlow-Website`。
+
+#### 1.1b 重新授权后的复查（2026-11-28 01:35–01:38）
+
+用户在 Trae 中重新授权 GitHub 插件后，复查结果**仍未恢复**：
+
+| 检查项 | 结果 |
+| --- | --- |
+| OAuth 流程 | 日志出现 `connector/oauth/start`（01:35:45），随后 `ListConnectorConnections` 多次 `status=success` |
+| 插件 MCP 重启 | `[MarketplacePluginMcp] restart plugin MCP skipped: no matched plugin MCP`（01:35:51.978，`reason:"connect"`） |
+| 扩展状态 | `[getAllAgentExtensions] filtered out: ...github.github, hasTools=false, status=stopped`（01:37:58，为当前最新记录） |
+| `get_me` 调用 | `6002 ... Tool get_me not found in mcp server mcp.config.plugin.global.trae-remote-official:github.github` |
+| `create_repository` 调用 | `6002 ... Tool create_repository not found in mcp server ...` |
+| 历史 MCP 启动失败 | 2026-11-26 15:34:27 `MCPClient#onError streamable Unauthorized`；同刻 `McpService resolve plugin connector config failed` |
+
+结论：OAuth 授权动作已发生，但插件 MCP 没有重新注册/启动，工具仍为空；且本机当前无法直连
+`api.github.com`，即使拿到 token 也无法从 shell 完成建仓。
 
 ### 1.2 解除阻断所需的最小授权
 
@@ -52,6 +69,8 @@
 **方案 C：修复 GitHub 插件连接器**
 
 - 在 Trae 的 GitHub 插件/连接器中重新授权，确保 connector token 未过期且具备仓库读写权限；
+- 仅重连插件不会重启 MCP（日志 `restart plugin MCP skipped`），需**完全退出并重启 Trae CN**，让插件 MCP 重新注册；
+- 同时确认网络可访问 `api.githubcopilot.com` / `api.github.com`（当前本机被拒绝）；
 - 若连接器恢复，可使用其 `create_repository` / `push_files` 工具；Pages 仍需在仓库 Settings 中开启。
 
 > 以上任一方案完成后，无需修改站点代码：按第 4 节推送并开启 Pages 即可。
