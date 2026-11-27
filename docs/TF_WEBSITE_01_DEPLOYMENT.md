@@ -16,12 +16,45 @@
 | 构建产物 | `dist/`，9 个 HTML 输出（含 404） |
 | GitHub Actions 工作流 | **已就绪**（`.github/workflows/deploy.yml`） |
 | 目标仓库 | **不存在** |
-| 创建仓库 | **HTTP 403**：当前凭据无建仓权限 |
+| 创建仓库 | **HTTP 403**：`repository_creation` 权限缺失 |
 | Pages 开启 | **未执行**（依赖仓库） |
 | 在线地址 | **未生成，未宣称可用** |
 
-> 阻断原因：本机 GitHub 凭据只能访问既有仓库，不能创建 `xbcmzaa/TermFlow-Website`；`gh` CLI 未安装。
-> 按任务书要求，先交付可本地构建预览的完整站点，并明确报告阻断点，不虚构在线地址。
+### 1.1 本机 GitHub 能力核查（2026-11-28）
+
+| 能力 | 状态 | 结论 |
+| --- | --- | --- |
+| `gh` CLI | 未安装；`~/.config/gh` 不存在 | 无 gh 会话，`gh auth status` 不可用 |
+| 环境变量 Token | `GH_TOKEN` / `GITHUB_TOKEN` 均未设置 | 无可用 token |
+| git 凭据（osxkeychain） | 用户名 `xbcmzaa`，**fine-grained PAT**（`github_pat_`） | 可读/可写 `xbcmzaa/TermFlow`（admin/push=true），但无账号级建仓权限 |
+| 创建仓库 API | `POST /user/repos` → 403 `Resource not accessible by personal access token` | 缺 `repository_creation: write`（响应头 `x-accepted-github-permissions: administration=write; repository_creation=write`） |
+| GitHub 插件 | 已安装 `trae-remote-official:github 0.1.2` | 连接器 MCP 状态 `stopped`、`hasTools=false`，日志报 `Unauthorized`；无 GitHub MCP 工具暴露 |
+| GitHub connector Token | 仅日志中为掩码 `ghu_...` | 不可用，不能导出或复用 |
+
+> 阻断原因：现有 fine-grained PAT 仅对 `xbcmzaa/TermFlow` 有仓库级权限，缺少账号级
+> “Repository creation” 权限；GitHub 插件连接器 OAuth 已失效（Unauthorized），MCP 未启动。
+> 没有任何一条本机凭据可以在不改变权限的情况下创建 `xbcmzaa/TermFlow-Website`。
+
+### 1.2 解除阻断所需的最小授权
+
+**方案 A（最简单）：新建 classic PAT**
+
+- Scopes：`repo` + `workflow`
+- 用途：创建仓库、推送源码（含 `.github/workflows`）、开启 Pages。
+
+**方案 B：扩展现有 fine-grained PAT**
+
+- Account permissions：`Repository creation: Read and write`
+- Repository permissions：`Contents: Read and write`、`Workflows: Read and write`、`Pages: Read and write`、`Metadata: Read`
+- Repository access：`All repositories`（或创建后把 `TermFlow-Website` 加入 token 范围）
+- 注意：现有 token 仅覆盖 `TermFlow`，需同时扩展仓库范围，否则建仓后仍无法 push。
+
+**方案 C：修复 GitHub 插件连接器**
+
+- 在 Trae 的 GitHub 插件/连接器中重新授权，确保 connector token 未过期且具备仓库读写权限；
+- 若连接器恢复，可使用其 `create_repository` / `push_files` 工具；Pages 仍需在仓库 Settings 中开启。
+
+> 以上任一方案完成后，无需修改站点代码：按第 4 节推送并开启 Pages 即可。
 
 ---
 

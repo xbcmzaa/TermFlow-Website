@@ -153,7 +153,8 @@ Playwright（Chrome）检查 9 页面 × 3 视口 = 27 组：
 
 | ID | 阻断 | 证据 | 解除方式 |
 | --- | --- | --- | --- |
-| B-1 | 无法创建 `xbcmzaa/TermFlow-Website` | `POST /user/repos` → 403；`git ls-remote` → Repository not found | 所有者建空仓库，或提供具备建仓权限的 token |
+| B-1 | 无法创建 `xbcmzaa/TermFlow-Website` | fine-grained PAT 缺少 `repository_creation: write`；`POST /user/repos` → 403；`git ls-remote` → Repository not found | 新建 classic PAT（`repo` + `workflow`），或扩展 fine-grained PAT 的 Repository creation / Contents / Workflows / Pages 权限 |
+| B-1b | GitHub 插件连接器不可用 | MCP `status=stopped`、`hasTools=false`、OAuth `Unauthorized` | 在 Trae 中重新连接 GitHub 插件并授权 |
 | B-2 | 无法开启 Pages | 依赖 B-1 | 建仓后 Settings → Pages → GitHub Actions |
 | B-3 | 无在线地址 | 未部署 | 修复 B-1/B-2 后，Actions 自动生成 |
 
