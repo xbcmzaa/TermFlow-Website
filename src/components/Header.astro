@@ -1,0 +1,36 @@
+---
+import { NAV, SITE, withBase } from '../lib/site';
+const base = import.meta.env.BASE_URL;
+const pathname = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={withBase('/', base)} aria-label="TermFlow home">
+      <img src={withBase('/app-icon.png', base)} alt="" width="28" height="28" />
+      <span>Term<span class="flow">Flow</span></span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation" data-nav-toggle>
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+      {
+        NAV.map((item) => {
+          const href = withBase(item.path, base);
+          const current = pathname === href || (item.path !== '/' && pathname.startsWith(href));
+          return (
+            <a href={href} aria-current={current ? 'page' : undefined}>
+              {item.label}
+            </a>
+          );
+        })
+      }
+      <a class="nav-github" href={SITE.github} target="_blank" rel="noopener noreferrer">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</header>

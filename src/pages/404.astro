@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/site';
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title="Page not found" description="The requested TermFlow page could not be found." noindex={true}>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1>This page is not here.</h1>
+      <p class="lead">
+        The link may be outdated, or the page may have moved. The rest of the site is still one click away.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={withBase('/', base)}>Back to home</a>
+        <a class="btn btn-secondary" href={withBase('/documentation/', base)}>Documentation</a>
+        <a class="btn btn-secondary" href={withBase('/screenshots/', base)}>Screenshots</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

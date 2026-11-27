@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Screenshot from '../components/Screenshot.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, withBase } from '../lib/site';
+
+const base = import.meta.env.BASE_URL;
+
+const capabilities = [
+  {
+    icon: 'terminal',
+    title: 'SSH Terminal',
+    text: 'Multiple sessions, tabs, split views, broadcast input and a workspace that keeps related terminals together.',
+    shot: 'feature-ssh',
+    badge: 'Verified locally',
+    badgeClass: 'badge--verified',
+  },
+  {
+    icon: 'files',
+    title: 'SFTP File Management',
+    text: 'Dual-pane browsing, file operations, previews and a transfer center with progress and recovery.',
+    shot: 'feature-sftp',
+    badge: 'Verified locally',
+    badgeClass: 'badge--verified',
+  },
+  {
+    icon: 'desktop',
+    title: 'RDP Remote Desktop',
+    text: 'A native Metal-rendered RDP client with authentication, keyboard mapping and text clipboard.',
+    shot: 'feature-rdp',
+    badge: 'Real-device acceptance ongoing',
+    badgeClass: 'badge--pending',
+  },
+  {
+    icon: 'screen',
+    title: 'VNC Remote Desktop',
+    text: 'Connect to supported RFB servers with dynamic resolution, multi-monitor mapping and file transfer.',
+    shot: 'feature-vnc',
+    badge: 'Real-server acceptance ongoing',
+    badgeClass: 'badge--pending',
+  },
+  {
+    icon: 'workspace',
+    title: 'Workspace',
+    text: 'Organize sessions and terminal views into a layout you can return to, without losing context.',
+    shot: 'feature-workspace',
+    badge: 'Verified locally',
+    badgeClass: 'badge--verified',
+  },
+  {
+    icon: 'ai',
+    title: 'AI Integration',
+    text: 'Connect external AI providers and choose read-only, manual approval or full access modes.',
+    shot: 'feature-ai',
+    badge: 'External provider required',
+    badgeClass: 'badge--planned',
+  },
+] as const;
+
+const principles = [
+  { title: 'Native macOS Experience', text: 'Built with SwiftUI and AppKit conventions instead of a wrapped web shell.' },
+  { title: 'Unified Remote Management', text: 'SSH, SFTP, RDP and VNC share one window, one session list and one workflow.' },
+  { title: 'Local Configuration', text: 'Sessions, keys and settings stay on your Mac. No account or cloud sync is required.' },
+  { title: 'Efficient File Transfer', text: 'Dual-pane SFTP, progress tracking, resume and conflict handling in one place.' },
+  { title: 'Flexible Workspace', text: 'Group sessions, split terminals and keep the layout that fits the task.' },
+];
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Native macOS remote management</p>
+        <h1>Your Mac. Your Servers. One Workspace.</h1>
+        <p class="lead">
+          A native macOS workspace for SSH, SFTP, RDP and VNC remote management. Keep sessions, files
+          and remote desktops organized in one place — without a browser tab or a second app.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={withBase('/download/', base)}>Download status <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href={SITE.github} target="_blank" rel="noopener noreferrer">
+            View source on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>macOS 15.0 or later</span>
+          <span>Apple Silicon build in preparation</span>
+          <span>No analytics or tracking scripts</span>
+        </div>
+      </div>
+
+      <div class="hero-shot">
+        <Screenshot id="hero-main-window" priority={true} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Core capabilities</p>
+        <h2>Everything you need to work on a remote machine.</h2>
+        <p>
+          TermFlow brings the everyday parts of remote work into one native window. Each module is
+          described with its real verification state — not a roadmap promise.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        {
+          capabilities.map((item) => (
+            <article class="card feature-card reveal">
+              <Screenshot id={item.shot} compact={true} caption={false} />
+              <div class="feature-card-body">
+                <span class="card-icon"><Icon name={item.icon} /></span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <span class={`badge ${item.badgeClass}`}>{item.badge}</span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Product principles</p>
+        <h2>Built for the Mac, not ported to it.</h2>
+        <p>
+          TermFlow is designed around macOS conventions and the way developers and operators actually
+          move between terminals, files and remote desktops.
+        </p>
+      </div>
+
+      <div class="principles">
+        {
+          principles.map((item) => (
+            <div class="principle">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Release status</p>
+        <h2>Honest about what is ready.</h2>
+        <p>
+          TermFlow is in public-release preparation. The source is available, but there is no public
+          installer yet. The table below reflects the current verification state of each module.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="status-table">
+          <thead>
+            <tr>
+              <th scope="col">Module</th>
+              <th scope="col">Status</th>
+              <th scope="col">What that means</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SSH</td>
+              <td><span class="badge badge--verified">Verified locally</span></td>
+              <td>Connection, authentication, multi-session, multi-view and broadcast are covered by local tests. Real production servers are still being validated.</td>
+            </tr>
+            <tr>
+              <td>SFTP</td>
+              <td><span class="badge badge--verified">Verified locally</span></td>
+              <td>Dual-pane browsing, file operations, transfer center, resume and conflict handling pass local tests.</td>
+            </tr>
+            <tr>
+              <td>RDP</td>
+              <td><span class="badge badge--pending">Acceptance ongoing</span></td>
+              <td>Native rendering, authentication, clipboard and Local→Remote transfer are implemented. Real Windows acceptance and some capabilities are not complete.</td>
+            </tr>
+            <tr>
+              <td>VNC</td>
+              <td><span class="badge badge--pending">Acceptance ongoing</span></td>
+              <td>RFB connection, authentication, frame decoding, dynamic resolution, multi-monitor and transfer are implemented. Real-server acceptance is ongoing.</td>
+            </tr>
+            <tr>
+              <td>Workspace</td>
+              <td><span class="badge badge--verified">Verified locally</span></td>
+              <td>Multi-session organization, multi-terminal views and workspace-scoped broadcast are covered by tests.</td>
+            </tr>
+            <tr>
+              <td>AI</td>
+              <td><span class="badge badge--planned">External provider required</span></td>
+              <td>External providers and permission modes are implemented and locally tested. No built-in local model is included; you supply your own API key.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="small muted" style="margin-top:16px">
+        “Verified locally” means automated or local integration coverage — not a claim of production
+        certification. See <a href={withBase('/features/', base)}>Features</a> for the full boundary of each module.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>Get TermFlow</h2>
+          <p>The first public release has not shipped yet. Follow the repository for release notes and build progress.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={withBase('/download/', base)}>Download status</a>
+          <a class="btn btn-secondary" href={withBase('/documentation/', base)}>Explore documentation</a>
+          <a class="btn btn-secondary" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

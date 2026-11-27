@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../lib/site';
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout
+  title="Download"
+  description="TermFlow download status: no public installer has been released yet. macOS requirements and installation steps for the first release."
+>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">Download</p>
+      <h1>Download TermFlow.</h1>
+      <p class="lead">
+        The first public build has not shipped. This page will switch from a status page to a real
+        download page only when a signed, notarized installer exists in the release record.
+      </p>
+    </div>
+  </header>
+
+  <section class="section section--tight section--flush">
+    <div class="container">
+      <div class="download-card">
+        <div class="download-main">
+          <span class="download-status">COMING SOON</span>
+          <h2>No public installer yet.</h2>
+          <p class="lead">
+            There is no downloadable build on this site. Development builds are not published here and
+            are not presented as a release. When the first public version is ready, the real version
+            number, file name and SHA-256 checksum will appear on this page.
+          </p>
+          <div class="download-actions">
+            <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
+              Watch GitHub Releases <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-secondary" href={withBase('/changelog/', base)}>Changelog</a>
+          </div>
+        </div>
+        <aside class="download-side" aria-label="Release facts">
+          <h3 style="margin-bottom:16px">Release facts</h3>
+          <dl class="meta-list">
+            <div>
+              <dt>Current public version</dt>
+              <dd>None</dd>
+            </div>
+            <div>
+              <dt>Installer</dt>
+              <dd>Not published</dd>
+            </div>
+            <div>
+              <dt>SHA-256</dt>
+              <dd>Not available</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>Apple Silicon planned</dd>
+            </div>
+            <div>
+              <dt>Minimum macOS</dt>
+              <dd>15.0</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <p class="eyebrow">System requirements</p>
+          <h2>What the app needs.</h2>
+          <p class="lead" style="margin-top:14px">
+            TermFlow is a native macOS application. It does not require a server-side component or an
+            account to run.
+          </p>
+          <div class="table-wrap" style="margin-top:24px">
+            <table class="status-table" style="min-width:0">
+              <tbody>
+                <tr>
+                  <td>Operating system</td>
+                  <td>macOS 15.0 (Sequoia) or later</td>
+                </tr>
+                <tr>
+                  <td>Architecture</td>
+                  <td>Apple Silicon (arm64) planned for the first release</td>
+                </tr>
+                <tr>
+                  <td>Intel (x86_64)</td>
+                  <td>No Intel build is available or verified</td>
+                </tr>
+                <tr>
+                  <td>Disk</td>
+                  <td>Final installed size will be listed with the release</td>
+                </tr>
+                <tr>
+                  <td>Network</td>
+                  <td>Required only for the remote connections you create</td>
+                </tr>
+                <tr>
+                  <td>Account</td>
+                  <td>None. Configuration is stored locally</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <p class="eyebrow">Installation</p>
+          <h2>How installation will work.</h2>
+          <p class="lead" style="margin-top:14px">
+            These steps apply to the first public DMG. They are documented now so the release has a
+            clear, verifiable procedure.
+          </p>
+          <ol class="feature-list" style="margin-top:24px">
+            <li>Download the DMG from the GitHub Releases entry linked on this page.</li>
+            <li>Compare the file’s SHA-256 with the checksum published in the same release.</li>
+            <li>Open the DMG and drag <strong>TermFlow</strong> into <code>/Applications</code>.</li>
+            <li>Launch TermFlow and confirm the macOS Gatekeeper prompt for a notarized app.</li>
+            <li>Create your first session with a host, port, username and authentication method.</li>
+          </ol>
+          <div class="callout callout--warn">
+            <strong>Do not install unsigned builds from third parties.</strong>
+            <span>
+              Only artifacts linked from the official GitHub Release should be treated as TermFlow
+              builds. This site will never host a mirror or a shortcut download.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="callout callout--info">
+        <strong>Why there is no download button</strong>
+        <span>
+          The first public build is still going through packaging and third-party license review.
+          Publishing a development build or an invented link would misrepresent the project’s state,
+          so the site stays in a Coming Soon state until a real release exists.
+        </span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

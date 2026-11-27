@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xbcmzaa.github.io/TermFlow-Website/sitemap-index.xml

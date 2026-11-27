@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/site';
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout
+  title="Privacy"
+  description="TermFlow website privacy: no analytics, no advertising, no tracking scripts, no cookies."
+>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">Privacy</p>
+      <h1>A static site with no tracking.</h1>
+      <p class="lead">
+        This website is a static site hosted on GitHub Pages. It does not include analytics, advertising,
+        tracking pixels or third-party scripts.
+      </p>
+    </div>
+  </header>
+
+  <section class="section section--tight section--flush">
+    <div class="container">
+      <div class="prose">
+        <h2>What the site collects</h2>
+        <p>
+          Nothing. There are no forms, accounts, cookies, local storage keys or client-side analytics.
+          The only script on the site handles the mobile navigation and the footer year.
+        </p>
+
+        <h2>Hosting</h2>
+        <p>
+          The site is served by GitHub Pages. GitHub may process standard request information such as IP
+          address, user agent and requested URL as part of operating the service. That processing is
+          governed by GitHub’s own policies, not by TermFlow.
+        </p>
+
+        <h2>External links</h2>
+        <p>
+          Links to GitHub open an external site. Once you leave this site, the destination’s privacy
+          policy applies. The site does not embed GitHub content or load third-party fonts or images.
+        </p>
+
+        <h2>The application</h2>
+        <p>
+          This policy covers the website only. The TermFlow application stores sessions, keys and
+          settings locally on your Mac and does not upload them automatically. The application’s
+          diagnostic logs also stay local unless you choose to share them.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions about this page can be raised through the
+          <a href="https://github.com/xbcmzaa/TermFlow/issues" target="_blank" rel="noopener noreferrer">issue tracker</a>.
+        </p>
+
+        <p class="small muted" style="margin-top:32px">Last updated: November 2026.</p>
+        <p><a href={withBase('/', base)}>← Back to home</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

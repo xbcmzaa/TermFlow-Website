@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Screenshot from '../components/Screenshot.astro';
+import { withBase } from '../lib/site';
+
+const base = import.meta.env.BASE_URL;
+
+const features = [
+  {
+    id: 'ssh',
+    icon: 'terminal',
+    eyebrow: 'SSH',
+    title: 'A terminal that keeps up with your sessions.',
+    lead: 'Connect with a password or a public key, keep sessions organized and work across several shells without losing your place.',
+    status: 'Verified locally',
+    badgeClass: 'badge--verified',
+    shot: 'feature-ssh',
+    items: [
+      'Password and public-key authentication with host-key verification.',
+      'Multiple sessions, tabs and split terminal views.',
+      'Session groups, favorites and quick search.',
+      'Broadcast input to selected shells in the same workspace.',
+      'Command suggestions, quick commands and a multi-line local command editor.',
+    ],
+    note: 'Verified in local and automated tests. Real production SSH servers and high-latency networks are still being validated.',
+  },
+  {
+    id: 'sftp',
+    icon: 'files',
+    eyebrow: 'SFTP',
+    title: 'Move files without leaving the terminal workflow.',
+    lead: 'A dual-pane file manager that keeps local and remote directories side by side, with a transfer center for everything in flight.',
+    status: 'Verified locally',
+    badgeClass: 'badge--verified',
+    shot: 'feature-sftp',
+    items: [
+      'Dual-pane local and remote browsing with directory navigation.',
+      'Upload, download, delete, rename, mkdir and permission changes.',
+      'Sorting, list and view options, plus directory cache and prefetch.',
+      'Quick Look preview and Finder drag-out for downloaded files.',
+      'Transfer center with progress, resume and conflict resolution.',
+    ],
+    note: 'Local tests cover the main flows. High-latency and weak-network behavior has not been benchmarked.',
+  },
+  {
+    id: 'rdp',
+    icon: 'desktop',
+    eyebrow: 'RDP',
+    title: 'Windows desktops in a native macOS window.',
+    lead: 'An RDP client built on an in-process FreeRDP runtime and Metal rendering, with the session controls you expect from a native app.',
+    status: 'Real-device acceptance ongoing',
+    badgeClass: 'badge--pending',
+    shot: 'feature-rdp',
+    items: [
+      'Windows remote desktop with native Metal rendering.',
+      'Authentication, certificate trust and re-authentication flows.',
+      'Keyboard mapping (⌘ → Win by default) and Ctrl+Alt+Delete.',
+      'Text clipboard in both directions.',
+      'Local→Remote file transfer and automatic resolution handling.',
+    ],
+    note: 'RDP is implemented but has not completed real Windows acceptance. Remote→Local transfer progress/cancel, multi-monitor, Gateway, audio redirection and automatic reconnect are not supported.',
+  },
+  {
+    id: 'vnc',
+    icon: 'screen',
+    eyebrow: 'VNC',
+    title: 'Connect to the remote desktops you already run.',
+    lead: 'A VNC client for supported RFB servers, with dynamic resolution and multi-monitor mapping for day-to-day remote access.',
+    status: 'Real-server acceptance ongoing',
+    badgeClass: 'badge--pending',
+    shot: 'feature-vnc',
+    items: [
+      'RFB connection and authentication.',
+      'Frame-buffer decoding for supported encodings.',
+      'Dynamic resolution and multi-monitor display mapping.',
+      'File transfer over an SFTP channel.',
+      'Display and input interaction inside a macOS window.',
+    ],
+    note: 'Target-environment support depends on the VNC server implementation. Real-server acceptance is still in progress; universal compatibility is not claimed.',
+  },
+  {
+    id: 'workspace',
+    icon: 'workspace',
+    eyebrow: 'Workspace',
+    title: 'Keep related sessions in one view.',
+    lead: 'A workspace is more than a tab list: it holds the sessions and terminal layouts that belong to one task.',
+    status: 'Verified locally',
+    badgeClass: 'badge--verified',
+    shot: 'feature-workspace',
+    items: [
+      'Organize multiple sessions and terminal views together.',
+      'Switch between single and multi-terminal layouts.',
+      'Scope broadcast input to the workspace instead of every open shell.',
+      'Return to a saved layout when you come back to the task.',
+    ],
+    note: 'Workspace behavior, multi-view layout and broadcast isolation are covered by local tests.',
+  },
+  {
+    id: 'ai',
+    icon: 'ai',
+    eyebrow: 'AI',
+    title: 'Assistance with explicit permission boundaries.',
+    lead: 'TermFlow connects to external AI providers. You decide whether the assistant can read, suggest or act — and approve actions when required.',
+    status: 'External provider required',
+    badgeClass: 'badge--planned',
+    shot: 'feature-ai',
+    items: [
+      'OpenAI, OpenAI-compatible endpoints, Anthropic, Google Gemini and Ollama providers.',
+      'Read-only, manual approval and full access permission modes.',
+      'Context management, compaction and attachment handling.',
+      'Sensitive-information masking and an AI security audit trail.',
+    ],
+    note: 'No built-in local model is included. Real vendor API calls require your own key and were not part of the local verification. Ollama is an external service you run yourself.',
+  },
+] as const;
+
+const notAvailable = [
+  'RDP Remote→Local transfer progress and cancellation',
+  'RDP multi-monitor, Gateway, audio redirection and automatic reconnect',
+  'A built-in local AI model',
+  'An Intel (x86_64) build',
+  'A public installer or notarized download',
+];
+---
+<BaseLayout
+  title="Features"
+  description="SSH, SFTP, RDP, VNC, workspace and AI capabilities in TermFlow, with an honest status for every module."
+>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">Features</p>
+      <h1>One native workspace for remote work.</h1>
+      <p class="lead">
+        Each module below is described with what is implemented, what has been verified, and what is
+        still waiting for real-device acceptance. Nothing is presented as finished before it is.
+      </p>
+      <nav class="anchor-list" aria-label="Feature sections">
+        {features.map((feature) => <a href={`#${feature.id}`}>{feature.eyebrow}</a>)}
+        <a href="#not-yet">Not yet available</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    {
+      features.map((feature) => (
+        <section class="feature-row reveal" id={feature.id}>
+          <div class="feature-copy">
+            <p class="eyebrow">{feature.eyebrow}</p>
+            <h2>{feature.title}</h2>
+            <p class="lead">{feature.lead}</p>
+            <span class={`badge ${feature.badgeClass}`} style="margin-bottom:18px">{feature.status}</span>
+            <ul class="feature-list">
+              {feature.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="limit-note">{feature.note}</p>
+          </div>
+          <Screenshot id={feature.shot} />
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="section" id="not-yet">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Not yet available</p>
+        <h2>What TermFlow does not do today.</h2>
+        <p>
+          These capabilities are explicitly out of scope for the first public release. They are not
+          described as supported anywhere on this site.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        {notAvailable.map((item) => (
+          <div class="card">
+            <span class="badge badge--no">Not supported yet</span>
+            <h3>{item}</h3>
+          </div>
+        ))}
+      </div>
+
+      <div class="callout callout--warn" style="margin-top:28px">
+        <strong>Release status</strong>
+        <span>
+          There is no public installer yet. When the first release is published, the Download page will
+          show the real version, architecture support and SHA-256 checksums from the release record.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>See the real interface.</h2>
+          <p>Screenshot slots are ready for real TermFlow captures — no mockups, no rendered concepts.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={withBase('/screenshots/', base)}>View screenshots</a>
+          <a class="btn btn-secondary" href={withBase('/documentation/', base)}>Read documentation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

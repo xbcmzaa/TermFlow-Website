@@ -1,0 +1,184 @@
+# TF-WEBSITE-01 部署说明（Deployment）
+
+- 更新日期：2026-11-28
+- 目标仓库：`xbcmzaa/TermFlow-Website`（public）
+- 目标地址：`https://xbcmzaa.github.io/TermFlow-Website/`
+- 平台：GitHub Pages（Actions 构建与部署）
+- 运行时：纯静态，无服务端、无数据库、无环境变量
+
+---
+
+## 1. 当前部署状态
+
+| 项目 | 状态 |
+| --- | --- |
+| 本地生产构建 | **通过**（`npm run build`） |
+| 构建产物 | `dist/`，10 个 HTML 输出（含 404） |
+| GitHub Actions 工作流 | **已就绪**（`.github/workflows/deploy.yml`） |
+| 目标仓库 | **不存在** |
+| 创建仓库 | **HTTP 403**：当前凭据无建仓权限 |
+| Pages 开启 | **未执行**（依赖仓库） |
+| 在线地址 | **未生成，未宣称可用** |
+
+> 阻断原因：本机 GitHub 凭据只能访问既有仓库，不能创建 `xbcmzaa/TermFlow-Website`；`gh` CLI 未安装。
+> 按任务书要求，先交付可本地构建预览的完整站点，并明确报告阻断点，不虚构在线地址。
+
+---
+
+## 2. 本地构建与预览（已验证）
+
+环境：macOS，Node.js 24.x，npm 11.x，Astro 7.4.13。
+
+```bash
+cd termflow-website
+npm install
+npm run build
+npm run preview
+```
+
+构建输出：
+
+```
+dist/
+├── index.html
+├── features/index.html
+├── screenshots/index.html
+├── download/index.html
+├── documentation/index.html
+├── changelog/index.html
+├── license/index.html
+├── privacy/index.html
+├── 404.html
+├── sitemap-index.xml
+├── sitemap-0.xml
+├── robots.txt
+├── favicon-32.png
+├── apple-touch-icon.png
+├── app-icon.png
+├── og-image.png
+╰── _astro/*.css
+```
+
+本地预览使用项目子路径：
+
+```text
+http://localhost:4321/TermFlow-Website/
+```
+
+已用 Playwright（Chrome）在 1440×900、834×1112、390×844 三个视口检查全部页面：
+
+- `document.documentElement.scrollWidth <= window.innerWidth` 全部为真；
+- 页面标题、H1、资源加载正常；
+- 无控制台错误（构建产物静态资源均 200）。
+
+---
+
+## 3. GitHub Pages 配置
+
+### 3.1 `astro.config.mjs`
+
+```js
+export default defineConfig({
+  site: 'https://xbcmzaa.github.io',
+  base: '/TermFlow-Website',
+  trailingSlash: 'ignore',
+  build: { format: 'directory' },
+});
+```
+
+- `base` 确保所有内部链接与静态资源位于 `/TermFlow-Website/` 下。
+- `build.format: 'directory'` 生成 `features/index.html`，刷新子页面不会 404。
+- 自定义 `404.html` 由 GitHub Pages 自动用于项目站点。
+
+### 3.2 工作流
+
+`.github/workflows/deploy.yml`：
+
+- 触发：`push` 到 `main`、手动 `workflow_dispatch`
+- 权限：`contents: read`、`pages: write`、`id-token: write`
+- 并发组：`pages`，新构建取消旧构建
+- 构建：Node 22、`npm ci`、`npm run build`
+- 部署：`actions/configure-pages@v5` → `upload-pages-artifact@v3` → `deploy-pages@v4`
+- 环境：`github-pages`
+
+### 3.3 子路径与静态资源
+
+- 组件内链接统一使用 `withBase()`（`src/lib/site.ts`）。
+- 图片与 favicon 使用 `import.meta.env.BASE_URL`。
+- `public/.nojekyll` 保证 `_astro` 目录不被 Jekyll 处理。
+- 无绝对根路径 `/assets/...` 写法。
+
+### 3.4 HTTPS 与 404
+
+- GitHub Pages 默认提供 HTTPS。
+- 刷新 `/features/` 等目录路径会命中 `features/index.html`，不会路径错误。
+- 未知路径返回自定义 `404.html`，页面内提供 Home / Documentation / Screenshots 入口。
+
+---
+
+## 4. 解除阻断的操作步骤
+
+### 方案 A：所有者在 GitHub 网页创建空仓库
+
+1. 打开 `https://github.com/new`。
+2. Owner 选 `xbcmzaa`，Repository name 填 `TermFlow-Website`。
+3. 选择 **Public**，不要勾选 README / .gitignore / license。
+4. 创建后，在本地执行：
+
+```bash
+cd termflow-website
+git init -b main
+git add .
+git commit -m "feat: initial TermFlow website"
+git remote add origin https://github.com/xbcmzaa/TermFlow-Website.git
+git push -u origin main
+```
+
+5. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+6. 打开 **Actions → Deploy to GitHub Pages → Run workflow**，或再次 push。
+7. 首次部署完成后访问：
+
+```text
+https://xbcmzaa.github.io/TermFlow-Website/
+```
+
+### 方案 B：提供具备建仓权限的凭据
+
+需要以下任一权限：
+
+- classic PAT：`repo` + `workflow`
+- fine-grained PAT：目标账号 `Administration: write`、`Contents: write`、`Pages: write`、`Workflows: write`
+
+授权后可执行：
+
+```bash
+curl -X POST https://api.github.com/user/repos \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  -d '{"name":"TermFlow-Website","private":false,"has_issues":true,"auto_init":false}'
+```
+
+随后按方案 A 的第 4–7 步推送并开启 Pages。
+
+---
+
+## 5. 部署后验收
+
+- [ ] `https://xbcmzaa.github.io/TermFlow-Website/` 返回 200
+- [ ] `/features/`、`/screenshots/`、`/download/`、`/documentation/`、`/changelog/`、`/license/`、`/privacy/` 均可直接打开
+- [ ] 子页面刷新不出现 404
+- [ ] 未知路径显示自定义 404
+- [ ] `_astro/*.css`、`app-icon.png`、`og-image.png` 加载成功
+- [ ] `sitemap-index.xml` 与 `robots.txt` 可访问，URL 含 `/TermFlow-Website/`
+- [ ] HTTPS 生效
+- [ ] 页面源码中无统计、广告、跟踪脚本
+- [ ] 手机与桌面布局正常
+
+---
+
+## 6. 维护
+
+- 内容修改：编辑 `src/pages/*` 或 `src/lib/*`，push 到 `main` 自动部署。
+- 截图替换：按 `TF_WEBSITE_01_ASSET_INVENTORY.md` 命名放入 `public/screenshots/`，push 即可。
+- 回滚：在 Actions 中重新运行历史成功构建，或 revert 提交后重新触发。
+- 不在仓库中存放任何密钥、Token 或真实服务器信息。

@@ -1,0 +1,22 @@
+---
+interface Props {
+  name: 'terminal' | 'files' | 'desktop' | 'screen' | 'workspace' | 'ai' | 'shield' | 'download' | 'tag' | 'github';
+  class?: string;
+}
+const { name, class: className = '' } = Astro.props;
+const paths: Record<string, string> = {
+  terminal: 'M4 5h16v14H4z M7 9l3 3-3 3 M13 15h4',
+  files: 'M3 6h6l2 2h10v10H3z M3 10h18',
+  desktop: 'M3 5h18v11H3z M9 20h6 M12 16v4',
+  screen: 'M4 4h16v12H4z M8 20h8 M12 16v4',
+  workspace: 'M3 4h8v7H3z M13 4h8v7h-8z M3 13h8v7H3z M13 13h8v7h-8z',
+  ai: 'M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z M18 15l.9 2.1 2.1.9-2.1.9L18 21l-.9-2.1-2.1-.9 2.1-.9z',
+  shield: 'M12 3l7 3v5c0 4.2-2.9 7.7-7 9-4.1-1.3-7-4.8-7-9V6z M9 12l2 2 4-4',
+  download: 'M12 3v12 M7 10l5 5 5-5 M4 20h16',
+  tag: 'M20 12l-8 8-8-8V4h8z M7.5 7.5h.01',
+  github: 'M9 19c-4 1.2-4-2.2-6-3 M15 21v-3.4c0-1 .1-1.7-.5-2.3 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.3 1.2a11.4 11.4 0 0 0-6 0C6.9 2.4 5.9 2.7 5.9 2.7a4.3 4.3 0 0 0-.1 3.2A4.7 4.7 0 0 0 4.5 9.1c0 4.6 2.7 5.7 5.5 6-.5.5-.6 1.2-.5 2.1V21',
+};
+---
+<svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={paths[name]} />
+</svg>

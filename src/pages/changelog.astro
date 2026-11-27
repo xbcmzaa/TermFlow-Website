@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+---
+<BaseLayout
+  title="Changelog"
+  description="TermFlow changelog. No public release has been published yet; entries will come from real GitHub Releases."
+>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">Changelog</p>
+      <h1>Release notes, only when releases exist.</h1>
+      <p class="lead">
+        This page is generated from real release records. There is no public TermFlow release yet, so
+        there is no version history to show — and none is invented to fill the space.
+      </p>
+    </div>
+  </header>
+
+  <section class="section section--tight section--flush">
+    <div class="container">
+      <div class="empty-state">
+        <span class="badge badge--pending">No public releases</span>
+        <h2>Nothing has shipped publicly yet.</h2>
+        <p>
+          The first entry on this page will be the first public release. It will include the version,
+          release date, changes, fixes and known issues, copied from the GitHub Release record.
+        </p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
+            GitHub Releases <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-secondary" href={SITE.github} target="_blank" rel="noopener noreferrer">
+            Repository <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Entry format</p>
+        <h2>What each release entry will contain.</h2>
+        <p>
+          The structure is fixed in advance so the changelog stays consistent with the repository and
+          the Download page.
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Version and date</h3>
+          <p>The exact version string and publication date from the release record.</p>
+        </div>
+        <div class="card">
+          <h3>Added and fixed</h3>
+          <p>User-visible changes only, grouped under Added, Changed and Fixed.</p>
+        </div>
+        <div class="card">
+          <h3>Known issues</h3>
+          <p>Limitations that still apply to that version, including real-device acceptance gaps.</p>
+        </div>
+      </div>
+
+      <div class="callout callout--info" style="margin-top:28px">
+        <strong>No development build is listed here.</strong>
+        <span>
+          Internal builds and development snapshots are not releases. They are not given version
+          entries, download links or changelog history on this site.
+        </span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

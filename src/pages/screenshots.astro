@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Screenshot from '../components/Screenshot.astro';
+import { SHOTS, SHOT_SIZE, SHOT_RATIO } from '../lib/screenshots';
+import { withBase } from '../lib/site';
+
+const base = import.meta.env.BASE_URL;
+const order = [
+  'shot-workbench',
+  'shot-ssh-terminal',
+  'shot-multi-terminal',
+  'shot-sftp-dual-pane',
+  'shot-transfer-center',
+  'shot-rdp-desktop',
+  'shot-vnc-desktop',
+  'shot-settings-ai',
+];
+---
+<BaseLayout
+  title="Screenshots"
+  description="Real TermFlow interface screenshots: SSH, SFTP, multi-terminal workspaces, RDP, VNC, settings and AI configuration."
+>
+  <header class="page-head">
+    <div class="container">
+      <p class="eyebrow">Screenshots</p>
+      <h1>The interface, not an illustration.</h1>
+      <p class="lead">
+        Every image added to this page will be a capture of a real TermFlow build. Slots are reserved at
+        the final display ratio; an image is added only when it shows the actual app in a fictional
+        environment.
+      </p>
+    </div>
+  </header>
+
+  <section class="section section--tight section--flush">
+    <div class="container">
+      <div class="callout callout--info">
+        <strong>Capture standard</strong>
+        <span>
+          {SHOT_SIZE} · {SHOT_RATIO}. Dark appearance, 1470 × 837 pt window, Retina 2×, PNG. Use a
+          fictional server, account and IP. Hide real hostnames, private IPs, usernames, email addresses,
+          keys and credentials. Do not modify the app to produce a capture.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container-wide">
+    {
+      order.map((id, index) => (
+        <section class="feature-row reveal" style="grid-template-columns:minmax(0,1fr)" id={id}>
+          <div>
+            <p class="eyebrow">0{index + 1} / {SHOTS[id].title}</p>
+            <Screenshot id={id} />
+            <p class="small muted" style="margin-top:14px;max-width:760px">{SHOTS[id].content}</p>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Capture checklist</p>
+        <h2>What a usable screenshot must contain.</h2>
+        <p>
+          These rules exist so the site never shows a private environment or a fabricated interface.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Environment</h3>
+          <ul class="feature-list" style="margin:0">
+            <li>Fictional host such as <code>demo.localtest.me</code> and a demo account.</li>
+            <li>Fictional files and directories with no customer or company names.</li>
+            <li>No real private IPs, internal domains, hostnames or email addresses.</li>
+            <li>No API keys, passwords, tokens or key fingerprints.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Image</h3>
+          <ul class="feature-list" style="margin:0">
+            <li>TermFlow window only — no desktop, menu bar, Dock or other apps.</li>
+            <li>Dark appearance and consistent window size for every slot.</li>
+            <li>PNG at 2940 × 1674 px; do not upscale a smaller capture.</li>
+            <li>Keep the interface unmodified. Crop only the window shadow.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout--warn" style="margin-top:24px">
+        <strong>RDP and VNC captures</strong>
+        <span>
+          The RDP and VNC slots must stay empty until the corresponding real-device acceptance is complete.
+          A picture of a desktop taken from another source is not an acceptable substitute.
+        </span>
+      </div>
+
+      <p class="small muted" style="margin-top:20px">
+        File names and exact sizes are listed in the asset inventory. Drop a PNG into
+        <code>public/screenshots/</code> with the listed file name and rebuild; the placeholder is replaced
+        automatically. See <a href={withBase('/documentation/', base)}>Documentation</a> for workflow notes.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

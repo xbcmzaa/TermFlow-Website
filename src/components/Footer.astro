@@ -1,0 +1,47 @@
+---
+import { SITE, withBase } from '../lib/site';
+const base = import.meta.env.BASE_URL;
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href={withBase('/', base)} aria-label="TermFlow home">
+          <img src={withBase('/app-icon.png', base)} alt="" width="28" height="28" />
+          <span>Term<span class="flow">Flow</span></span>
+        </a>
+        <p>A native macOS workspace for SSH, SFTP, RDP and VNC remote management.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Product</h3>
+        <a href={withBase('/features/', base)}>Features</a>
+        <a href={withBase('/screenshots/', base)}>Screenshots</a>
+        <a href={withBase('/download/', base)}>Download</a>
+        <a href={withBase('/changelog/', base)}>Changelog</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Resources</h3>
+        <a href={withBase('/documentation/', base)}>Documentation</a>
+        <a href={withBase('/license/', base)}>License</a>
+        <a href={withBase('/license/#commercial', base)}>Commercial Licensing</a>
+        <a href={withBase('/privacy/', base)}>Privacy</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Project</h3>
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href={SITE.issues} target="_blank" rel="noopener noreferrer">Issue Tracker</a>
+        <a href={SITE.releases} target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span data-year>{new Date().getFullYear()}</span> TermFlow. All rights reserved.</span>
+      <span class="footer-license-note">
+        Source available under TSAL 1.1. Not an OSI-approved open source license.
+      </span>
+    </div>
+  </div>
+</footer>
