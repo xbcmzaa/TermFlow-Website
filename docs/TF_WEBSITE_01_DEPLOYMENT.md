@@ -52,6 +52,33 @@
 结论：OAuth 授权动作已发生，但插件 MCP 没有重新注册/启动，工具仍为空；且本机当前无法直连
 `api.github.com`，即使拿到 token 也无法从 shell 完成建仓。
 
+#### 1.1c 完全重启 Trae CN 后的复查（2026-11-28 01:42）
+
+用户完全退出并重启 Trae CN 后，MCP 于 01:42:30 首次真正尝试启动，结果仍失败：
+
+| 检查项 | 结果 |
+| --- | --- |
+| MCP 启动 | `startExtension ... {"type":"http","url":"https://api.githubcopilot.com/mcp"}`，`headers:{}` |
+| OAuth 取 token | `MCPOauthService Getting tokens for serverId: ...github.github` |
+| 启动错误 | `MCPClient#onError streamable fetch failed` → `startFailed`（由 `Unauthorized` 变为网络层 `fetch failed`） |
+| 扩展状态 | `hasTools=false, status=stopped`（01:42:49 为最新记录） |
+| 连接器配置 | `McpService resolve plugin connector config failed: Cannot convert undefined or null to object` |
+
+网络诊断（同一时刻）：
+
+| 路径 | 结果 |
+| --- | --- |
+| 系统代理 | `127.0.0.1:7892`（HTTP/HTTPS/SOCKS 均启用，`scutil --proxy`） |
+| curl 经代理访问 `api.github.com` | **200** |
+| curl 经代理访问 `api.githubcopilot.com/mcp/` | **401**（说明端点可达，仅缺 Authorization） |
+| Node 直连 `api.githubcopilot.com` | `UND_ERR_CONNECT_TIMEOUT`（DNS 被解析到非 GitHub 地址，如 `104.244.46.165`、`199.59.148.9`） |
+| Node + `NODE_USE_ENV_PROXY=1` + `HTTPS_PROXY` | **401**，即 Node 走代理时正常 |
+| git 经代理 | `git ls-remote https://github.com/xbcmzaa/TermFlow.git` **成功** |
+| PAT 经代理 | `GET /user` → 200（`xbcmzaa`）；`GET /repos/xbcmzaa/TermFlow-Website` → 404；`POST /user/repos` → **403** |
+
+结论：阻断已从“授权失效”变为两点——① Trae 的 MCP 客户端**没有使用系统代理**，直连被劫持的
+DNS 后超时（`fetch failed`）；② 现有 fine-grained PAT 仍**没有建仓权限**。网络本身经代理是通的。
+
 ### 1.2 解除阻断所需的最小授权
 
 **方案 A（最简单）：新建 classic PAT**
@@ -74,6 +101,17 @@
 - 若连接器恢复，可使用其 `create_repository` / `push_files` 工具；Pages 仍需在仓库 Settings 中开启。
 
 > 以上任一方案完成后，无需修改站点代码：按第 4 节推送并开启 Pages 即可。
+
+**方案 D（当前最确定）：手动建仓 + 扩展现有 PAT，shell 走系统代理**
+
+1. 浏览器打开 `https://github.com/new`，创建 **空仓库** `xbcmzaa/TermFlow-Website`（public，不勾 README / .gitignore / license）。
+2. 编辑现有 fine-grained PAT：Repository access 增加 `TermFlow-Website`；权限 `Contents: RW`、`Workflows: RW`、`Pages: RW`（若需用 API 开启 Pages，再加 `Administration: RW`）。
+3. 本机执行 git 操作时显式走代理：`https_proxy=http://127.0.0.1:7892 git push ...`（已验证该代理可用）。
+
+**方案 E：让 Trae 的 MCP 走代理（修复插件连接器）**
+
+- 在 Trae 设置中加入 `"http.proxy": "http://127.0.0.1:7892"`，或对 GUI 进程设置 `HTTPS_PROXY` + `NODE_USE_ENV_PROXY=1` 后完全重启；
+- 重启后确认 `MCPClient#start` 不再报 `fetch failed`，再检查 `get_me` 是否可用。
 
 ---
 

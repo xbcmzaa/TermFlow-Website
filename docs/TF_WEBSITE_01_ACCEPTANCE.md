@@ -154,8 +154,8 @@ Playwright（Chrome）检查 9 页面 × 3 视口 = 27 组：
 | ID | 阻断 | 证据 | 解除方式 |
 | --- | --- | --- | --- |
 | B-1 | 无法创建 `xbcmzaa/TermFlow-Website` | fine-grained PAT 缺少 `repository_creation: write`；`POST /user/repos` → 403；`git ls-remote` → Repository not found | 新建 classic PAT（`repo` + `workflow`），或扩展 fine-grained PAT 的 Repository creation / Contents / Workflows / Pages 权限 |
-| B-1b | GitHub 插件连接器不可用 | 2026-11-28 01:35 重新授权后复查：`restart plugin MCP skipped: no matched plugin MCP`；`hasTools=false, status=stopped`；`get_me`/`create_repository` → `6002 Tool not found` | 完全退出并重启 Trae CN（而非仅重连插件）；仍失败则卸载重装 github 插件或改用具备建仓权限的 PAT |
-| B-1c | shell 无法直连 GitHub | `api.github.com` TCP `Connection refused`，`github.com` 超时 | 检查 aTrust/VPN 或代理，放行 `api.github.com`、`api.githubcopilot.com` |
+| B-1b | GitHub 插件连接器不可用 | 2026-11-28 01:42 完全重启后：MCP `fetch failed`（非授权错误）、`hasTools=false, status=stopped`；`resolve plugin connector config failed`；`get_me`/`create_repository` 仍不可用 | 让 Trae 的 MCP 客户端走系统代理（`http.proxy` 或 `HTTPS_PROXY`+`NODE_USE_ENV_PROXY=1`）后重启；或改用方案 D |
+| B-1c | Trae MCP 直连被 DNS 劫持/阻断 | Node 直连 `api.githubcopilot.com` → `UND_ERR_CONNECT_TIMEOUT`；经 `127.0.0.1:7892` 代理 curl → 200/401，Node+代理 → 401 | 为 Trae 配置代理；shell 侧已验证 `https_proxy=http://127.0.0.1:7892` 可访问 GitHub 与 push |
 | B-2 | 无法开启 Pages | 依赖 B-1 | 建仓后 Settings → Pages → GitHub Actions |
 | B-3 | 无在线地址 | 未部署 | 修复 B-1/B-2 后，Actions 自动生成 |
 
