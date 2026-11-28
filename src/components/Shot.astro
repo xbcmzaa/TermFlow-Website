@@ -5,9 +5,10 @@ import { SHOTS, SHOT_RATIO, SHOT_SIZE } from '../lib/shots';
 
 interface Props {
   id: keyof typeof SHOTS | string;
+  showCaption?: boolean;
 }
 
-const { id } = Astro.props;
+const { id, showCaption = true } = Astro.props;
 const slot = SHOTS[id];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const exists = fs.existsSync(path.join(process.cwd(), 'public', slot.file.replace(/^\//, '')));
@@ -25,5 +26,5 @@ const exists = fs.existsSync(path.join(process.cwd(), 'public', slot.file.replac
       </div>
     )
   }
-  <figcaption>{slot.content}</figcaption>
+  {showCaption && <figcaption>{slot.content}</figcaption>}
 </figure>
