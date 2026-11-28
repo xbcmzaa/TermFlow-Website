@@ -6,9 +6,11 @@ const base = import.meta.env.BASE_URL;
 const docs = [
   { id: 'getting-started', title: '快速开始' },
   { id: 'ssh', title: 'SSH 指南' },
-  { id: 'sftp', title: 'SFTP 指南' },
+  { id: 'sftp', title: '会话内文件' },
   { id: 'rdp', title: 'RDP 指南' },
   { id: 'vnc', title: 'VNC 指南' },
+  { id: 'telnet', title: 'Telnet 指南' },
+  { id: 'serial', title: '串口指南' },
   { id: 'workspace', title: '工作区指南' },
   { id: 'ai', title: 'AI 集成' },
   { id: 'faq', title: '常见问题' },
@@ -17,7 +19,7 @@ const docs = [
 ---
 <BaseLayout
   title="文档"
-  description="TermFlow 文档：快速开始、SSH、SFTP、RDP、VNC、工作区、AI 集成、常见问题与故障排查。"
+  description="TermFlow 文档：快速开始、SSH、会话内文件、RDP、VNC、Telnet、串口、工作区、AI 集成、常见问题与故障排查。"
 >
   <header class="page-head">
     <div class="container">
@@ -85,10 +87,10 @@ const docs = [
         </section>
 
         <section class="doc-section" id="sftp">
-          <h2>SFTP 指南</h2>
+          <h2>会话内文件</h2>
           <p>
-            SFTP 浏览可从支持 SFTP 子系统的会话中使用。双栏窗口同时显示本地文件系统与
-            远程文件系统。
+            文件面板依附在 SSH 会话里，没有单独的入口。打开会话后展开面板，双栏显示本地和
+            远端文件系统。
           </p>
           <h3>常见操作</h3>
           <ul>
@@ -136,6 +138,38 @@ const docs = [
             <li>通过 SFTP 通道传输文件。</li>
             <li>将键盘与指针输入转发到远程桌面。</li>
           </ul>
+        </section>
+
+        <section class="doc-section" id="telnet">
+          <h2>Telnet 指南</h2>
+          <p>
+            Telnet 会话按主机和端口建立连接，适合网络设备调试和临时登录。
+          </p>
+          <h3>连接字段</h3>
+          <ul>
+            <li>主机与端口。</li>
+            <li>用户名和密码，可选自动填写。</li>
+            <li>字符编码：UTF-8、GBK、GB18030、Big5 或 ISO-8859-1。</li>
+          </ul>
+          <p>
+            Telnet 是明文协议。除非网络环境可信，不要在 Telnet 会话里输入敏感凭据。
+          </p>
+        </section>
+
+        <section class="doc-section" id="serial">
+          <h2>串口指南</h2>
+          <p>
+            串口会话按设备路径打开，用来连接交换机、开发板和其他串口设备。
+          </p>
+          <h3>连接字段</h3>
+          <ul>
+            <li>设备路径，例如 <code>/dev/cu.usbserial-0001</code>。</li>
+            <li>波特率、数据位、停止位、校验位和流控。</li>
+            <li>终端类型与连接超时。</li>
+          </ul>
+          <p>
+            串口会话和其他连接一起保存在会话列表里，可以分组；打开后的终端操作与其他会话一致。
+          </p>
         </section>
 
         <section class="doc-section" id="workspace">

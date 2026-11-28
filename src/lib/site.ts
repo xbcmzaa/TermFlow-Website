@@ -1,8 +1,8 @@
 export const SITE = {
   name: 'TermFlow',
-  title: 'TermFlow — 你的 Mac，你的服务器，一个工作台。',
+  title: 'TermFlow — 把远程机器放进一个窗口。',
   description:
-    '一款原生 macOS 远程管理工作台，支持 SSH、SFTP、RDP 与 VNC。在 Mac 上整理会话、传输文件、管理远程桌面，无需切换浏览器或其他应用。',
+    'TermFlow 是 macOS 上的远程连接工具。SSH、RDP、VNC、Telnet 和串口设备保存在同一份会话列表里，SSH 会话内可直接打开文件面板传输文件。',
   url: 'https://xbcmzaa.github.io/TermFlow-Website/',
   github: 'https://github.com/xbcmzaa/TermFlow',
   issues: 'https://github.com/xbcmzaa/TermFlow/issues',

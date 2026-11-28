@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import Shot from '../components/Shot.astro';
 import { SITE, withBase } from '../lib/site';
 
 const base = import.meta.env.BASE_URL;
@@ -8,33 +9,33 @@ const base = import.meta.env.BASE_URL;
 const capabilities = [
   {
     icon: 'terminal',
-    title: '统一连接',
-    text: 'SSH、SFTP、RDP 与 VNC 共用一份会话列表、一个窗口和一套工作流。',
-  },
-  {
-    icon: 'workspace',
-    title: '多视图与工作区',
-    text: '把相关会话与终端视图组织成可随时返回的布局，切换任务不丢失上下文。',
-  },
-  {
-    icon: 'terminal',
-    title: '命令补全与快捷命令',
-    text: '命令建议、快捷命令与多行本地命令编辑器，减少重复输入。',
+    title: '会话列表',
+    text: '新建会话时选类型。SSH、RDP、VNC、Telnet、串口都在同一个侧边栏，按项目或环境分组。',
   },
   {
     icon: 'files',
-    title: 'SFTP 双栏与传输管理',
-    text: '双栏浏览、进度跟踪、断点续传与冲突处理集中在一处。',
+    title: '会话里的文件',
+    text: 'SSH 会话可以展开双栏文件面板。本地和远端并排，上传、下载排在同一个队列里。',
+  },
+  {
+    icon: 'workspace',
+    title: '工作区',
+    text: '把几个终端放进一个工作区并保存布局。切回来还是原来的位置。',
+  },
+  {
+    icon: 'terminal',
+    title: '输入辅助',
+    text: '补全命令、保存常用命令。长命令可以先在本地写好再发送。',
   },
   {
     icon: 'ai',
-    title: 'AI 辅助',
-    text: '连接外部服务商，支持只读、手动审批与完全访问，敏感信息可遮罩。',
+    title: 'AI 助手',
+    text: '可选。接外部服务商，权限分只读、逐次确认和完全访问。',
   },
   {
     icon: 'screen',
-    title: '原生 macOS 体验',
-    text: 'SwiftUI 与 AppKit 规范构建，远程桌面由 Metal 渲染，配置保存在本地。',
+    title: '原生 macOS',
+    text: 'SwiftUI 和 AppKit 写的桌面应用。RDP、VNC 用 Metal 渲染，配置保存在本机。',
   },
 ] as const;
 ---
@@ -42,10 +43,10 @@ const capabilities = [
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <h1>你的 Mac，你的服务器，一个工作台。</h1>
+        <h1>把远程机器放进一个窗口。</h1>
         <p class="lead">
-          一款原生 macOS 远程管理工作台，支持 SSH、SFTP、RDP 与 VNC。把会话、文件和远程桌面
-          集中在一个地方，无需浏览器标签页或第二个应用。
+          TermFlow 是 macOS 上的远程连接工具。SSH、RDP、VNC、Telnet 和串口设备都保存在
+          同一份会话列表里。打开 SSH 会话后，可以直接展开文件面板传文件，不用再开一个应用。
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href={withBase('/download/', base)}>下载 <span aria-hidden="true">→</span></a>
@@ -54,17 +55,17 @@ const capabilities = [
           </a>
         </div>
       </div>
+      <div class="hero-shot">
+        <Shot id="hero-workbench" />
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <h2>把远程工作收进一个原生窗口。</h2>
-        <p>
-          连接只是起点。TermFlow 把日常最常用的会话组织、命令输入、文件传输与 AI 辅助
-          做进同一套界面。
-        </p>
+        <h2>日常用得到的几件事。</h2>
+        <p>不铺功能清单，只放实际会反复用到的部分。</p>
       </div>
 
       <div class="grid grid-3">
@@ -88,7 +89,7 @@ const capabilities = [
       <div class="cta-band">
         <div>
           <h2>获取 TermFlow</h2>
-          <p>在 GitHub 查看源码、文档与发布信息。</p>
+          <p>源码和发布信息都在 GitHub。</p>
         </div>
         <div class="btn-row">
           <a class="btn btn-primary" href={withBase('/download/', base)}>下载</a>

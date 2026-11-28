@@ -1,0 +1,29 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { SHOTS, SHOT_RATIO, SHOT_SIZE } from '../lib/shots';
+
+interface Props {
+  id: keyof typeof SHOTS | string;
+}
+
+const { id } = Astro.props;
+const slot = SHOTS[id];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const exists = fs.existsSync(path.join(process.cwd(), 'public', slot.file.replace(/^\//, '')));
+---
+<figure class="shot">
+  {
+    exists ? (
+      <img src={`${base}${slot.file}`} alt={slot.alt} width="1470" height="837" loading="lazy" />
+    ) : (
+      <div class="shot-slot" role="img" aria-label={`${slot.alt}，截图待补`}>
+        <span class="shot-slot-label">截图位</span>
+        <strong>{slot.title}</strong>
+        <code>{slot.file}</code>
+        <span>{SHOT_SIZE} · {SHOT_RATIO}</span>
+      </div>
+    )
+  }
+  <figcaption>{slot.content}</figcaption>
+</figure>

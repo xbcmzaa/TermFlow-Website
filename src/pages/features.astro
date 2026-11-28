@@ -1,19 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Shot from '../components/Shot.astro';
 import { withBase } from '../lib/site';
 
 const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout
   title="功能"
-  description="TermFlow 的核心能力：统一连接、多视图与工作区、命令补全与快捷命令、SFTP 双栏与传输管理、AI 辅助与原生 macOS 体验。"
+  description="TermFlow 把 SSH、RDP、VNC、Telnet、串口连接放在同一份会话列表里，SSH 会话内可直接打开文件面板。"
 >
   <header class="page-head">
     <div class="container">
-      <h1>少数核心能力，做进一个原生工作台。</h1>
+      <h1>功能</h1>
       <p class="lead">
-        不再按协议罗列功能。SSH、SFTP、RDP、VNC 是一项基础连接能力；下面聚焦真正
-        影响日常效率的部分。
+        TermFlow 把远程连接、文件传输和终端操作放进同一个窗口。下面按实际使用方式说明。
       </p>
     </div>
   </header>
@@ -21,68 +21,71 @@ const base = import.meta.env.BASE_URL;
   <section class="section" id="connections">
     <div class="container">
       <div class="section-head">
-        <h2>统一连接：SSH、SFTP、RDP、VNC 在一个窗口。</h2>
+        <h2>所有连接都在一份列表里。</h2>
         <p>
-          四种连接不是四个割裂的工具，而是同一份会话列表里的不同连接类型。
+          新建会话时选类型，保存后统一进侧边栏。每种连接只显示自己需要的字段，不用的项不会出现。
         </p>
       </div>
       <ul class="feature-list">
-        <li>SSH：密码与公钥认证，首次连接校验主机密钥，支持多会话与分屏终端。</li>
-        <li>SFTP：双栏浏览、文件操作、预览与断点续传。</li>
-        <li>RDP：原生 Metal 渲染的 Windows 桌面，支持认证、键盘映射与双向文本剪贴板。</li>
-        <li>VNC：连接受支持的 RFB 服务器，支持动态分辨率与多显示器映射。</li>
-        <li>会话分组、收藏与快速搜索，本地配置无需账号。</li>
+        <li>SSH：密码或公钥登录，首次连接确认主机指纹，支持多会话与分屏终端。</li>
+        <li>RDP：Windows 桌面在 Metal 中渲染，支持证书确认、键盘映射和双向文本剪贴板。</li>
+        <li>VNC：连接 RFB 服务器，跟随服务器分辨率，多显示器可分别显示。</li>
+        <li>Telnet：按主机和端口连接，可自动填写用户名密码，支持 UTF-8、GBK、GB18030、Big5 和 ISO-8859-1 编码。</li>
+        <li>串口：按设备路径打开，设置波特率、数据位、校验位、停止位和流控，可指定终端类型与超时。</li>
+        <li>会话分组、收藏和搜索都在同一个列表里。</li>
       </ul>
+      <Shot id="session-list" />
+    </div>
+  </section>
+
+  <section class="section" id="files">
+    <div class="container">
+      <div class="section-head">
+        <h2>文件面板跟着会话走。</h2>
+        <p>
+          SFTP 没有单独的入口。打开一个 SSH 会话，需要传文件时展开文件面板，本地和远端目录并排显示。
+        </p>
+      </div>
+      <ul class="feature-list">
+        <li>双栏浏览，目录导航和路径栏保持同步。</li>
+        <li>上传、下载、删除、重命名、新建目录和修改权限。</li>
+        <li>传输队列显示进度，支持断点续传和冲突处理。</li>
+        <li>Quick Look 预览，或把下载的文件拖出到 Finder。</li>
+      </ul>
+      <Shot id="file-panel" />
     </div>
   </section>
 
   <section class="section" id="workspace">
     <div class="container">
       <div class="section-head">
-        <h2>多视图与工作区。</h2>
+        <h2>工作区。</h2>
         <p>
-          工作区承载属于同一任务的会话与终端布局，是布局与上下文边界，而不是单独的连接类型。
+          一个工作区就是一组终端布局。生产、测试、设备调试可以分开；需要同时看两台机器时，开成两栏。
         </p>
       </div>
       <ul class="feature-list">
-        <li>在单终端与多终端布局之间切换，并排比较两个 shell。</li>
-        <li>保存布局，回到任务时直接恢复，而不是重新搭标签。</li>
-        <li>广播输入限定在当前工作区，避免发送到无关主机。</li>
-        <li>把生产、预发与网络设备会话分到不同工作区。</li>
+        <li>单终端和多终端布局随时切换。</li>
+        <li>布局会保存，下次打开工作区直接恢复。</li>
+        <li>广播输入只作用于当前工作区，不会发到别的主机。</li>
       </ul>
+      <Shot id="workspace-split" />
     </div>
   </section>
 
   <section class="section" id="commands">
     <div class="container">
       <div class="section-head">
-        <h2>命令补全与快捷命令。</h2>
+        <h2>输入的时候少打断。</h2>
         <p>
-          减少重复输入，让注意力留在命令本身，而不是窗口切换和手工拼接。
+          经常敲的命令可以补全，固定的操作存成快捷命令，长命令先在本地编辑器里写好。
         </p>
       </div>
       <ul class="feature-list">
-        <li>命令建议，补全常用命令与参数。</li>
-        <li>快捷命令，一键执行固定操作。</li>
-        <li>多行本地命令编辑器，长命令先在本地写好再发送。</li>
-        <li>按名称、主机、用户或分组快速搜索会话。</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="transfer">
-    <div class="container">
-      <div class="section-head">
-        <h2>SFTP 双栏与传输管理。</h2>
-        <p>
-          本地与远程目录并排显示，所有进行中的传输在同一个地方管理。
-        </p>
-      </div>
-      <ul class="feature-list">
-        <li>双栏浏览，目录导航与路径栏保持同步。</li>
-        <li>上传、下载、删除、重命名、新建目录与修改权限。</li>
-        <li>传输中心显示进度，支持断点续传与冲突处理。</li>
-        <li>Quick Look 预览，或把下载的文件拖出到 Finder。</li>
+        <li>输入时给出命令建议。</li>
+        <li>快捷命令一键执行。</li>
+        <li>多行本地命令编辑器，确认后再发送。</li>
+        <li>按名称、主机、用户或分组搜索会话。</li>
       </ul>
     </div>
   </section>
@@ -90,21 +93,20 @@ const base = import.meta.env.BASE_URL;
   <section class="section" id="ai">
     <div class="container">
       <div class="section-head">
-        <h2>AI 辅助，权限可控。</h2>
+        <h2>AI 助手。</h2>
         <p>
-          TermFlow 连接外部 AI 服务商。由你决定助手能否读取、建议或执行，并在需要时逐项批准。
+          接外部服务商，默认不开启。你可以决定助手能看什么、能不能直接执行命令。
         </p>
       </div>
       <ul class="feature-list">
-        <li>支持 OpenAI、OpenAI 兼容端点、Anthropic、Google Gemini 与 Ollama。</li>
-        <li>只读、手动审批与完全访问三种权限模式。</li>
-        <li>上下文管理、压缩与附件处理。</li>
-        <li>敏感信息遮罩与 AI 安全审计记录。</li>
+        <li>支持 OpenAI、OpenAI 兼容端点、Anthropic、Google Gemini 和 Ollama。</li>
+        <li>权限分三档：只读、逐次确认、完全访问。</li>
+        <li>可遮罩敏感信息，并保留操作记录。</li>
       </ul>
       <div class="callout callout--warn" style="margin-top:22px">
         <strong>不内置本地模型</strong>
         <span>
-          TermFlow 通过外部服务商提供 AI 能力。调用厂商 API 需自备密钥；Ollama 由你自行运行。
+          AI 能力通过外部服务商提供。调用厂商 API 需自备密钥；Ollama 由你自行运行。
         </span>
       </div>
     </div>
@@ -113,16 +115,15 @@ const base = import.meta.env.BASE_URL;
   <section class="section" id="native">
     <div class="container">
       <div class="section-head">
-        <h2>原生 macOS 体验。</h2>
+        <h2>按 macOS 的方式做。</h2>
         <p>
-          遵循 macOS 的交互与视觉规范，而不是把一个网页装进窗口。
+          用 SwiftUI 和 AppKit 写的桌面应用，窗口、菜单和快捷键遵循系统习惯。
         </p>
       </div>
       <ul class="feature-list">
-        <li>基于 SwiftUI 与 AppKit 规范构建。</li>
-        <li>RDP 与 VNC 远程桌面由 Metal 渲染。</li>
-        <li>会话、密钥与设置保存在本地，诊断日志也不自动上传。</li>
-        <li>没有统计、广告或跟踪脚本，也不需要账号。</li>
+        <li>RDP 和 VNC 远程桌面由 Metal 渲染。</li>
+        <li>会话、密钥和设置保存在本机，诊断日志不会自动上传。</li>
+        <li>不需要账号，也没有统计、广告或跟踪脚本。</li>
       </ul>
     </div>
   </section>
@@ -132,7 +133,7 @@ const base = import.meta.env.BASE_URL;
       <div class="cta-band">
         <div>
           <h2>继续了解细节。</h2>
-          <p>文档覆盖每个能力的实际使用方式。</p>
+          <p>文档里有每种连接和文件面板的使用方式。</p>
         </div>
         <div class="btn-row">
           <a class="btn btn-primary" href={withBase('/documentation/', base)}>阅读文档</a>
