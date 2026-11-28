@@ -18,14 +18,14 @@ export const SHOTS: Record<string, ShotSlot> = {
   'session-list': {
     file: '/screenshots/session-list.png',
     title: '会话列表与新建会话',
-    alt: 'TermFlow 会话列表和新建会话菜单',
-    content: '侧边栏显示分组后的会话，并打开新建会话的类型选择菜单。',
+    alt: 'TermFlow 会话列表与新建会话面板',
+    content: '左侧是分组后的会话；新建会话时先选连接类型，SSH、Telnet、串口、RDP、VNC 各自显示需要的字段。',
   },
   'file-panel': {
     file: '/screenshots/file-panel.png',
     title: '会话内文件面板',
-    alt: 'TermFlow 在 SSH 会话中展开的双栏文件面板',
-    content: '一个 SSH 会话旁边的双栏文件面板，本地与远端目录并排，下方有传输队列。',
+    alt: 'TermFlow 双栏文件窗口，左右各连一台主机',
+    content: '独立的双栏文件窗口，左右各连一台主机；下方是传输队列。',
   },
   'workspace-split': {
     file: '/screenshots/workspace-split.png',
