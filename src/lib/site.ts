@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'TermFlow',
-  title: 'TermFlow — 把远程机器放进一个窗口。',
+  title: 'TermFlow — 远程，一个就够了',
   description:
     'TermFlow 是 macOS 上的远程连接工具。SSH、RDP、VNC、Telnet 和串口设备保存在同一份会话列表里，SSH 会话内可直接打开文件面板传输文件。',
   url: 'https://xbcmzaa.github.io/TermFlow-Website/',
