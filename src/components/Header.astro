@@ -11,22 +11,6 @@ const pathname = Astro.url.pathname;
     </a>
 
     <div class="header-actions">
-      <button class="theme-toggle" type="button" aria-label="切换到浅色主题" title="切换主题" data-theme-toggle>
-        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4.2"></circle>
-          <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9Z"></path>
-        </svg>
-      </button>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="切换导航" data-nav-toggle>
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
       <nav class="site-nav" id="site-nav" aria-label="主导航" data-nav>
         {
           NAV.map((item) => {
@@ -43,31 +27,77 @@ const pathname = Astro.url.pathname;
           GitHub <span aria-hidden="true">↗</span>
         </a>
       </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="语言">
+          <span class="lang-option is-active" aria-current="true">中文</span>
+          <button
+            class="lang-option is-disabled"
+            type="button"
+            aria-disabled="true"
+            data-lang-disabled
+            data-tip="英文版暂未支持"
+          >EN</button>
+        </div>
+
+        <button class="theme-toggle" type="button" aria-label="切换到浅色主题" title="切换主题" data-theme-toggle>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9Z"></path>
+          </svg>
+        </button>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="切换导航" data-nav-toggle>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </div>
+
+  <div class="lang-hint" role="status" data-lang-hint hidden>英文版暂未支持</div>
 </header>
 
 <script is:inline>
   (function () {
     var root = document.documentElement;
-    var button = document.querySelector('[data-theme-toggle]');
-    if (!button) return;
+    var themeButton = document.querySelector('[data-theme-toggle]');
 
     function label() {
       var next = root.dataset.theme === 'light' ? '深色' : '浅色';
-      button.setAttribute('aria-label', '切换到' + next + '主题');
+      themeButton.setAttribute('aria-label', '切换到' + next + '主题');
     }
 
-    button.addEventListener('click', function () {
-      var next = root.dataset.theme === 'light' ? 'dark' : 'light';
-      root.dataset.theme = next;
-      try {
-        localStorage.setItem('tf-theme', next);
-      } catch (e) {}
+    if (themeButton) {
+      themeButton.addEventListener('click', function () {
+        var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('tf-theme', next);
+        } catch (e) {}
+        label();
+      });
       label();
-    });
+    }
 
-    label();
+    var languageButton = document.querySelector('[data-lang-disabled]');
+    var languageHint = document.querySelector('[data-lang-hint]');
+    var hintTimer;
+
+    if (languageButton && languageHint) {
+      languageButton.addEventListener('click', function (event) {
+        event.preventDefault();
+        languageHint.hidden = false;
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(function () {
+          languageHint.hidden = true;
+        }, 2400);
+      });
+    }
 
     var mq = window.matchMedia('(prefers-color-scheme: light)');
     var onChange = function (event) {
@@ -77,7 +107,7 @@ const pathname = Astro.url.pathname;
       } catch (e) {}
       if (!stored) {
         root.dataset.theme = event.matches ? 'light' : 'dark';
-        label();
+        if (themeButton) label();
       }
     };
     if (mq.addEventListener) mq.addEventListener('change', onChange);

@@ -8,7 +8,6 @@ import { SITE } from '../lib/site';
 >
   <header class="page-head">
     <div class="container">
-      <p class="eyebrow">更新日志</p>
       <h1>有版本，才有发布说明。</h1>
       <p class="lead">
         本页由真实发布记录生成。TermFlow 尚无公开版本，因此没有可展示的版本历史——
@@ -20,11 +19,9 @@ import { SITE } from '../lib/site';
   <section class="section section--tight section--flush">
     <div class="container">
       <div class="empty-state">
-        <p class="eyebrow">发布记录</p>
         <h2>尚未公开发布任何版本。</h2>
         <p>
-          本页的第一条记录将是首个公开版本，包含版本号、发布日期、变更、修复与已知问题，
-          均复制自 GitHub Release 记录。
+          首个公开版本发布后，这里将展示版本号、发布日期、变更、修复与已知问题。
         </p>
         <div class="btn-row" style="justify-content:center">
           <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
@@ -34,40 +31,6 @@ import { SITE } from '../lib/site';
             仓库 <span aria-hidden="true">↗</span>
           </a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">条目格式</p>
-        <h2>每条发布记录将包含什么。</h2>
-        <p>
-          结构预先固定，以确保更新日志与仓库、下载页保持一致。
-        </p>
-      </div>
-
-      <div class="grid grid-3">
-        <div class="card">
-          <h3>版本与日期</h3>
-          <p>来自发布记录的确切版本字符串与发布日期。</p>
-        </div>
-        <div class="card">
-          <h3>新增与修复</h3>
-          <p>仅列用户可见的变更，按“新增、变更、修复”分组。</p>
-        </div>
-        <div class="card">
-          <h3>已知问题</h3>
-          <p>该版本仍然存在的功能限制。</p>
-        </div>
-      </div>
-
-      <div class="callout callout--info" style="margin-top:28px">
-        <strong>这里不会列出开发构建。</strong>
-        <span>
-          内部构建与开发快照不是正式版本，本站不会为其提供版本条目、下载链接或更新历史。
-        </span>
       </div>
     </div>
   </section>

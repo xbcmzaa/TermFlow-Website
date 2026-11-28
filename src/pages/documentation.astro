@@ -21,7 +21,6 @@ const docs = [
 >
   <header class="page-head">
     <div class="container">
-      <p class="eyebrow">文档</p>
       <h1>逐个功能了解 TermFlow。</h1>
       <p class="lead">
         针对当前能力的实用指南，覆盖每个功能模块的使用方式。
@@ -32,7 +31,6 @@ const docs = [
   <section class="section section--tight section--flush">
     <div class="container docs-layout">
       <nav class="docs-nav" aria-label="文档章节">
-        <strong>本页内容</strong>
         {docs.map((doc) => <a href={`#${doc.id}`}>{doc.title}</a>)}
       </nav>
 
