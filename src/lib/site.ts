@@ -15,7 +15,6 @@ export const SITE = {
 export const NAV = [
   { label: '首页', path: '/' },
   { label: '功能', path: '/features/' },
-  { label: '截图', path: '/screenshots/' },
   { label: '下载', path: '/download/' },
   { label: '文档', path: '/documentation/' },
   { label: '更新日志', path: '/changelog/' },

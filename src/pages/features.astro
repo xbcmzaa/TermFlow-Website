@@ -1,120 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Screenshot from '../components/Screenshot.astro';
 import { withBase } from '../lib/site';
 
 const base = import.meta.env.BASE_URL;
 
-const features = [
-  {
-    id: 'ssh',
-    icon: 'terminal',
-    eyebrow: 'SSH',
-    title: '跟得上你会话节奏的终端。',
-    lead: '使用密码或公钥连接，保持会话有序，在多个 shell 之间切换而不丢失位置。',
-    status: '本地已验证',
-    badgeClass: 'badge--verified',
-    shot: 'feature-ssh',
-    items: [
-      '密码与公钥认证，并校验主机密钥。',
-      '多会话、标签页与分屏终端视图。',
-      '会话分组、收藏与快速搜索。',
-      '向同一工作区中选定的 shell 广播输入。',
-      '命令建议、快捷命令与多行本地命令编辑器。',
-    ],
-    note: '已通过本地与自动化测试。真实生产 SSH 服务器与高延迟网络仍在验证中。',
-  },
-  {
-    id: 'sftp',
-    icon: 'files',
-    eyebrow: 'SFTP',
-    title: '不离开终端工作流也能传输文件。',
-    lead: '双栏文件管理器让本地与远程目录并排显示，传输中心统一管理所有进行中的任务。',
-    status: '本地已验证',
-    badgeClass: 'badge--verified',
-    shot: 'feature-sftp',
-    items: [
-      '双栏本地/远程浏览与目录导航。',
-      '上传、下载、删除、重命名、新建目录与修改权限。',
-      '排序、列表与视图选项，以及目录缓存与预取。',
-      'Quick Look 预览与下载文件拖出到 Finder。',
-      '传输中心，含进度、断点续传与冲突处理。',
-    ],
-    note: '本地测试覆盖主要流程。高延迟与弱网表现尚未基准测试。',
-  },
-  {
-    id: 'rdp',
-    icon: 'desktop',
-    eyebrow: 'RDP',
-    title: '在原生 macOS 窗口中打开 Windows 桌面。',
-    lead: '基于进程内 FreeRDP 运行时与 Metal 渲染的 RDP 客户端，提供原生应用应有的会话控制。',
-    status: '真机验收中',
-    badgeClass: 'badge--pending',
-    shot: 'feature-rdp',
-    items: [
-      '原生 Metal 渲染的 Windows 远程桌面。',
-      '认证、证书信任与重新认证流程。',
-      '键盘映射（默认 ⌘ → Win）与 Ctrl+Alt+Delete。',
-      '双向文本剪贴板。',
-      '本地→远程文件传输与自动分辨率处理。',
-    ],
-    note: 'RDP 已实现，但尚未完成真实 Windows 验收。远程→本地传输进度/取消、多显示器、Gateway、音频重定向与自动重连暂不支持。',
-  },
-  {
-    id: 'vnc',
-    icon: 'screen',
-    eyebrow: 'VNC',
-    title: '连接你已经在用的远程桌面。',
-    lead: '面向受支持 RFB 服务器的 VNC 客户端，支持动态分辨率与多显示器映射，适合日常远程访问。',
-    status: '真实服务器验收中',
-    badgeClass: 'badge--pending',
-    shot: 'feature-vnc',
-    items: [
-      'RFB 连接与认证。',
-      '支持编码的帧缓冲解码。',
-      '动态分辨率与多显示器显示映射。',
-      '通过 SFTP 通道传输文件。',
-      '在 macOS 窗口内进行显示与输入交互。',
-    ],
-    note: '目标环境支持取决于 VNC 服务器实现。真实服务器验收仍在进行，不宣称通用兼容。',
-  },
-  {
-    id: 'workspace',
-    icon: 'workspace',
-    eyebrow: '工作区',
-    title: '把相关会话留在同一个视图里。',
-    lead: '工作区不只是标签列表：它承载属于同一任务的会话与终端布局。',
-    status: '本地已验证',
-    badgeClass: 'badge--verified',
-    shot: 'feature-workspace',
-    items: [
-      '将多个会话与终端视图组织在一起。',
-      '在单终端与多终端布局之间切换。',
-      '将广播输入限定在工作区，而非所有打开的 shell。',
-      '回到任务时恢复已保存的布局。',
-    ],
-    note: '工作区行为、多视图布局与广播隔离已由本地测试覆盖。',
-  },
-  {
-    id: 'ai',
-    icon: 'ai',
-    eyebrow: 'AI',
-    title: '有明确权限边界的助手。',
-    lead: 'TermFlow 连接外部 AI 服务商。由你决定助手能否读取、建议或执行，并在需要时逐项批准。',
-    status: '需外部服务商',
-    badgeClass: 'badge--planned',
-    shot: 'feature-ai',
-    items: [
-      'OpenAI、OpenAI 兼容端点、Anthropic、Google Gemini 与 Ollama 服务商。',
-      '只读、手动审批与完全访问三种权限模式。',
-      '上下文管理、压缩与附件处理。',
-      '敏感信息遮罩与 AI 安全审计记录。',
-    ],
-    note: '不内置本地模型。调用真实厂商 API 需自备密钥，且不属于本地验证范围。Ollama 是由你自行运行的外部服务。',
-  },
+const connections = [
+  { name: 'SSH', status: '本地已验证', badge: 'badge--verified', note: '连接、认证、多会话、多视图与广播通过本地测试。' },
+  { name: 'SFTP', status: '本地已验证', badge: 'badge--verified', note: '双栏浏览、文件操作、传输与续传通过本地测试。' },
+  { name: 'RDP', status: '真机验收中', badge: 'badge--pending', note: '原生渲染与认证已实现，真实 Windows 验收进行中。' },
+  { name: 'VNC', status: '真实服务器验收中', badge: 'badge--pending', note: 'RFB 连接与帧解码已实现，真实服务器验收进行中。' },
 ] as const;
 
-const notAvailable = [
+const notYet = [
   'RDP 远程→本地传输的进度与取消',
   'RDP 多显示器、Gateway、音频重定向与自动重连',
   '内置本地 AI 模型',
@@ -124,42 +21,169 @@ const notAvailable = [
 ---
 <BaseLayout
   title="功能"
-  description="TermFlow 的 SSH、SFTP、RDP、VNC、工作区与 AI 能力，逐模块如实标注验证状态。"
+  description="TermFlow 的核心能力：统一连接、多视图与工作区、命令补全与快捷命令、SFTP 双栏与传输管理、AI 辅助与原生 macOS 体验。"
 >
   <header class="page-head">
     <div class="container">
       <p class="eyebrow">功能</p>
-      <h1>一个为远程工作准备的原生工作台。</h1>
+      <h1>少数核心能力，做进一个原生工作台。</h1>
       <p class="lead">
-        下面的每个模块都会说明已实现什么、已验证什么，以及哪些仍在等待真机验收。
-        未完成的功能不会被写成已完成。
+        不再按协议罗列功能。SSH、SFTP、RDP、VNC 是一项基础连接能力；下面聚焦真正
+        影响日常效率的部分，并如实标注每项的验证状态。
       </p>
       <nav class="anchor-list" aria-label="功能章节">
-        {features.map((feature) => <a href={`#${feature.id}`}>{feature.eyebrow}</a>)}
+        <a href="#connections">统一连接</a>
+        <a href="#workspace">多视图与工作区</a>
+        <a href="#commands">命令效率</a>
+        <a href="#transfer">文件传输</a>
+        <a href="#ai">AI 辅助</a>
+        <a href="#native">原生体验</a>
         <a href="#not-yet">尚未提供</a>
       </nav>
     </div>
   </header>
 
-  <div class="container">
-    {
-      features.map((feature) => (
-        <section class="feature-row reveal" id={feature.id}>
-          <div class="feature-copy">
-            <p class="eyebrow">{feature.eyebrow}</p>
-            <h2>{feature.title}</h2>
-            <p class="lead">{feature.lead}</p>
-            <span class={`badge ${feature.badgeClass}`} style="margin-bottom:18px">{feature.status}</span>
-            <ul class="feature-list">
-              {feature.items.map((item) => <li>{item}</li>)}
-            </ul>
-            <p class="limit-note">{feature.note}</p>
-          </div>
-          <Screenshot id={feature.shot} />
-        </section>
-      ))
-    }
-  </div>
+  <section class="section" id="connections">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">基础能力</p>
+        <h2>统一连接：SSH、SFTP、RDP、VNC 在一个窗口。</h2>
+        <p>
+          四种连接不是四个割裂的工具，而是同一份会话列表里的不同连接类型。
+        </p>
+      </div>
+      <ul class="feature-list">
+        <li>密码、公钥与证书认证，首次连接校验主机密钥。</li>
+        <li>在同一窗口内切换终端、文件管理与远程桌面。</li>
+        <li>会话分组、收藏与快速搜索。</li>
+        <li>本地配置，无需账号或云同步。</li>
+      </ul>
+      <div class="table-wrap" style="margin-top:26px">
+        <table class="status-table">
+          <thead>
+            <tr><th scope="col">连接类型</th><th scope="col">状态</th><th scope="col">说明</th></tr>
+          </thead>
+          <tbody>
+            {
+              connections.map((item) => (
+                <tr>
+                  <td>{item.name}</td>
+                  <td><span class={`badge ${item.badge}`}>{item.status}</span></td>
+                  <td>{item.note}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="workspace">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">组织方式</p>
+        <h2>多视图与工作区。</h2>
+        <p>
+          工作区承载属于同一任务的会话与终端布局，是布局与上下文边界，而不是单独的连接类型。
+        </p>
+      </div>
+      <ul class="feature-list">
+        <li>在单终端与多终端布局之间切换，并排比较两个 shell。</li>
+        <li>保存布局，回到任务时直接恢复，而不是重新搭标签。</li>
+        <li>广播输入限定在当前工作区，避免发送到无关主机。</li>
+        <li>把生产、预发与网络设备会话分到不同工作区。</li>
+      </ul>
+      <p class="small muted" style="margin-top:14px">
+        状态：多会话组织、多视图布局与工作区范围内的广播已由本地测试覆盖。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="commands">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">输入效率</p>
+        <h2>命令补全与快捷命令。</h2>
+        <p>
+          减少重复输入，让注意力留在命令本身，而不是窗口切换和手工拼接。
+        </p>
+      </div>
+      <ul class="feature-list">
+        <li>命令建议，补全常用命令与参数。</li>
+        <li>快捷命令，一键执行固定操作。</li>
+        <li>多行本地命令编辑器，长命令先在本地写好再发送。</li>
+        <li>按名称、主机、用户或分组快速搜索会话。</li>
+      </ul>
+      <p class="small muted" style="margin-top:14px">
+        状态：命令建议、快捷命令与本地命令编辑器已在本地测试中验证。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="transfer">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">文件流转</p>
+        <h2>SFTP 双栏与传输管理。</h2>
+        <p>
+          本地与远程目录并排显示，所有进行中的传输在同一个地方管理。
+        </p>
+      </div>
+      <ul class="feature-list">
+        <li>双栏浏览，目录导航与路径栏保持同步。</li>
+        <li>上传、下载、删除、重命名、新建目录与修改权限。</li>
+        <li>传输中心显示进度，支持断点续传与冲突处理。</li>
+        <li>Quick Look 预览，或把下载的文件拖出到 Finder。</li>
+      </ul>
+      <p class="small muted" style="margin-top:14px">
+        状态：SFTP 主要流程已由本地测试覆盖。弱网与高延迟表现尚未基准测试。
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="ai">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">可选增强</p>
+        <h2>AI 辅助，权限可控。</h2>
+        <p>
+          TermFlow 连接外部 AI 服务商。由你决定助手能否读取、建议或执行，并在需要时逐项批准。
+        </p>
+      </div>
+      <ul class="feature-list">
+        <li>支持 OpenAI、OpenAI 兼容端点、Anthropic、Google Gemini 与 Ollama。</li>
+        <li>只读、手动审批与完全访问三种权限模式。</li>
+        <li>上下文管理、压缩与附件处理。</li>
+        <li>敏感信息遮罩与 AI 安全审计记录。</li>
+      </ul>
+      <div class="callout callout--warn" style="margin-top:22px">
+        <strong>不内置本地模型</strong>
+        <span>
+          TermFlow 不打包也不运行本地模型。调用真实厂商 API 需自备密钥，且不属于本地验证
+          范围。Ollama 是由你自行运行的外部服务。
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="native">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">平台基础</p>
+        <h2>原生 macOS 体验。</h2>
+        <p>
+          遵循 macOS 的交互与视觉规范，而不是把一个网页装进窗口。
+        </p>
+      </div>
+      <ul class="feature-list">
+        <li>基于 SwiftUI 与 AppKit 规范构建。</li>
+        <li>RDP 与 VNC 远程桌面由 Metal 渲染。</li>
+        <li>会话、密钥与设置保存在本地，诊断日志也不自动上传。</li>
+        <li>没有统计、广告或跟踪脚本，也不需要账号。</li>
+      </ul>
+    </div>
+  </section>
 
   <section class="section" id="not-yet">
     <div class="container">
@@ -172,7 +196,7 @@ const notAvailable = [
       </div>
 
       <div class="grid grid-2">
-        {notAvailable.map((item) => (
+        {notYet.map((item) => (
           <div class="card">
             <span class="badge badge--no">暂不支持</span>
             <h3>{item}</h3>
@@ -194,12 +218,12 @@ const notAvailable = [
     <div class="container">
       <div class="cta-band">
         <div>
-          <h2>看看真实界面。</h2>
-          <p>截图槽位已按真实 TermFlow 截图准备——没有示意图，没有渲染概念图。</p>
+          <h2>继续了解细节。</h2>
+          <p>文档里的每个步骤都与这里的验证状态一致，没有额外的路线图承诺。</p>
         </div>
         <div class="btn-row">
-          <a class="btn btn-primary" href={withBase('/screenshots/', base)}>查看截图</a>
-          <a class="btn btn-secondary" href={withBase('/documentation/', base)}>阅读文档</a>
+          <a class="btn btn-primary" href={withBase('/documentation/', base)}>阅读文档</a>
+          <a class="btn btn-secondary" href={withBase('/download/', base)}>查看下载状态</a>
         </div>
       </div>
     </div>

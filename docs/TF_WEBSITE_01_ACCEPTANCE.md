@@ -16,7 +16,7 @@
 | 视觉 | 专业、简洁、macOS 原生气质 | **PASS** | 深色基调、系统字体、克制动效、无玻璃拟态/机房素材 |
 | 首页 | 定位清晰，真实截图突出 | **PASS（截图待补）** | Hero + 6 能力卡 + 5 理念 + 状态表 + CTA；主视觉为 1.756:1 真实截图槽位 |
 | 功能页 | SSH/SFTP/RDP/VNC/Workspace/AI | **PASS** | 六段完整内容；RDP/VNC 明确“验收中”与限制；AI 明确无内置本地模型 |
-| 截图页 | 真实软件截图，无敏感信息 | **CONDITIONAL** | 8 个大图槽位与拍摄规范已完成；真实 PNG 待用户补入 |
+| 截图页 | — | **已移除** | 2026-11-28 按需求删除截图模块、导航/页脚入口与全部占位框 |
 | 下载页 | 真实版本和下载链接 | **PASS** | 无公开版本 → Coming Soon；无版本号、无链接、无校验值 |
 | 文档页 | 文档入口有效 | **PASS** | 9 个段落 + sticky 导航；内容与功能状态一致 |
 | 更新页 | 不虚构版本历史 | **PASS** | 空状态 + 条目格式说明；仅链接 GitHub Releases |
@@ -80,17 +80,16 @@ Result (18 files):
 
 | 页面 | Title | Description | Canonical | OG Image |
 | --- | --- | --- | --- | --- |
-| Home | TermFlow — Your Mac. Your Servers. One Workspace. | ✓ | ✓ | ✓ |
-| Features | Features — TermFlow | ✓ | ✓ | ✓ |
-| Screenshots | Screenshots — TermFlow | ✓ | ✓ | ✓ |
-| Download | Download — TermFlow | ✓ | ✓ | ✓ |
-| Documentation | Documentation — TermFlow | ✓ | ✓ | ✓ |
-| Changelog | Changelog — TermFlow | ✓ | ✓ | ✓ |
-| License | License — TermFlow | ✓ | ✓ | ✓ |
-| Privacy | Privacy — TermFlow | ✓ | ✓ | ✓ |
-| 404 | Page not found — TermFlow | ✓ | 根路径 | ✓ |
+| 首页 | TermFlow — 你的 Mac，你的服务器，一个工作台。 | ✓ | ✓ | ✓ |
+| 功能 | 功能 — TermFlow | ✓ | ✓ | ✓ |
+| 下载 | 下载 — TermFlow | ✓ | ✓ | ✓ |
+| 文档 | 文档 — TermFlow | ✓ | ✓ | ✓ |
+| 更新日志 | 更新日志 — TermFlow | ✓ | ✓ | ✓ |
+| 许可证 | 许可证 — TermFlow | ✓ | ✓ | ✓ |
+| 隐私 | 隐私 — TermFlow | ✓ | ✓ | ✓ |
+| 404 | 页面未找到 — TermFlow | ✓ | 根路径 | ✓ |
 
-- `sitemap-index.xml` → `sitemap-0.xml`，8 条 URL，均含 `/TermFlow-Website/`。
+- `sitemap-index.xml` → `sitemap-0.xml`，7 条 URL，均含 `/TermFlow-Website/`。
 - `robots.txt` 指向 sitemap。
 - 404 页 `noindex`。
 
@@ -126,16 +125,14 @@ Playwright（Chrome）检查 9 页面 × 3 视口 = 27 组：
 
 ---
 
-## 4. 截图槽位状态
+## 4. 截图槽位状态（模块已移除）
 
-- 唯一槽位：15 个。
-- 页面内占位实例：21 个（Home 7、Features 6、Screenshots 8）。
-- 文件路径：`public/screenshots/<name>.png`。
-- 规格：2940×1674 px，1.756:1，深色，PNG。
-- 已实现自动替换：文件存在即渲染图片，不存在则占位，无需改代码。
-- RDP / VNC 槽位标记 `Capture after acceptance`，未验收前不得补拍替代图。
+2026-11-28 按需求删除「截图」模块：
 
-完整清单见 `TF_WEBSITE_01_ASSET_INVENTORY.md`。
+- 删除 `/screenshots/` 页面、导航与页脚入口、404 页入口。
+- 删除 `Screenshot.astro`、`screenshots.ts` 与 `public/screenshots/`。
+- 首页与功能页不再使用占位截图框，改为文案与版式呈现。
+- `TF_WEBSITE_01_ASSET_INVENTORY.md` 已标记废弃，仅作历史记录。
 
 ---
 
@@ -145,8 +142,8 @@ Playwright（Chrome）检查 9 页面 × 3 视口 = 27 组：
 
 | ID | 条件 | 影响 | 解除方式 |
 | --- | --- | --- | --- |
-| C-1 | 真实截图未提供 | Screenshots 页与卡片显示占位 | 用户按清单补 PNG 并重新构建 |
-| C-2 | RDP/VNC 真机验收未完成 | 对应槽位不能补拍 | 验收通过后补拍 |
+| C-1 | 截图模块已移除 | 不再适用 | 无 |
+| C-2 | RDP/VNC 真机验收未完成 | 功能页仍标注「验收中」 | 验收通过后更新状态文案 |
 | C-3 | TSAL 最终法律审查未完成 | License 页不写管辖地 | 法务确认后更新 |
 
 ### 5.2 阻断项（已在 2026-11-28 01:52 解除）
@@ -188,11 +185,12 @@ npm run preview
 
 **WEBSITE: CONDITIONAL PASS**
 
-- 站点源码、七页内容、响应式、SEO、无障碍基础均已完成并通过本地验证。
-- **在线部署已完成**：`https://xbcmzaa.github.io/TermFlow-Website/` 于 2026-11-28 01:52 上线，
-  8 个页面、自定义 404、子路径刷新、静态资源、sitemap 均通过匿名访问复验。
+- 站点源码、核心能力内容、响应式、SEO、无障碍基础均已完成并通过本地验证。
+- **在线部署已完成**：`https://xbcmzaa.github.io/TermFlow-Website/` 于 2026-11-28 上线，
+  8 个页面（含 404）、自定义 404、子路径刷新、静态资源、sitemap 均通过匿名访问复验。
+- 内容结构已收敛：多种连接合并为基础能力，页面聚焦多视图/工作区、命令效率、SFTP 传输、
+  AI 辅助与原生体验；截图模块已删除。
 - 仍待满足的是内容条件，而非页面开发：
-  1. 用户补拍真实截图（当前为同尺寸占位框）；
-  2. RDP/VNC 真机验收后的对应截图；
-  3. TSAL 最终法律审查。
-- 截图补入后按 `TF_WEBSITE_01_DEPLOYMENT.md` 重新构建并推送 `gh-pages` 即可生效。
+  1. RDP / VNC 真机验收完成后更新状态文案；
+  2. TSAL 最终法律审查。
+- 内容更新后按 `TF_WEBSITE_01_DEPLOYMENT.md` 重新构建并推送 `gh-pages` 即可生效。

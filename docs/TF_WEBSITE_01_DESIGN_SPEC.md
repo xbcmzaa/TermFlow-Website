@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | `/` | Home | 定位、核心能力、产品理念、发布状态、CTA |
 | `/features/` | Features | SSH / SFTP / RDP / VNC / Workspace / AI 详情与边界 |
-| `/screenshots/` | Screenshots | 8 个大图槽位 + 拍摄规范 |
+| `/features/` | Features | 核心能力分组（统一连接、工作区、命令效率、传输、AI、原生体验） |
 | `/download/` | Download | Coming Soon、系统要求、安装流程 |
 | `/documentation/` | Documentation | 9 个文档段落 + 侧边导航 |
 | `/changelog/` | Changelog | 无公开版本的空状态与条目格式 |
@@ -24,7 +24,7 @@
 
 ### 1.2 导航
 
-- 顶部固定：Home / Features / Screenshots / Download / Documentation / Changelog / GitHub
+- 顶部固定：首页 / 功能 / 下载 / 文档 / 更新日志 / GitHub
 - 页脚四组：Product / Resources / Project / 版权与许可证提示
 - 所有站内链接经 `withBase()` 拼接 `/TermFlow-Website` 子路径
 - 移动端：`<900px` 折叠为汉堡菜单，点击链接自动收起

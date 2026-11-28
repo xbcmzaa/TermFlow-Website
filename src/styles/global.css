@@ -539,6 +539,65 @@ hr {
   margin-top: 8px;
 }
 
+/* ---------- hero capability panel (text only) ---------- */
+
+.hero-panel {
+  margin-top: 8px;
+  padding: clamp(22px, 3vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--bg-elevated), var(--panel));
+}
+
+.hero-panel-head {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.hero-panel-kicker {
+  color: var(--muted-2);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-panel-head strong {
+  font-size: 1.16rem;
+}
+
+.conn-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conn-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.conn-list .badge {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.hero-panel-note {
+  margin: 16px 0 0;
+  color: var(--muted-2);
+  font-size: 0.84rem;
+}
+
 /* ---------- screenshot frames ---------- */
 
 .shot {

@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Screenshot from '../components/Screenshot.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, withBase } from '../lib/site';
 
@@ -9,61 +8,47 @@ const base = import.meta.env.BASE_URL;
 const capabilities = [
   {
     icon: 'terminal',
-    title: 'SSH 终端',
-    text: '多会话、标签页、分屏视图与广播输入，并用工作区把相关终端组织在一起。',
-    shot: 'feature-ssh',
+    title: '统一连接',
+    text: 'SSH、SFTP、RDP 与 VNC 共用一份会话列表、一个窗口和一套工作流。',
+    badge: 'RDP / VNC 真机验收中',
+    badgeClass: 'badge--pending',
+  },
+  {
+    icon: 'workspace',
+    title: '多视图与工作区',
+    text: '把相关会话与终端视图组织成可随时返回的布局，切换任务不丢失上下文。',
+    badge: '本地已验证',
+    badgeClass: 'badge--verified',
+  },
+  {
+    icon: 'terminal',
+    title: '命令补全与快捷命令',
+    text: '命令建议、快捷命令与多行本地命令编辑器，减少重复输入。',
     badge: '本地已验证',
     badgeClass: 'badge--verified',
   },
   {
     icon: 'files',
-    title: 'SFTP 文件管理',
-    text: '双栏浏览、文件操作、预览，以及带进度与恢复能力的传输中心。',
-    shot: 'feature-sftp',
-    badge: '本地已验证',
-    badgeClass: 'badge--verified',
-  },
-  {
-    icon: 'desktop',
-    title: 'RDP 远程桌面',
-    text: '原生 Metal 渲染的 RDP 客户端，支持认证、键盘映射与文本剪贴板。',
-    shot: 'feature-rdp',
-    badge: '真机验收中',
-    badgeClass: 'badge--pending',
-  },
-  {
-    icon: 'screen',
-    title: 'VNC 远程桌面',
-    text: '连接受支持的 RFB 服务器，支持动态分辨率、多显示器映射与文件传输。',
-    shot: 'feature-vnc',
-    badge: '真实服务器验收中',
-    badgeClass: 'badge--pending',
-  },
-  {
-    icon: 'workspace',
-    title: '工作区',
-    text: '把会话与终端视图组织成可随时返回的布局，不丢失上下文。',
-    shot: 'feature-workspace',
+    title: 'SFTP 双栏与传输管理',
+    text: '双栏浏览、进度跟踪、断点续传与冲突处理集中在一处。',
     badge: '本地已验证',
     badgeClass: 'badge--verified',
   },
   {
     icon: 'ai',
-    title: 'AI 集成',
-    text: '连接外部 AI 服务商，可选只读、手动审批或完全访问模式。',
-    shot: 'feature-ai',
+    title: 'AI 辅助',
+    text: '连接外部服务商，支持只读、手动审批与完全访问，敏感信息可遮罩。',
     badge: '需外部服务商',
     badgeClass: 'badge--planned',
   },
+  {
+    icon: 'screen',
+    title: '原生 macOS 体验',
+    text: 'SwiftUI 与 AppKit 规范构建，远程桌面由 Metal 渲染，配置保存在本地。',
+    badge: '本地已验证',
+    badgeClass: 'badge--verified',
+  },
 ] as const;
-
-const principles = [
-  { title: '原生 macOS 体验', text: '基于 SwiftUI 与 AppKit 规范构建，而非套壳网页。' },
-  { title: '统一远程管理', text: 'SSH、SFTP、RDP 与 VNC 共享同一个窗口、同一份会话列表与同一套工作流。' },
-  { title: '本地配置', text: '会话、密钥与设置都保存在你的 Mac 上，无需账号或云同步。' },
-  { title: '高效文件传输', text: '双栏 SFTP、进度跟踪、断点续传与冲突处理集中在一处。' },
-  { title: '灵活工作区', text: '分组会话、拆分终端，保留适合当前任务的布局。' },
-];
 ---
 <BaseLayout>
   <section class="hero">
@@ -88,8 +73,18 @@ const principles = [
         </div>
       </div>
 
-      <div class="hero-shot">
-        <Screenshot id="hero-main-window" priority={true} />
+      <div class="hero-panel" aria-label="连接能力概览">
+        <div class="hero-panel-head">
+          <span class="hero-panel-kicker">一个窗口</span>
+          <strong>四种连接，统一管理</strong>
+        </div>
+        <ul class="conn-list">
+          <li><span>SSH</span><span class="badge badge--verified">本地已验证</span></li>
+          <li><span>SFTP</span><span class="badge badge--verified">本地已验证</span></li>
+          <li><span>RDP</span><span class="badge badge--pending">真机验收中</span></li>
+          <li><span>VNC</span><span class="badge badge--pending">真实服务器验收中</span></li>
+        </ul>
+        <p class="hero-panel-note">原生 Metal 渲染 · 配置保存在本地 · 无需账号</p>
       </div>
     </div>
   </section>
@@ -98,10 +93,10 @@ const principles = [
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">核心能力</p>
-        <h2>在远程机器上工作，所需的一切。</h2>
+        <h2>把远程工作收进一个原生窗口。</h2>
         <p>
-          TermFlow 把远程工作的日常环节收进一个原生窗口。每个模块都标注真实的验证状态，
-          而不是路线图承诺。
+          连接只是起点。TermFlow 把日常最常用的会话组织、命令输入、文件传输与 AI 辅助
+          做进同一套界面，每个模块都标注真实验证状态。
         </p>
       </div>
 
@@ -109,7 +104,6 @@ const principles = [
         {
           capabilities.map((item) => (
             <article class="card feature-card reveal">
-              <Screenshot id={item.shot} compact={true} caption={false} />
               <div class="feature-card-body">
                 <span class="card-icon"><Icon name={item.icon} /></span>
                 <h3>{item.title}</h3>
@@ -120,30 +114,10 @@ const principles = [
           ))
         }
       </div>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">设计原则</p>
-        <h2>为 Mac 打造，而非简单移植。</h2>
-        <p>
-          TermFlow 围绕 macOS 的交互习惯设计，贴合开发者与运维在终端、文件和远程桌面之间
-          实际切换的方式。
-        </p>
-      </div>
-
-      <div class="principles">
-        {
-          principles.map((item) => (
-            <div class="principle">
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
-          ))
-        }
-      </div>
+      <p class="small muted" style="margin-top:22px">
+        完整说明与模块边界见<a href={withBase('/features/', base)}>功能</a>页面。
+      </p>
     </div>
   </section>
 

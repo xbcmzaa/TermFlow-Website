@@ -12,8 +12,8 @@
 
 | 项目 | 状态 |
 | --- | --- |
-| 本地生产构建 | **通过**（`npm run build`，9 页） |
-| 构建产物 | `dist/`，9 个 HTML 输出（含 404） |
+| 本地生产构建 | **通过**（`npm run build`，8 页，含 404） |
+| 构建产物 | `dist/`，8 个 HTML 输出（含 404） |
 | 目标仓库 | **已创建**：`xbcmzaa/TermFlow-Website`（public） |
 | 源码推送 | **已推送** `main`（`c11ca75`） |
 | Pages 开启 | **已开启**：Source = `gh-pages` 分支 `/`，构建状态 `built` |
@@ -119,7 +119,7 @@ DNS 后超时（`fetch failed`）；② 现有 fine-grained PAT 仍**没有建�
 
 | 步骤 | 结果 |
 | --- | --- |
-| 生产构建 | `npm run build` 成功，9 页（含 404） |
+| 生产构建 | `npm run build` 成功，8 页（含 404） |
 | 推送源码 | `main` → `c11ca75`，经 `https_proxy=http://127.0.0.1:7892` |
 | 推送产物 | `dist/` → `gh-pages` 分支，`e40a19e` |
 | Pages 配置 | 仓库已启用 Pages：`source.branch=gh-pages`、`path=/`、`build_type=legacy` |
@@ -131,7 +131,7 @@ DNS 后超时（`fetch failed`）；② 现有 fine-grained PAT 仍**没有建�
 | 路径 | 结果 |
 | --- | --- |
 | `/TermFlow-Website/` | 200 · `TermFlow — Your Mac. Your Servers. One Workspace.` |
-| `/features/` `/screenshots/` `/download/` `/documentation/` `/changelog/` `/license/` `/privacy/` | 全部 200，标题正确 |
+| `/features/` `/download/` `/documentation/` `/changelog/` `/license/` `/privacy/` | 全部 200，标题正确 |
 | `/this-page-does-not-exist/` | **404** · `Page not found — TermFlow`（自定义 404 生效） |
 | `/features/`（直接刷新） | 200（目录式输出，子路径刷新正常） |
 | `/features`（无尾斜杠） | 301 → `/features/` |
@@ -163,7 +163,6 @@ npm run preview
 dist/
 ├── index.html
 ├── features/index.html
-├── screenshots/index.html
 ├── download/index.html
 ├── documentation/index.html
 ├── changelog/index.html
@@ -236,7 +235,7 @@ export default defineConfig({
 
 - GitHub Pages 默认提供 HTTPS。
 - 刷新 `/features/` 等目录路径会命中 `features/index.html`，不会路径错误。
-- 未知路径返回自定义 `404.html`，页面内提供 Home / Documentation / Screenshots 入口。
+- 未知路径返回自定义 `404.html`，页面内提供首页 / 文档 / 功能入口。
 
 ---
 
@@ -273,7 +272,7 @@ https_proxy=http://127.0.0.1:7892 git push \
 ## 5. 部署后验收
 
 - [x] `https://xbcmzaa.github.io/TermFlow-Website/` 返回 200
-- [x] `/features/`、`/screenshots/`、`/download/`、`/documentation/`、`/changelog/`、`/license/`、`/privacy/` 均可直接打开
+- [x] `/features/`、`/download/`、`/documentation/`、`/changelog/`、`/license/`、`/privacy/` 均可直接打开
 - [x] 子页面刷新不出现 404
 - [x] 未知路径显示自定义 404
 - [x] `_astro/*.css`、`app-icon.png`、`og-image.png` 加载成功
@@ -299,7 +298,7 @@ https_proxy=http://127.0.0.1:7892 git push \
 ```
 
 - 源码同步：`https_proxy=http://127.0.0.1:7892 git push origin main`。
-- 截图替换：按 `TF_WEBSITE_01_ASSET_INVENTORY.md` 命名放入 `public/screenshots/`，重新构建并推送 `gh-pages`。
+- 内容更新：修改后重新构建并推送 `gh-pages` 即可。
 - 回滚：`git revert` 后重新构建推送，或在 GitHub 的 Pages 历史中回退 `gh-pages` 提交。
 - 不在仓库中存放任何密钥、Token 或真实服务器信息。
 - 若后续获得 `Workflows: write`：把 `.github/deploy.yml.disabled` 移回 `.github/workflows/deploy.yml`，

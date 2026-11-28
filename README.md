@@ -21,21 +21,10 @@ Node.js 22 or later is recommended.
 
 ## Pages
 
-`/` · `/features/` · `/screenshots/` · `/download/` · `/documentation/` · `/changelog/` · `/license/` · `/privacy/` · `404.html`
+`/` · `/features/` · `/download/` · `/documentation/` · `/changelog/` · `/license/` · `/privacy/` · `404.html`
 
-## Screenshot slots
-
-All product screenshots are real TermFlow window captures. Until a capture is supplied, the site renders a
-correctly sized placeholder instead of a mock or a concept image.
-
-- Put PNG files in `public/screenshots/` using the exact file names listed in
-  `docs/TF_WEBSITE_01_ASSET_INVENTORY.md`.
-- Standard: **2940 × 1674 px**, 1.756:1 (1470 × 837 pt at 2×), dark appearance, PNG.
-- The build detects an existing file and replaces the placeholder automatically. No code change is needed.
-- Never include real IPs, hostnames, usernames, email addresses, keys or credentials.
-- Do not modify the app to stage a screenshot.
-
-RDP and VNC slots must stay empty until real-device acceptance is complete.
+The site is localized to Simplified Chinese (`lang="zh-CN"`). TermFlow and the protocol abbreviations
+SSH / SFTP / RDP / VNC stay unchanged.
 
 ## Deployment
 
