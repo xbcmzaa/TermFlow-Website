@@ -87,6 +87,7 @@ const base = import.meta.env.BASE_URL;
         <li>多行本地命令编辑器，确认后再发送。</li>
         <li>按名称、主机、用户或分组搜索会话。</li>
       </ul>
+      <Shot id="commands-input" />
     </div>
   </section>
 
@@ -100,9 +101,10 @@ const base = import.meta.env.BASE_URL;
       </div>
       <ul class="feature-list">
         <li>支持 OpenAI、OpenAI 兼容端点、Anthropic、Google Gemini 和 Ollama。</li>
-        <li>权限分三档：只读、逐次确认、完全访问。</li>
+        <li>权限分三档：只读、手动批准、完全访问。</li>
         <li>可遮罩敏感信息，并保留操作记录。</li>
       </ul>
+      <Shot id="ai-assistant" />
       <div class="callout callout--warn" style="margin-top:22px">
         <strong>不内置本地模型</strong>
         <span>
