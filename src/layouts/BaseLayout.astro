@@ -22,14 +22,14 @@ const softwareJsonLd = {
   '@type': 'SoftwareApplication',
   name: 'TermFlow',
   applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'macOS 15.0 or later',
+  operatingSystem: 'macOS 15.0 或更高版本',
   description: SITE.description,
   url: SITE.url,
   license: SITE.license,
 };
 ---
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,10 +46,12 @@ const softwareJsonLd = {
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TermFlow" />
+    <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="TermFlow：你的 Mac，你的服务器，一个工作台。" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -57,12 +59,13 @@ const softwareJsonLd = {
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="TermFlow：你的 Mac，你的服务器，一个工作台。" />
 
     <link rel="sitemap" href={withBase('/sitemap-index.xml', base)} />
     <script type="application/ld+json" set:html={JSON.stringify(softwareJsonLd)} />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">跳到主要内容</a>
     <Header />
     <main id="main">
       <slot />

@@ -10,133 +10,133 @@ const features = [
     id: 'ssh',
     icon: 'terminal',
     eyebrow: 'SSH',
-    title: 'A terminal that keeps up with your sessions.',
-    lead: 'Connect with a password or a public key, keep sessions organized and work across several shells without losing your place.',
-    status: 'Verified locally',
+    title: '跟得上你会话节奏的终端。',
+    lead: '使用密码或公钥连接，保持会话有序，在多个 shell 之间切换而不丢失位置。',
+    status: '本地已验证',
     badgeClass: 'badge--verified',
     shot: 'feature-ssh',
     items: [
-      'Password and public-key authentication with host-key verification.',
-      'Multiple sessions, tabs and split terminal views.',
-      'Session groups, favorites and quick search.',
-      'Broadcast input to selected shells in the same workspace.',
-      'Command suggestions, quick commands and a multi-line local command editor.',
+      '密码与公钥认证，并校验主机密钥。',
+      '多会话、标签页与分屏终端视图。',
+      '会话分组、收藏与快速搜索。',
+      '向同一工作区中选定的 shell 广播输入。',
+      '命令建议、快捷命令与多行本地命令编辑器。',
     ],
-    note: 'Verified in local and automated tests. Real production SSH servers and high-latency networks are still being validated.',
+    note: '已通过本地与自动化测试。真实生产 SSH 服务器与高延迟网络仍在验证中。',
   },
   {
     id: 'sftp',
     icon: 'files',
     eyebrow: 'SFTP',
-    title: 'Move files without leaving the terminal workflow.',
-    lead: 'A dual-pane file manager that keeps local and remote directories side by side, with a transfer center for everything in flight.',
-    status: 'Verified locally',
+    title: '不离开终端工作流也能传输文件。',
+    lead: '双栏文件管理器让本地与远程目录并排显示，传输中心统一管理所有进行中的任务。',
+    status: '本地已验证',
     badgeClass: 'badge--verified',
     shot: 'feature-sftp',
     items: [
-      'Dual-pane local and remote browsing with directory navigation.',
-      'Upload, download, delete, rename, mkdir and permission changes.',
-      'Sorting, list and view options, plus directory cache and prefetch.',
-      'Quick Look preview and Finder drag-out for downloaded files.',
-      'Transfer center with progress, resume and conflict resolution.',
+      '双栏本地/远程浏览与目录导航。',
+      '上传、下载、删除、重命名、新建目录与修改权限。',
+      '排序、列表与视图选项，以及目录缓存与预取。',
+      'Quick Look 预览与下载文件拖出到 Finder。',
+      '传输中心，含进度、断点续传与冲突处理。',
     ],
-    note: 'Local tests cover the main flows. High-latency and weak-network behavior has not been benchmarked.',
+    note: '本地测试覆盖主要流程。高延迟与弱网表现尚未基准测试。',
   },
   {
     id: 'rdp',
     icon: 'desktop',
     eyebrow: 'RDP',
-    title: 'Windows desktops in a native macOS window.',
-    lead: 'An RDP client built on an in-process FreeRDP runtime and Metal rendering, with the session controls you expect from a native app.',
-    status: 'Real-device acceptance ongoing',
+    title: '在原生 macOS 窗口中打开 Windows 桌面。',
+    lead: '基于进程内 FreeRDP 运行时与 Metal 渲染的 RDP 客户端，提供原生应用应有的会话控制。',
+    status: '真机验收中',
     badgeClass: 'badge--pending',
     shot: 'feature-rdp',
     items: [
-      'Windows remote desktop with native Metal rendering.',
-      'Authentication, certificate trust and re-authentication flows.',
-      'Keyboard mapping (⌘ → Win by default) and Ctrl+Alt+Delete.',
-      'Text clipboard in both directions.',
-      'Local→Remote file transfer and automatic resolution handling.',
+      '原生 Metal 渲染的 Windows 远程桌面。',
+      '认证、证书信任与重新认证流程。',
+      '键盘映射（默认 ⌘ → Win）与 Ctrl+Alt+Delete。',
+      '双向文本剪贴板。',
+      '本地→远程文件传输与自动分辨率处理。',
     ],
-    note: 'RDP is implemented but has not completed real Windows acceptance. Remote→Local transfer progress/cancel, multi-monitor, Gateway, audio redirection and automatic reconnect are not supported.',
+    note: 'RDP 已实现，但尚未完成真实 Windows 验收。远程→本地传输进度/取消、多显示器、Gateway、音频重定向与自动重连暂不支持。',
   },
   {
     id: 'vnc',
     icon: 'screen',
     eyebrow: 'VNC',
-    title: 'Connect to the remote desktops you already run.',
-    lead: 'A VNC client for supported RFB servers, with dynamic resolution and multi-monitor mapping for day-to-day remote access.',
-    status: 'Real-server acceptance ongoing',
+    title: '连接你已经在用的远程桌面。',
+    lead: '面向受支持 RFB 服务器的 VNC 客户端，支持动态分辨率与多显示器映射，适合日常远程访问。',
+    status: '真实服务器验收中',
     badgeClass: 'badge--pending',
     shot: 'feature-vnc',
     items: [
-      'RFB connection and authentication.',
-      'Frame-buffer decoding for supported encodings.',
-      'Dynamic resolution and multi-monitor display mapping.',
-      'File transfer over an SFTP channel.',
-      'Display and input interaction inside a macOS window.',
+      'RFB 连接与认证。',
+      '支持编码的帧缓冲解码。',
+      '动态分辨率与多显示器显示映射。',
+      '通过 SFTP 通道传输文件。',
+      '在 macOS 窗口内进行显示与输入交互。',
     ],
-    note: 'Target-environment support depends on the VNC server implementation. Real-server acceptance is still in progress; universal compatibility is not claimed.',
+    note: '目标环境支持取决于 VNC 服务器实现。真实服务器验收仍在进行，不宣称通用兼容。',
   },
   {
     id: 'workspace',
     icon: 'workspace',
-    eyebrow: 'Workspace',
-    title: 'Keep related sessions in one view.',
-    lead: 'A workspace is more than a tab list: it holds the sessions and terminal layouts that belong to one task.',
-    status: 'Verified locally',
+    eyebrow: '工作区',
+    title: '把相关会话留在同一个视图里。',
+    lead: '工作区不只是标签列表：它承载属于同一任务的会话与终端布局。',
+    status: '本地已验证',
     badgeClass: 'badge--verified',
     shot: 'feature-workspace',
     items: [
-      'Organize multiple sessions and terminal views together.',
-      'Switch between single and multi-terminal layouts.',
-      'Scope broadcast input to the workspace instead of every open shell.',
-      'Return to a saved layout when you come back to the task.',
+      '将多个会话与终端视图组织在一起。',
+      '在单终端与多终端布局之间切换。',
+      '将广播输入限定在工作区，而非所有打开的 shell。',
+      '回到任务时恢复已保存的布局。',
     ],
-    note: 'Workspace behavior, multi-view layout and broadcast isolation are covered by local tests.',
+    note: '工作区行为、多视图布局与广播隔离已由本地测试覆盖。',
   },
   {
     id: 'ai',
     icon: 'ai',
     eyebrow: 'AI',
-    title: 'Assistance with explicit permission boundaries.',
-    lead: 'TermFlow connects to external AI providers. You decide whether the assistant can read, suggest or act — and approve actions when required.',
-    status: 'External provider required',
+    title: '有明确权限边界的助手。',
+    lead: 'TermFlow 连接外部 AI 服务商。由你决定助手能否读取、建议或执行，并在需要时逐项批准。',
+    status: '需外部服务商',
     badgeClass: 'badge--planned',
     shot: 'feature-ai',
     items: [
-      'OpenAI, OpenAI-compatible endpoints, Anthropic, Google Gemini and Ollama providers.',
-      'Read-only, manual approval and full access permission modes.',
-      'Context management, compaction and attachment handling.',
-      'Sensitive-information masking and an AI security audit trail.',
+      'OpenAI、OpenAI 兼容端点、Anthropic、Google Gemini 与 Ollama 服务商。',
+      '只读、手动审批与完全访问三种权限模式。',
+      '上下文管理、压缩与附件处理。',
+      '敏感信息遮罩与 AI 安全审计记录。',
     ],
-    note: 'No built-in local model is included. Real vendor API calls require your own key and were not part of the local verification. Ollama is an external service you run yourself.',
+    note: '不内置本地模型。调用真实厂商 API 需自备密钥，且不属于本地验证范围。Ollama 是由你自行运行的外部服务。',
   },
 ] as const;
 
 const notAvailable = [
-  'RDP Remote→Local transfer progress and cancellation',
-  'RDP multi-monitor, Gateway, audio redirection and automatic reconnect',
-  'A built-in local AI model',
-  'An Intel (x86_64) build',
-  'A public installer or notarized download',
+  'RDP 远程→本地传输的进度与取消',
+  'RDP 多显示器、Gateway、音频重定向与自动重连',
+  '内置本地 AI 模型',
+  'Intel（x86_64）版本',
+  '公开安装包或已公证的下载',
 ];
 ---
 <BaseLayout
-  title="Features"
-  description="SSH, SFTP, RDP, VNC, workspace and AI capabilities in TermFlow, with an honest status for every module."
+  title="功能"
+  description="TermFlow 的 SSH、SFTP、RDP、VNC、工作区与 AI 能力，逐模块如实标注验证状态。"
 >
   <header class="page-head">
     <div class="container">
-      <p class="eyebrow">Features</p>
-      <h1>One native workspace for remote work.</h1>
+      <p class="eyebrow">功能</p>
+      <h1>一个为远程工作准备的原生工作台。</h1>
       <p class="lead">
-        Each module below is described with what is implemented, what has been verified, and what is
-        still waiting for real-device acceptance. Nothing is presented as finished before it is.
+        下面的每个模块都会说明已实现什么、已验证什么，以及哪些仍在等待真机验收。
+        未完成的功能不会被写成已完成。
       </p>
-      <nav class="anchor-list" aria-label="Feature sections">
+      <nav class="anchor-list" aria-label="功能章节">
         {features.map((feature) => <a href={`#${feature.id}`}>{feature.eyebrow}</a>)}
-        <a href="#not-yet">Not yet available</a>
+        <a href="#not-yet">尚未提供</a>
       </nav>
     </div>
   </header>
@@ -164,28 +164,27 @@ const notAvailable = [
   <section class="section" id="not-yet">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Not yet available</p>
-        <h2>What TermFlow does not do today.</h2>
+        <p class="eyebrow">尚未提供</p>
+        <h2>TermFlow 今天还做不到的事。</h2>
         <p>
-          These capabilities are explicitly out of scope for the first public release. They are not
-          described as supported anywhere on this site.
+          这些能力明确不在首个公开版本范围内。本站任何位置都不会将其描述为已支持。
         </p>
       </div>
 
       <div class="grid grid-2">
         {notAvailable.map((item) => (
           <div class="card">
-            <span class="badge badge--no">Not supported yet</span>
+            <span class="badge badge--no">暂不支持</span>
             <h3>{item}</h3>
           </div>
         ))}
       </div>
 
       <div class="callout callout--warn" style="margin-top:28px">
-        <strong>Release status</strong>
+        <strong>发布状态</strong>
         <span>
-          There is no public installer yet. When the first release is published, the Download page will
-          show the real version, architecture support and SHA-256 checksums from the release record.
+          目前没有公开安装包。首个版本发布后，下载页会展示来自发布记录的真实版本号、
+          架构支持与 SHA-256 校验值。
         </span>
       </div>
     </div>
@@ -195,12 +194,12 @@ const notAvailable = [
     <div class="container">
       <div class="cta-band">
         <div>
-          <h2>See the real interface.</h2>
-          <p>Screenshot slots are ready for real TermFlow captures — no mockups, no rendered concepts.</p>
+          <h2>看看真实界面。</h2>
+          <p>截图槽位已按真实 TermFlow 截图准备——没有示意图，没有渲染概念图。</p>
         </div>
         <div class="btn-row">
-          <a class="btn btn-primary" href={withBase('/screenshots/', base)}>View screenshots</a>
-          <a class="btn btn-secondary" href={withBase('/documentation/', base)}>Read documentation</a>
+          <a class="btn btn-primary" href={withBase('/screenshots/', base)}>查看截图</a>
+          <a class="btn btn-secondary" href={withBase('/documentation/', base)}>阅读文档</a>
         </div>
       </div>
     </div>

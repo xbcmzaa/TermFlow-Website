@@ -3,16 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../lib/site';
 ---
 <BaseLayout
-  title="Changelog"
-  description="TermFlow changelog. No public release has been published yet; entries will come from real GitHub Releases."
+  title="更新日志"
+  description="TermFlow 更新日志。尚未发布公开版本；条目将来自真实的 GitHub Releases。"
 >
   <header class="page-head">
     <div class="container">
-      <p class="eyebrow">Changelog</p>
-      <h1>Release notes, only when releases exist.</h1>
+      <p class="eyebrow">更新日志</p>
+      <h1>有版本，才有发布说明。</h1>
       <p class="lead">
-        This page is generated from real release records. There is no public TermFlow release yet, so
-        there is no version history to show — and none is invented to fill the space.
+        本页由真实发布记录生成。TermFlow 尚无公开版本，因此没有可展示的版本历史——
+        也不会为了填充版面而编造。
       </p>
     </div>
   </header>
@@ -20,18 +20,18 @@ import { SITE } from '../lib/site';
   <section class="section section--tight section--flush">
     <div class="container">
       <div class="empty-state">
-        <span class="badge badge--pending">No public releases</span>
-        <h2>Nothing has shipped publicly yet.</h2>
+        <span class="badge badge--pending">暂无公开版本</span>
+        <h2>尚未公开发布任何版本。</h2>
         <p>
-          The first entry on this page will be the first public release. It will include the version,
-          release date, changes, fixes and known issues, copied from the GitHub Release record.
+          本页的第一条记录将是首个公开版本，包含版本号、发布日期、变更、修复与已知问题，
+          均复制自 GitHub Release 记录。
         </p>
         <div class="btn-row" style="justify-content:center">
           <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
             GitHub Releases <span aria-hidden="true">↗</span>
           </a>
           <a class="btn btn-secondary" href={SITE.github} target="_blank" rel="noopener noreferrer">
-            Repository <span aria-hidden="true">↗</span>
+            仓库 <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -41,34 +41,32 @@ import { SITE } from '../lib/site';
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Entry format</p>
-        <h2>What each release entry will contain.</h2>
+        <p class="eyebrow">条目格式</p>
+        <h2>每条发布记录将包含什么。</h2>
         <p>
-          The structure is fixed in advance so the changelog stays consistent with the repository and
-          the Download page.
+          结构预先固定，以确保更新日志与仓库、下载页保持一致。
         </p>
       </div>
 
       <div class="grid grid-3">
         <div class="card">
-          <h3>Version and date</h3>
-          <p>The exact version string and publication date from the release record.</p>
+          <h3>版本与日期</h3>
+          <p>来自发布记录的确切版本字符串与发布日期。</p>
         </div>
         <div class="card">
-          <h3>Added and fixed</h3>
-          <p>User-visible changes only, grouped under Added, Changed and Fixed.</p>
+          <h3>新增与修复</h3>
+          <p>仅列用户可见的变更，按“新增、变更、修复”分组。</p>
         </div>
         <div class="card">
-          <h3>Known issues</h3>
-          <p>Limitations that still apply to that version, including real-device acceptance gaps.</p>
+          <h3>已知问题</h3>
+          <p>该版本仍然存在的限制，包括真机验收缺口。</p>
         </div>
       </div>
 
       <div class="callout callout--info" style="margin-top:28px">
-        <strong>No development build is listed here.</strong>
+        <strong>这里不会列出开发构建。</strong>
         <span>
-          Internal builds and development snapshots are not releases. They are not given version
-          entries, download links or changelog history on this site.
+          内部构建与开发快照不是正式版本，本站不会为其提供版本条目、下载链接或更新历史。
         </span>
       </div>
     </div>

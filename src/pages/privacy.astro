@@ -4,16 +4,15 @@ import { withBase } from '../lib/site';
 const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout
-  title="Privacy"
-  description="TermFlow website privacy: no analytics, no advertising, no tracking scripts, no cookies."
+  title="隐私"
+  description="TermFlow 官网隐私说明：无统计、无广告、无跟踪脚本、无 Cookie。"
 >
   <header class="page-head">
     <div class="container">
-      <p class="eyebrow">Privacy</p>
-      <h1>A static site with no tracking.</h1>
+      <p class="eyebrow">隐私</p>
+      <h1>一个不跟踪你的静态站点。</h1>
       <p class="lead">
-        This website is a static site hosted on GitHub Pages. It does not include analytics, advertising,
-        tracking pixels or third-party scripts.
+        本站是托管在 GitHub Pages 上的静态站点，不包含统计、广告、跟踪像素或第三方脚本。
       </p>
     </div>
   </header>
@@ -21,40 +20,38 @@ const base = import.meta.env.BASE_URL;
   <section class="section section--tight section--flush">
     <div class="container">
       <div class="prose">
-        <h2>What the site collects</h2>
+        <h2>本站收集什么</h2>
         <p>
-          Nothing. There are no forms, accounts, cookies, local storage keys or client-side analytics.
-          The only script on the site handles the mobile navigation and the footer year.
+          什么都不收集。没有表单、账号、Cookie、本地存储键或客户端统计。站点上唯一的
+          脚本用于移动端导航与页脚年份。
         </p>
 
-        <h2>Hosting</h2>
+        <h2>托管</h2>
         <p>
-          The site is served by GitHub Pages. GitHub may process standard request information such as IP
-          address, user agent and requested URL as part of operating the service. That processing is
-          governed by GitHub’s own policies, not by TermFlow.
+          本站由 GitHub Pages 提供。GitHub 可能在运营服务的过程中处理标准请求信息，例如
+          IP 地址、User-Agent 与请求的 URL。该处理受 GitHub 自身政策约束，而非 TermFlow。
         </p>
 
-        <h2>External links</h2>
+        <h2>外部链接</h2>
         <p>
-          Links to GitHub open an external site. Once you leave this site, the destination’s privacy
-          policy applies. The site does not embed GitHub content or load third-party fonts or images.
+          指向 GitHub 的链接会打开外部站点。离开本站后，适用目标站点的隐私政策。本站
+          不嵌入 GitHub 内容，也不加载第三方字体或图片。
         </p>
 
-        <h2>The application</h2>
+        <h2>应用程序</h2>
         <p>
-          This policy covers the website only. The TermFlow application stores sessions, keys and
-          settings locally on your Mac and does not upload them automatically. The application’s
-          diagnostic logs also stay local unless you choose to share them.
+          本政策仅适用于网站。TermFlow 应用将会话、密钥与设置保存在你的 Mac 本地，不会
+          自动上传。应用的诊断日志同样保留在本地，除非你主动分享。
         </p>
 
-        <h2>Contact</h2>
+        <h2>联系我们</h2>
         <p>
-          Questions about this page can be raised through the
-          <a href="https://github.com/xbcmzaa/TermFlow/issues" target="_blank" rel="noopener noreferrer">issue tracker</a>.
+          关于本页的问题可通过
+          <a href="https://github.com/xbcmzaa/TermFlow/issues" target="_blank" rel="noopener noreferrer">问题反馈</a>提出。
         </p>
 
-        <p class="small muted" style="margin-top:32px">Last updated: November 2026.</p>
-        <p><a href={withBase('/', base)}>← Back to home</a></p>
+        <p class="small muted" style="margin-top:32px">最后更新：2026 年 11 月。</p>
+        <p><a href={withBase('/', base)}>← 返回首页</a></p>
       </div>
     </div>
   </section>

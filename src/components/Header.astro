@@ -5,18 +5,18 @@ const pathname = Astro.url.pathname;
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={withBase('/', base)} aria-label="TermFlow home">
+    <a class="brand" href={withBase('/', base)} aria-label="TermFlow 首页">
       <img src={withBase('/app-icon.png', base)} alt="" width="28" height="28" />
       <span>Term<span class="flow">Flow</span></span>
     </a>
 
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation" data-nav-toggle>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="切换导航" data-nav-toggle>
       <span></span>
       <span></span>
       <span></span>
     </button>
 
-    <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+    <nav class="site-nav" id="site-nav" aria-label="主导航" data-nav>
       {
         NAV.map((item) => {
           const href = withBase(item.path, base);

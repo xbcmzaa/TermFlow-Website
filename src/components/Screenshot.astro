@@ -21,7 +21,7 @@ const base = import.meta.env.BASE_URL;
 const absolute = path.join(process.cwd(), 'public', slot.file.replace(/^\//, ''));
 const hasImage = existsSync(absolute);
 const src = withBase(slot.file, base);
-const statusLabel = slot.status === 'after-acceptance' ? 'Capture after acceptance' : 'Ready to capture';
+const statusLabel = slot.status === 'after-acceptance' ? '验收通过后补拍' : '可立即拍摄';
 ---
 <figure class={`shot ${className}`} data-shot={slot.id}>
   <div class="shot-frame">
@@ -37,9 +37,9 @@ const statusLabel = slot.status === 'after-acceptance' ? 'Capture after acceptan
           fetchpriority={priority ? 'high' : 'auto'}
         />
       ) : (
-        <div class="shot-placeholder" role="img" aria-label={`${slot.alt}. Screenshot pending.`}>
+        <div class="shot-placeholder" role="img" aria-label={`${slot.alt}。截图待补入。`}>
           <div class="shot-placeholder-inner">
-            <span class="shot-kicker">SCREENSHOT SLOT</span>
+            <span class="shot-kicker">截图槽位</span>
             <strong>{slot.title}</strong>
             {!compact && <p>{note ?? slot.content}</p>}
             <code class="shot-file">{slot.file}</code>

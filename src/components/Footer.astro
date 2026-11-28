@@ -6,41 +6,41 @@ const base = import.meta.env.BASE_URL;
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href={withBase('/', base)} aria-label="TermFlow home">
+        <a class="brand" href={withBase('/', base)} aria-label="TermFlow 首页">
           <img src={withBase('/app-icon.png', base)} alt="" width="28" height="28" />
           <span>Term<span class="flow">Flow</span></span>
         </a>
-        <p>A native macOS workspace for SSH, SFTP, RDP and VNC remote management.</p>
+        <p>一款原生 macOS 远程管理工作台，支持 SSH、SFTP、RDP 与 VNC。</p>
       </div>
 
       <div class="footer-col">
-        <h3>Product</h3>
-        <a href={withBase('/features/', base)}>Features</a>
-        <a href={withBase('/screenshots/', base)}>Screenshots</a>
-        <a href={withBase('/download/', base)}>Download</a>
-        <a href={withBase('/changelog/', base)}>Changelog</a>
+        <h3>产品</h3>
+        <a href={withBase('/features/', base)}>功能</a>
+        <a href={withBase('/screenshots/', base)}>截图</a>
+        <a href={withBase('/download/', base)}>下载</a>
+        <a href={withBase('/changelog/', base)}>更新日志</a>
       </div>
 
       <div class="footer-col">
-        <h3>Resources</h3>
-        <a href={withBase('/documentation/', base)}>Documentation</a>
-        <a href={withBase('/license/', base)}>License</a>
-        <a href={withBase('/license/#commercial', base)}>Commercial Licensing</a>
-        <a href={withBase('/privacy/', base)}>Privacy</a>
+        <h3>资源</h3>
+        <a href={withBase('/documentation/', base)}>文档</a>
+        <a href={withBase('/license/', base)}>许可证</a>
+        <a href={withBase('/license/#commercial', base)}>商业授权</a>
+        <a href={withBase('/privacy/', base)}>隐私</a>
       </div>
 
       <div class="footer-col">
-        <h3>Project</h3>
-        <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-        <a href={SITE.issues} target="_blank" rel="noopener noreferrer">Issue Tracker</a>
+        <h3>项目</h3>
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        <a href={SITE.issues} target="_blank" rel="noopener noreferrer">问题反馈</a>
         <a href={SITE.releases} target="_blank" rel="noopener noreferrer">GitHub Releases</a>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© <span data-year>{new Date().getFullYear()}</span> TermFlow. All rights reserved.</span>
+      <span>© <span data-year>{new Date().getFullYear()}</span> TermFlow。保留所有权利。</span>
       <span class="footer-license-note">
-        Source available under TSAL 1.1. Not an OSI-approved open source license.
+        源码依 TSAL 1.1 授权可见，并非 OSI 认可的开源许可证。
       </span>
     </div>
   </div>

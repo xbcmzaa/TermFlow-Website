@@ -3,16 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../lib/site';
 ---
 <BaseLayout
-  title="License"
-  description="TermFlow Source Available License (TSAL) 1.1: personal and internal non-commercial use, commercial licensing, and third-party components."
+  title="许可证"
+  description="TermFlow Source Available License（TSAL）1.1：个人与内部非商业使用、商业授权，以及第三方组件。"
 >
   <header class="page-head">
     <div class="container">
-      <p class="eyebrow">License</p>
-      <h1>Source available, not open source.</h1>
+      <p class="eyebrow">许可证</p>
+      <h1>源码可见，并非开源。</h1>
       <p class="lead">
-        TermFlow’s own code is licensed under the TermFlow Source Available License (TSAL) 1.1. It is a
-        custom source-available license — not MIT, Apache, GPL or any OSI-approved open source license.
+        TermFlow 自有代码依 TermFlow Source Available License（TSAL）1.1 授权。这是一份
+        自定义的源码可见许可证——不是 MIT、Apache、GPL，也不是任何 OSI 认可的开源许可证。
       </p>
     </div>
   </header>
@@ -20,99 +20,92 @@ import { SITE } from '../lib/site';
   <section class="section section--tight section--flush">
     <div class="container">
       <div class="callout callout--warn">
-        <strong>Licensing status</strong>
+        <strong>许可状态</strong>
         <span>
-          The published TSAL 1.1 text is a candidate prepared for final legal review. Governing law,
-          jurisdiction and venue are intentionally not stated. Nothing on this page is legal advice.
+          已发布的 TSAL 1.1 文本是为最终法律审查准备的候选稿。适用法律、管辖地与审判地
+          有意暂不写明。本页任何内容均不构成法律建议。
         </span>
       </div>
 
       <div class="prose" style="margin-top:36px">
-        <h2>What is allowed without a commercial license</h2>
+        <h2>无需商业许可即可进行的使用</h2>
         <ul>
-          <li><strong>Personal use</strong> by an individual, for non-commercial purposes, on devices they control.</li>
-          <li><strong>Personal modification</strong> for that personal use.</li>
+          <li><strong>个人使用</strong>：个人为非商业目的在其控制的设备上使用。</li>
+          <li><strong>个人修改</strong>：为上述个人使用而修改。</li>
           <li>
-            <strong>Non-commercial sharing of modified versions</strong>, provided copyright and license
-            notices are kept, the version is clearly marked as modified and unofficial, no endorsement
-            is implied, and the license is not removed or circumvented.
+            <strong>非商业分享修改版本</strong>：须保留版权与许可声明，明确标注该版本已修改且
+            非官方，不暗示背书，且不移除或规避许可证。
           </li>
           <li>
-            <strong>Internal use by an organization</strong> — employees using TermFlow at work to manage
-            that organization’s own servers and network devices — when the use is not commercial use.
+            <strong>组织内部使用</strong>：员工在工作中使用 TermFlow 管理该组织自己的服务器与
+            网络设备，且不构成商业使用。
           </li>
           <li>
-            <strong>Non-commercial organizations</strong> such as schools, charities and public research
-            institutions, for their non-commercial purposes.
+            <strong>非商业组织</strong>：如学校、慈善机构与公共研究机构，为其非商业目的使用。
           </li>
         </ul>
 
-        <h2 id="commercial">When a commercial license is required</h2>
-        <p>Any commercial use requires a separate written license from the copyright holder, including:</p>
+        <h2 id="commercial">何时需要商业许可</h2>
+        <p>任何商业使用都需要版权持有者的单独书面许可，包括：</p>
         <ul>
-          <li>Selling, sublicensing, renting or distributing TermFlow for a fee.</li>
-          <li>Embedding TermFlow, in whole or in part, in a product or service offered for a fee.</li>
-          <li>Providing TermFlow or its functionality as a hosted, managed or SaaS offering.</li>
-          <li>Distributing TermFlow with hardware, appliances or as part of a commercial solution.</li>
-          <li>OEM or white-label distribution.</li>
-          <li>Any use primarily intended to generate revenue.</li>
+          <li>收费销售、再许可、出租或分发 TermFlow。</li>
+          <li>将 TermFlow 全部或部分嵌入收费产品或服务。</li>
+          <li>以托管、管理服务或 SaaS 形式提供 TermFlow 或其功能。</li>
+          <li>随硬件、设备分发 TermFlow，或作为商业解决方案的一部分分发。</li>
+          <li>OEM 或白标分发。</li>
+          <li>任何主要以创收为目的的使用。</li>
         </ul>
 
         <div class="callout">
-          <strong>How to request a commercial license</strong>
+          <strong>如何申请商业许可</strong>
           <span>
-            Use the repository contact entry:
-            <a href={SITE.github} target="_blank" rel="noopener noreferrer">github.com/xbcmzaa/TermFlow</a>.
-            Include your organization, intended use, deployment scale, distribution form and whether
-            you need source modification or redistribution.
+            请使用仓库联系入口：
+            <a href={SITE.github} target="_blank" rel="noopener noreferrer">github.com/xbcmzaa/TermFlow</a>。
+            请说明你的组织、预期用途、部署规模、分发形式，以及是否需要修改源码或再分发。
           </span>
         </div>
 
-        <h2>Third-party components</h2>
+        <h2>第三方组件</h2>
         <p>
-          TSAL applies only to TermFlow’s own code. Third-party components remain governed by their own
-          licenses and are not re-licensed by TSAL. A commercial TermFlow license cannot override
-          obligations imposed by those licenses.
+          TSAL 仅适用于 TermFlow 自有代码。第三方组件仍受其各自许可证约束，TSAL 不会
+          对其重新授权。商业许可不能覆盖这些许可证所规定的义务。
         </p>
-        <p>Major components include:</p>
+        <p>主要组件包括：</p>
         <table>
           <thead>
-            <tr><th>Component</th><th>License family</th></tr>
+            <tr><th>组件</th><th>许可证类型</th></tr>
           </thead>
           <tbody>
-            <tr><td>SwiftTerm (with project modifications)</td><td>MIT</td></tr>
+            <tr><td>SwiftTerm（含本项目修改）</td><td>MIT</td></tr>
             <tr><td>Citadel</td><td>MIT</td></tr>
             <tr><td>SwiftNIO</td><td>Apache-2.0</td></tr>
-            <tr><td>swift-nio-ssh (Wellz26 fork)</td><td>Apache-2.0</td></tr>
+            <tr><td>swift-nio-ssh（Wellz26 fork）</td><td>Apache-2.0</td></tr>
             <tr><td>Swift Crypto</td><td>Apache-2.0</td></tr>
-            <tr><td>RoyalVNCKit (with project modifications)</td><td>MIT</td></tr>
-            <tr><td>FreeRDP runtime</td><td>Apache-2.0, plus bundled dependencies under their own licenses</td></tr>
+            <tr><td>RoyalVNCKit（含本项目修改）</td><td>MIT</td></tr>
+            <tr><td>FreeRDP 运行时</td><td>Apache-2.0，及随附依赖各自的许可证</td></tr>
             <tr><td>OpenBSD bcrypt</td><td>ISC / BSD-4-Clause</td></tr>
           </tbody>
         </table>
         <p>
-          This table is a summary, not the authoritative list. Read
-          <a href={SITE.thirdParty} target="_blank" rel="noopener noreferrer">THIRD_PARTY_NOTICES.md</a>
-          for the full notices, modification statements and license boundaries.
+          本表为摘要，并非权威清单。完整声明、修改说明与许可边界见
+          <a href={SITE.thirdParty} target="_blank" rel="noopener noreferrer">THIRD_PARTY_NOTICES.md</a>。
         </p>
 
-        <h2>Trademarks</h2>
+        <h2>商标</h2>
         <p>
-          TSAL grants no trademark rights. The TermFlow name, logo and associated marks may not be used
-          to brand a modified version or to imply official status or endorsement without prior written
-          permission.
+          TSAL 不授予任何商标权。未经事先书面许可，不得使用 TermFlow 名称、标识及相关
+          标记来为修改版本命名，或暗示官方身份或背书。
         </p>
 
-        <h2>Governing law</h2>
+        <h2>适用法律</h2>
         <p>
-          The candidate license leaves governing law, jurisdiction and venue to be determined by the
-          copyright holder after legal review. This website does not name a legal entity, a jurisdiction
-          or a venue on the project’s behalf.
+          候选许可证将适用法律、管辖地与审判地留给版权持有者在法律审查后确定。本网站
+          不代表项目指明法律实体、管辖地或审判地点。
         </p>
 
-        <h2>Read the full documents</h2>
+        <h2>阅读完整文档</h2>
         <ul>
-          <li><a href={SITE.license} target="_blank" rel="noopener noreferrer">LICENSE — TSAL 1.1 candidate</a></li>
+          <li><a href={SITE.license} target="_blank" rel="noopener noreferrer">LICENSE — TSAL 1.1 候选稿</a></li>
           <li><a href={SITE.commercial} target="_blank" rel="noopener noreferrer">COMMERCIAL-LICENSING.md</a></li>
           <li><a href={SITE.thirdParty} target="_blank" rel="noopener noreferrer">THIRD_PARTY_NOTICES.md</a></li>
         </ul>

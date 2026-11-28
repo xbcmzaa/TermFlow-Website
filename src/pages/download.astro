@@ -4,16 +4,16 @@ import { SITE, withBase } from '../lib/site';
 const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout
-  title="Download"
-  description="TermFlow download status: no public installer has been released yet. macOS requirements and installation steps for the first release."
+  title="下载"
+  description="TermFlow 下载状态：尚未发布公开安装包。首个版本的 macOS 要求与安装步骤。"
 >
   <header class="page-head">
     <div class="container">
-      <p class="eyebrow">Download</p>
-      <h1>Download TermFlow.</h1>
+      <p class="eyebrow">下载</p>
+      <h1>下载 TermFlow。</h1>
       <p class="lead">
-        The first public build has not shipped. This page will switch from a status page to a real
-        download page only when a signed, notarized installer exists in the release record.
+        首个公开版本尚未发布。只有当发布记录中存在已签名、已公证的安装包时，本页才会从
+        状态页切换为真正的下载页。
       </p>
     </div>
   </header>
@@ -22,41 +22,40 @@ const base = import.meta.env.BASE_URL;
     <div class="container">
       <div class="download-card">
         <div class="download-main">
-          <span class="download-status">COMING SOON</span>
-          <h2>No public installer yet.</h2>
+          <span class="download-status">敬请期待</span>
+          <h2>尚无公开安装包。</h2>
           <p class="lead">
-            There is no downloadable build on this site. Development builds are not published here and
-            are not presented as a release. When the first public version is ready, the real version
-            number, file name and SHA-256 checksum will appear on this page.
+            本站没有可下载的构建。开发构建不会在此发布，也不会被当作正式版本。首个公开版本
+            就绪后，本页会显示真实版本号、文件名与 SHA-256 校验值。
           </p>
           <div class="download-actions">
             <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
-              Watch GitHub Releases <span aria-hidden="true">↗</span>
+              关注 GitHub Releases <span aria-hidden="true">↗</span>
             </a>
-            <a class="btn btn-secondary" href={withBase('/changelog/', base)}>Changelog</a>
+            <a class="btn btn-secondary" href={withBase('/changelog/', base)}>更新日志</a>
           </div>
         </div>
-        <aside class="download-side" aria-label="Release facts">
-          <h3 style="margin-bottom:16px">Release facts</h3>
+        <aside class="download-side" aria-label="发布信息">
+          <h3 style="margin-bottom:16px">发布信息</h3>
           <dl class="meta-list">
             <div>
-              <dt>Current public version</dt>
-              <dd>None</dd>
+              <dt>当前公开版本</dt>
+              <dd>无</dd>
             </div>
             <div>
-              <dt>Installer</dt>
-              <dd>Not published</dd>
+              <dt>安装包</dt>
+              <dd>未发布</dd>
             </div>
             <div>
               <dt>SHA-256</dt>
-              <dd>Not available</dd>
+              <dd>暂无</dd>
             </div>
             <div>
-              <dt>Architecture</dt>
-              <dd>Apple Silicon planned</dd>
+              <dt>架构</dt>
+              <dd>计划支持 Apple Silicon</dd>
             </div>
             <div>
-              <dt>Minimum macOS</dt>
+              <dt>最低 macOS</dt>
               <dd>15.0</dd>
             </div>
           </dl>
@@ -69,38 +68,37 @@ const base = import.meta.env.BASE_URL;
     <div class="container">
       <div class="two-col">
         <div>
-          <p class="eyebrow">System requirements</p>
-          <h2>What the app needs.</h2>
+          <p class="eyebrow">系统要求</p>
+          <h2>应用需要什么。</h2>
           <p class="lead" style="margin-top:14px">
-            TermFlow is a native macOS application. It does not require a server-side component or an
-            account to run.
+            TermFlow 是原生 macOS 应用，无需服务端组件或账号即可运行。
           </p>
           <div class="table-wrap" style="margin-top:24px">
             <table class="status-table" style="min-width:0">
               <tbody>
                 <tr>
-                  <td>Operating system</td>
-                  <td>macOS 15.0 (Sequoia) or later</td>
+                  <td>操作系统</td>
+                  <td>macOS 15.0（Sequoia）或更高版本</td>
                 </tr>
                 <tr>
-                  <td>Architecture</td>
-                  <td>Apple Silicon (arm64) planned for the first release</td>
+                  <td>架构</td>
+                  <td>首个版本计划支持 Apple Silicon（arm64）</td>
                 </tr>
                 <tr>
-                  <td>Intel (x86_64)</td>
-                  <td>No Intel build is available or verified</td>
+                  <td>Intel（x86_64）</td>
+                  <td>无可用或已验证的 Intel 版本</td>
                 </tr>
                 <tr>
-                  <td>Disk</td>
-                  <td>Final installed size will be listed with the release</td>
+                  <td>磁盘</td>
+                  <td>最终安装体积将随版本一同公布</td>
                 </tr>
                 <tr>
-                  <td>Network</td>
-                  <td>Required only for the remote connections you create</td>
+                  <td>网络</td>
+                  <td>仅在你创建远程连接时需要</td>
                 </tr>
                 <tr>
-                  <td>Account</td>
-                  <td>None. Configuration is stored locally</td>
+                  <td>账号</td>
+                  <td>不需要，配置保存在本地</td>
                 </tr>
               </tbody>
             </table>
@@ -108,24 +106,23 @@ const base = import.meta.env.BASE_URL;
         </div>
 
         <div>
-          <p class="eyebrow">Installation</p>
-          <h2>How installation will work.</h2>
+          <p class="eyebrow">安装</p>
+          <h2>安装将如何进行。</h2>
           <p class="lead" style="margin-top:14px">
-            These steps apply to the first public DMG. They are documented now so the release has a
-            clear, verifiable procedure.
+            以下步骤适用于首个公开 DMG。现在写下这些步骤，是为了让发布时有清晰、可验证的流程。
           </p>
           <ol class="feature-list" style="margin-top:24px">
-            <li>Download the DMG from the GitHub Releases entry linked on this page.</li>
-            <li>Compare the file’s SHA-256 with the checksum published in the same release.</li>
-            <li>Open the DMG and drag <strong>TermFlow</strong> into <code>/Applications</code>.</li>
-            <li>Launch TermFlow and confirm the macOS Gatekeeper prompt for a notarized app.</li>
-            <li>Create your first session with a host, port, username and authentication method.</li>
+            <li>从本页链接的 GitHub Releases 条目下载 DMG。</li>
+            <li>将文件的 SHA-256 与同一发布中公布的校验值比对。</li>
+            <li>打开 DMG，把 <strong>TermFlow</strong> 拖入 <code>/Applications</code>。</li>
+            <li>启动 TermFlow，确认 macOS Gatekeeper 对已公证应用的提示。</li>
+            <li>使用主机、端口、用户名与认证方式创建第一个会话。</li>
           </ol>
           <div class="callout callout--warn">
-            <strong>Do not install unsigned builds from third parties.</strong>
+            <strong>不要安装来自第三方的未签名构建。</strong>
             <span>
-              Only artifacts linked from the official GitHub Release should be treated as TermFlow
-              builds. This site will never host a mirror or a shortcut download.
+              只有从官方 GitHub Release 链接的产物才应被视为 TermFlow 构建。本站永远不会
+              托管镜像或快捷下载。
             </span>
           </div>
         </div>
@@ -136,11 +133,10 @@ const base = import.meta.env.BASE_URL;
   <section class="section section--tight">
     <div class="container">
       <div class="callout callout--info">
-        <strong>Why there is no download button</strong>
+        <strong>为什么没有下载按钮</strong>
         <span>
-          The first public build is still going through packaging and third-party license review.
-          Publishing a development build or an invented link would misrepresent the project’s state,
-          so the site stays in a Coming Soon state until a real release exists.
+          首个公开版本仍在进行打包与第三方许可证审查。发布开发构建或虚构链接会歪曲项目
+          状态，因此在真实版本存在之前，本站保持“敬请期待”状态。
         </span>
       </div>
     </div>
