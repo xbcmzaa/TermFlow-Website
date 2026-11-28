@@ -12,8 +12,8 @@ export const SHOTS: Record<string, ShotSlot> = {
   'hero-workbench': {
     file: '/screenshots/hero-workbench.png',
     title: '主工作台',
-    alt: 'TermFlow 主工作台：左侧会话列表、中间终端、右侧文件面板',
-    content: '左侧是混合会话列表，中间打开一个终端，右侧展开文件面板。深色外观。',
+    alt: 'TermFlow 主工作台：左侧分组会话列表，中间 SSH 终端',
+    content: '左侧是分组后的会话列表，SSH、RDP、VNC、Telnet 与串口都在这里；中间打开一个 SSH 终端。深色外观。',
   },
   'session-list': {
     file: '/screenshots/session-list.png',
