@@ -3,21 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../lib/site';
 
 const base = import.meta.env.BASE_URL;
-
-const connections = [
-  { name: 'SSH', status: '本地已验证', badge: 'badge--verified', note: '连接、认证、多会话、多视图与广播通过本地测试。' },
-  { name: 'SFTP', status: '本地已验证', badge: 'badge--verified', note: '双栏浏览、文件操作、传输与续传通过本地测试。' },
-  { name: 'RDP', status: '真机验收中', badge: 'badge--pending', note: '原生渲染与认证已实现，真实 Windows 验收进行中。' },
-  { name: 'VNC', status: '真实服务器验收中', badge: 'badge--pending', note: 'RFB 连接与帧解码已实现，真实服务器验收进行中。' },
-] as const;
-
-const notYet = [
-  'RDP 远程→本地传输的进度与取消',
-  'RDP 多显示器、Gateway、音频重定向与自动重连',
-  '内置本地 AI 模型',
-  'Intel（x86_64）版本',
-  '公开安装包或已公证的下载',
-];
 ---
 <BaseLayout
   title="功能"
@@ -29,7 +14,7 @@ const notYet = [
       <h1>少数核心能力，做进一个原生工作台。</h1>
       <p class="lead">
         不再按协议罗列功能。SSH、SFTP、RDP、VNC 是一项基础连接能力；下面聚焦真正
-        影响日常效率的部分，并如实标注每项的验证状态。
+        影响日常效率的部分。
       </p>
       <nav class="anchor-list" aria-label="功能章节">
         <a href="#connections">统一连接</a>
@@ -38,7 +23,6 @@ const notYet = [
         <a href="#transfer">文件传输</a>
         <a href="#ai">AI 辅助</a>
         <a href="#native">原生体验</a>
-        <a href="#not-yet">尚未提供</a>
       </nav>
     </div>
   </header>
@@ -53,29 +37,12 @@ const notYet = [
         </p>
       </div>
       <ul class="feature-list">
-        <li>密码、公钥与证书认证，首次连接校验主机密钥。</li>
-        <li>在同一窗口内切换终端、文件管理与远程桌面。</li>
-        <li>会话分组、收藏与快速搜索。</li>
-        <li>本地配置，无需账号或云同步。</li>
+        <li>SSH：密码与公钥认证，首次连接校验主机密钥，支持多会话与分屏终端。</li>
+        <li>SFTP：双栏浏览、文件操作、预览与断点续传。</li>
+        <li>RDP：原生 Metal 渲染的 Windows 桌面，支持认证、键盘映射与双向文本剪贴板。</li>
+        <li>VNC：连接受支持的 RFB 服务器，支持动态分辨率与多显示器映射。</li>
+        <li>会话分组、收藏与快速搜索，本地配置无需账号。</li>
       </ul>
-      <div class="table-wrap" style="margin-top:26px">
-        <table class="status-table">
-          <thead>
-            <tr><th scope="col">连接类型</th><th scope="col">状态</th><th scope="col">说明</th></tr>
-          </thead>
-          <tbody>
-            {
-              connections.map((item) => (
-                <tr>
-                  <td>{item.name}</td>
-                  <td><span class={`badge ${item.badge}`}>{item.status}</span></td>
-                  <td>{item.note}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
     </div>
   </section>
 
@@ -94,9 +61,6 @@ const notYet = [
         <li>广播输入限定在当前工作区，避免发送到无关主机。</li>
         <li>把生产、预发与网络设备会话分到不同工作区。</li>
       </ul>
-      <p class="small muted" style="margin-top:14px">
-        状态：多会话组织、多视图布局与工作区范围内的广播已由本地测试覆盖。
-      </p>
     </div>
   </section>
 
@@ -115,9 +79,6 @@ const notYet = [
         <li>多行本地命令编辑器，长命令先在本地写好再发送。</li>
         <li>按名称、主机、用户或分组快速搜索会话。</li>
       </ul>
-      <p class="small muted" style="margin-top:14px">
-        状态：命令建议、快捷命令与本地命令编辑器已在本地测试中验证。
-      </p>
     </div>
   </section>
 
@@ -136,9 +97,6 @@ const notYet = [
         <li>传输中心显示进度，支持断点续传与冲突处理。</li>
         <li>Quick Look 预览，或把下载的文件拖出到 Finder。</li>
       </ul>
-      <p class="small muted" style="margin-top:14px">
-        状态：SFTP 主要流程已由本地测试覆盖。弱网与高延迟表现尚未基准测试。
-      </p>
     </div>
   </section>
 
@@ -160,8 +118,7 @@ const notYet = [
       <div class="callout callout--warn" style="margin-top:22px">
         <strong>不内置本地模型</strong>
         <span>
-          TermFlow 不打包也不运行本地模型。调用真实厂商 API 需自备密钥，且不属于本地验证
-          范围。Ollama 是由你自行运行的外部服务。
+          TermFlow 通过外部服务商提供 AI 能力。调用厂商 API 需自备密钥；Ollama 由你自行运行。
         </span>
       </div>
     </div>
@@ -185,45 +142,16 @@ const notYet = [
     </div>
   </section>
 
-  <section class="section" id="not-yet">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">尚未提供</p>
-        <h2>TermFlow 今天还做不到的事。</h2>
-        <p>
-          这些能力明确不在首个公开版本范围内。本站任何位置都不会将其描述为已支持。
-        </p>
-      </div>
-
-      <div class="grid grid-2">
-        {notYet.map((item) => (
-          <div class="card">
-            <span class="badge badge--no">暂不支持</span>
-            <h3>{item}</h3>
-          </div>
-        ))}
-      </div>
-
-      <div class="callout callout--warn" style="margin-top:28px">
-        <strong>发布状态</strong>
-        <span>
-          目前没有公开安装包。首个版本发布后，下载页会展示来自发布记录的真实版本号、
-          架构支持与 SHA-256 校验值。
-        </span>
-      </div>
-    </div>
-  </section>
-
   <section class="section section--tight">
     <div class="container">
       <div class="cta-band">
         <div>
           <h2>继续了解细节。</h2>
-          <p>文档里的每个步骤都与这里的验证状态一致，没有额外的路线图承诺。</p>
+          <p>文档覆盖每个能力的实际使用方式。</p>
         </div>
         <div class="btn-row">
           <a class="btn btn-primary" href={withBase('/documentation/', base)}>阅读文档</a>
-          <a class="btn btn-secondary" href={withBase('/download/', base)}>查看下载状态</a>
+          <a class="btn btn-secondary" href={withBase('/download/', base)}>下载</a>
         </div>
       </div>
     </div>

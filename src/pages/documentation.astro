@@ -24,7 +24,7 @@ const docs = [
       <p class="eyebrow">文档</p>
       <h1>逐个功能了解 TermFlow。</h1>
       <p class="lead">
-        针对当前已实现能力的实用指南。所有表述都与“功能”页公布的验证状态一致。
+        针对当前能力的实用指南，覆盖每个功能模块的使用方式。
       </p>
     </div>
   </header>
@@ -56,13 +56,6 @@ const docs = [
             <li>选择密码或密钥认证，然后保存。</li>
             <li>连接。首次连接时，先核对主机密钥指纹再信任。</li>
           </ol>
-          <div class="callout callout--info">
-            <strong>尚无公开下载</strong>
-            <span>
-              这些指南描述应用的行为。首个公开安装包仍在准备中；真实发布状态见
-              <a href={withBase('/download/', base)}>下载</a>页。
-            </span>
-          </div>
         </section>
 
         <section class="doc-section" id="ssh">
@@ -91,10 +84,6 @@ const docs = [
             <li>使用广播输入，把同一命令发送到工作区中选定的 shell。</li>
             <li>按名称、主机、用户或分组搜索会话列表。</li>
           </ul>
-          <p class="small muted">
-            状态：连接、认证、多会话、多视图与广播已在本地测试中验证。真实生产服务器
-            仍在验证中。
-          </p>
         </section>
 
         <section class="doc-section" id="sftp">
@@ -111,9 +100,6 @@ const docs = [
             <li><strong>预览：</strong>对受支持的文件类型使用 Quick Look，或将下载的文件拖出到 Finder。</li>
             <li><strong>恢复：</strong>中断的传输可以续传，名称冲突可在覆盖前处理。</li>
           </ul>
-          <p class="small muted">
-            状态：SFTP 主要流程已由本地测试覆盖。弱网与高延迟表现尚未基准测试。
-          </p>
         </section>
 
         <section class="doc-section" id="rdp">
@@ -136,13 +122,6 @@ const docs = [
             <li>双向文本剪贴板与 Ctrl+Alt+Delete。</li>
             <li>本地→远程文件传输。</li>
           </ul>
-          <div class="callout callout--warn">
-            <strong>已知限制</strong>
-            <span>
-              远程→本地传输进度与取消、多显示器、Gateway、音频重定向与自动重连暂不支持。
-              真实 Windows 验收仍在进行中。
-            </span>
-          </div>
         </section>
 
         <section class="doc-section" id="vnc">
@@ -159,10 +138,6 @@ const docs = [
             <li>通过 SFTP 通道传输文件。</li>
             <li>将键盘与指针输入转发到远程桌面。</li>
           </ul>
-          <p class="small muted">
-            状态：核心连接与帧处理已在本地验证。动态分辨率、多显示器与文件传输已实现，
-            仍在进行真实服务器验收。支持与否取决于 VNC 服务器实现，不宣称通用兼容。
-          </p>
         </section>
 
         <section class="doc-section" id="workspace">
@@ -178,9 +153,6 @@ const docs = [
             <li>仅在当前工作区内广播，避免把命令发送到无关主机。</li>
             <li>切回已有工作区，而不是重新搭建相同的标签布局。</li>
           </ul>
-          <p class="small muted">
-            状态：多会话组织、多视图布局与工作区范围内的广播已由本地测试覆盖。
-          </p>
         </section>
 
         <section class="doc-section" id="ai">
@@ -210,8 +182,8 @@ const docs = [
           <div class="callout callout--warn">
             <strong>不内置本地模型</strong>
             <span>
-              TermFlow 不打包也不运行本地模型。调用真实厂商 API 需自备密钥，且不属于
-              本地验证范围。在审阅之前，请将 AI 输出视为不可信。
+              TermFlow 通过外部服务商提供 AI 能力。调用厂商 API 需自备密钥；Ollama 由你自行
+              运行。在审阅之前，请将 AI 输出视为不可信。
             </span>
           </div>
         </section>
@@ -231,11 +203,10 @@ const docs = [
           </p>
           <h3>现在可以下载吗？</h3>
           <p>
-            还不能。没有公开安装包。当存在版本时，<a href={withBase('/download/', base)}>下载</a>
-            页会显示真实版本号与校验值。
+            目前没有公开安装包。<a href={withBase('/download/', base)}>下载</a>页提供当前的发布信息。
           </p>
           <h3>有 Intel 版本吗？</h3>
-          <p>没有。首个版本面向 Apple Silicon；Intel 版本不可用，也未经验证。</p>
+          <p>没有。TermFlow 面向 Apple Silicon。</p>
           <h3>能在 Windows 或 Linux 上运行吗？</h3>
           <p>不能。TermFlow 是 macOS 应用。</p>
           <h3>可以不用外部服务使用 AI 吗？</h3>

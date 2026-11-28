@@ -26,6 +26,13 @@ Node.js 22 or later is recommended.
 The site is localized to Simplified Chinese (`lang="zh-CN"`). TermFlow and the protocol abbreviations
 SSH / SFTP / RDP / VNC stay unchanged.
 
+## Theme
+
+The site ships light and dark palettes. On first visit the theme follows `prefers-color-scheme`;
+the header toggle stores an explicit choice in `localStorage` (`tf-theme`) and applies it before paint
+via an inline head script. Light tokens live in the `[data-theme="light"]` block of
+`src/styles/global.css`; dark is the default `:root` palette.
+
 ## Deployment
 
 Live at **https://xbcmzaa.github.io/TermFlow-Website/**.

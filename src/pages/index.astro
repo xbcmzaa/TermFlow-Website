@@ -10,43 +10,31 @@ const capabilities = [
     icon: 'terminal',
     title: '统一连接',
     text: 'SSH、SFTP、RDP 与 VNC 共用一份会话列表、一个窗口和一套工作流。',
-    badge: 'RDP / VNC 真机验收中',
-    badgeClass: 'badge--pending',
   },
   {
     icon: 'workspace',
     title: '多视图与工作区',
     text: '把相关会话与终端视图组织成可随时返回的布局，切换任务不丢失上下文。',
-    badge: '本地已验证',
-    badgeClass: 'badge--verified',
   },
   {
     icon: 'terminal',
     title: '命令补全与快捷命令',
     text: '命令建议、快捷命令与多行本地命令编辑器，减少重复输入。',
-    badge: '本地已验证',
-    badgeClass: 'badge--verified',
   },
   {
     icon: 'files',
     title: 'SFTP 双栏与传输管理',
     text: '双栏浏览、进度跟踪、断点续传与冲突处理集中在一处。',
-    badge: '本地已验证',
-    badgeClass: 'badge--verified',
   },
   {
     icon: 'ai',
     title: 'AI 辅助',
     text: '连接外部服务商，支持只读、手动审批与完全访问，敏感信息可遮罩。',
-    badge: '需外部服务商',
-    badgeClass: 'badge--planned',
   },
   {
     icon: 'screen',
     title: '原生 macOS 体验',
     text: 'SwiftUI 与 AppKit 规范构建，远程桌面由 Metal 渲染，配置保存在本地。',
-    badge: '本地已验证',
-    badgeClass: 'badge--verified',
   },
 ] as const;
 ---
@@ -61,30 +49,16 @@ const capabilities = [
           集中在一个地方，无需浏览器标签页或第二个应用。
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href={withBase('/download/', base)}>下载状态 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href={withBase('/download/', base)}>下载 <span aria-hidden="true">→</span></a>
           <a class="btn btn-secondary" href={SITE.github} target="_blank" rel="noopener noreferrer">
             在 GitHub 查看源码 <span aria-hidden="true">↗</span>
           </a>
         </div>
         <div class="hero-meta">
           <span>macOS 15.0 或更高版本</span>
-          <span>Apple Silicon 版本筹备中</span>
+          <span>Apple Silicon 原生</span>
           <span>无统计或跟踪脚本</span>
         </div>
-      </div>
-
-      <div class="hero-panel" aria-label="连接能力概览">
-        <div class="hero-panel-head">
-          <span class="hero-panel-kicker">一个窗口</span>
-          <strong>四种连接，统一管理</strong>
-        </div>
-        <ul class="conn-list">
-          <li><span>SSH</span><span class="badge badge--verified">本地已验证</span></li>
-          <li><span>SFTP</span><span class="badge badge--verified">本地已验证</span></li>
-          <li><span>RDP</span><span class="badge badge--pending">真机验收中</span></li>
-          <li><span>VNC</span><span class="badge badge--pending">真实服务器验收中</span></li>
-        </ul>
-        <p class="hero-panel-note">原生 Metal 渲染 · 配置保存在本地 · 无需账号</p>
       </div>
     </div>
   </section>
@@ -96,7 +70,7 @@ const capabilities = [
         <h2>把远程工作收进一个原生窗口。</h2>
         <p>
           连接只是起点。TermFlow 把日常最常用的会话组织、命令输入、文件传输与 AI 辅助
-          做进同一套界面，每个模块都标注真实验证状态。
+          做进同一套界面。
         </p>
       </div>
 
@@ -108,7 +82,6 @@ const capabilities = [
                 <span class="card-icon"><Icon name={item.icon} /></span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-                <span class={`badge ${item.badgeClass}`}>{item.badge}</span>
               </div>
             </article>
           ))
@@ -116,69 +89,7 @@ const capabilities = [
       </div>
 
       <p class="small muted" style="margin-top:22px">
-        完整说明与模块边界见<a href={withBase('/features/', base)}>功能</a>页面。
-      </p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">发布状态</p>
-        <h2>如实说明哪些已经就绪。</h2>
-        <p>
-          TermFlow 正在准备公开发布。源码已可见，但尚无公开安装包。下表反映各模块当前的
-          验证状态。
-        </p>
-      </div>
-
-      <div class="table-wrap">
-        <table class="status-table">
-          <thead>
-            <tr>
-              <th scope="col">模块</th>
-              <th scope="col">状态</th>
-              <th scope="col">含义</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>SSH</td>
-              <td><span class="badge badge--verified">本地已验证</span></td>
-              <td>连接、认证、多会话、多视图与广播已由本地测试覆盖。真实生产服务器仍在验证中。</td>
-            </tr>
-            <tr>
-              <td>SFTP</td>
-              <td><span class="badge badge--verified">本地已验证</span></td>
-              <td>双栏浏览、文件操作、传输中心、断点续传与冲突处理通过本地测试。</td>
-            </tr>
-            <tr>
-              <td>RDP</td>
-              <td><span class="badge badge--pending">验收中</span></td>
-              <td>原生渲染、认证、剪贴板与本地→远程传输已实现。真实 Windows 验收与部分能力尚未完成。</td>
-            </tr>
-            <tr>
-              <td>VNC</td>
-              <td><span class="badge badge--pending">验收中</span></td>
-              <td>RFB 连接、认证、帧解码、动态分辨率、多显示器与传输已实现。真实服务器验收进行中。</td>
-            </tr>
-            <tr>
-              <td>工作区</td>
-              <td><span class="badge badge--verified">本地已验证</span></td>
-              <td>多会话组织、多终端视图与工作区范围内的广播已被测试覆盖。</td>
-            </tr>
-            <tr>
-              <td>AI</td>
-              <td><span class="badge badge--planned">需外部服务商</span></td>
-              <td>外部服务商与权限模式已实现并通过本地测试。不内置本地模型，需自备 API 密钥。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="small muted" style="margin-top:16px">
-        “本地已验证”指自动化或本地集成测试覆盖，不代表生产认证。各模块的完整边界见
-        <a href={withBase('/features/', base)}>功能</a>页面。
+        完整说明见<a href={withBase('/features/', base)}>功能</a>页面。
       </p>
     </div>
   </section>
@@ -188,10 +99,10 @@ const capabilities = [
       <div class="cta-band">
         <div>
           <h2>获取 TermFlow</h2>
-          <p>首个公开版本尚未发布。关注仓库以获取发布说明与构建进展。</p>
+          <p>在 GitHub 查看源码、文档与发布信息。</p>
         </div>
         <div class="btn-row">
-          <a class="btn btn-primary" href={withBase('/download/', base)}>下载状态</a>
+          <a class="btn btn-primary" href={withBase('/download/', base)}>下载</a>
           <a class="btn btn-secondary" href={withBase('/documentation/', base)}>浏览文档</a>
           <a class="btn btn-secondary" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>

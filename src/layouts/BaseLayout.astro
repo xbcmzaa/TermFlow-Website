@@ -37,8 +37,25 @@ const softwareJsonLd = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex ? <meta name="robots" content="noindex, follow" /> : null}
-    <meta name="theme-color" content="#090a0c" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#090a0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('tf-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
 
     <link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32.png', base)} />
     <link rel="icon" type="image/png" sizes="192x192" href={withBase('/icon-192.png', base)} />
