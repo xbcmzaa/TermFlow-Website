@@ -2,17 +2,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, withBase } from '../lib/site';
 const base = import.meta.env.BASE_URL;
+
+const version = '0.40.1';
+const build = '284';
+const dmgName = `TermFlow-${version}-macOS.dmg`;
+const dmgSize = '18.8 MB';
+const sha256 = '5ed06bca40198f2935579688428d01451c2c0d7b71d6a96c1ae37ac7d8885a87';
+const downloadUrl = `${SITE.releases}/download/v${version}/${dmgName}`;
 ---
 <BaseLayout
   title="下载"
-  description="TermFlow 下载状态：尚未发布公开安装包。首个版本的 macOS 要求与安装步骤。"
+  description={`TermFlow ${version} 下载：macOS 15.0+（Apple Silicon），DMG ${dmgSize}，ad-hoc 签名、未公证。`}
 >
   <header class="page-head">
     <div class="container">
       <h1>下载 TermFlow</h1>
       <p class="lead">
-        首个公开版本尚未发布。只有当发布记录中存在已签名、已公证的安装包时，本页才会从
-        状态页切换为真正的下载页。
+        TermFlow {version} 已发布。当前安装包为 ad-hoc 签名、尚未公证，首次启动需要在
+        Finder 中右键选择「打开」。
       </p>
     </div>
   </header>
@@ -21,15 +28,17 @@ const base = import.meta.env.BASE_URL;
     <div class="container">
       <div class="download-card">
         <div class="download-main">
-          <span class="download-status">敬请期待</span>
-          <h2>尚无公开安装包</h2>
+          <span class="download-status">最新版本</span>
+          <h2>TermFlow {version}（build {build}）</h2>
           <p class="lead">
-            本站没有可下载的构建。开发构建不会在此发布，也不会被当作正式版本。首个公开版本
-            就绪后，本页会显示真实版本号、文件名与 SHA-256 校验值。
+            macOS 15.0 或更高版本，Apple Silicon（arm64）。DMG 约 {dmgSize}，安装后约 41 MB。
           </p>
           <div class="download-actions">
+            <a class="btn btn-primary" href={downloadUrl}>
+              下载 DMG <span aria-hidden="true">→</span>
+            </a>
             <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
-              关注 GitHub Releases <span aria-hidden="true">↗</span>
+              GitHub Releases <span aria-hidden="true">↗</span>
             </a>
             <a class="btn btn-secondary" href={withBase('/changelog/', base)}>更新日志</a>
           </div>
@@ -39,15 +48,25 @@ const base = import.meta.env.BASE_URL;
           <dl class="meta-list">
             <div>
               <dt>当前公开版本</dt>
-              <dd>无</dd>
+              <dd>{version}</dd>
+            </div>
+            <div>
+              <dt>构建号</dt>
+              <dd>{build}</dd>
             </div>
             <div>
               <dt>安装包</dt>
-              <dd>未发布</dd>
+              <dd>{dmgName}</dd>
+            </div>
+            <div>
+              <dt>大小</dt>
+              <dd>{dmgSize}</dd>
             </div>
             <div>
               <dt>SHA-256</dt>
-              <dd>暂无</dd>
+              <dd style="word-break:break-all;font-family:var(--mono,monospace);font-size:12px">
+                {sha256}
+              </dd>
             </div>
             <div>
               <dt>架构</dt>
@@ -56,6 +75,10 @@ const base = import.meta.env.BASE_URL;
             <div>
               <dt>最低 macOS</dt>
               <dd>15.0</dd>
+            </div>
+            <div>
+              <dt>签名</dt>
+              <dd>ad-hoc（未公证）</dd>
             </div>
           </dl>
         </aside>
@@ -88,7 +111,7 @@ const base = import.meta.env.BASE_URL;
                 </tr>
                 <tr>
                   <td>磁盘</td>
-                  <td>最终安装体积将随版本一同公布</td>
+                  <td>安装后约 41 MB</td>
                 </tr>
                 <tr>
                   <td>网络</td>
@@ -104,22 +127,25 @@ const base = import.meta.env.BASE_URL;
         </div>
 
         <div>
-          <h2>安装将如何进行</h2>
+          <h2>安装步骤</h2>
           <p class="lead" style="margin-top:14px">
-            以下步骤适用于首个公开 DMG。
+            适用于当前 {version} 公开 DMG。
           </p>
           <ol class="feature-list" style="margin-top:24px">
-            <li>从本页链接的 GitHub Releases 条目下载 DMG。</li>
-            <li>将文件的 SHA-256 与同一发布中公布的校验值比对。</li>
+            <li>从上方按钮或 GitHub Releases 下载 <code>{dmgName}</code>。</li>
+            <li>在终端执行 <code>shasum -a 256 {dmgName}</code>，与上方 SHA-256 比对。</li>
             <li>打开 DMG，把 <strong>TermFlow</strong> 拖入 <code>/Applications</code>。</li>
-            <li>启动 TermFlow，确认 macOS Gatekeeper 对已公证应用的提示。</li>
+            <li>
+              首次启动：在 Finder 中右键 TermFlow 选择「打开」；若仍被拦截，执行
+              <code>xattr -dr com.apple.quarantine /Applications/TermFlow.app</code>。
+            </li>
             <li>使用主机、端口、用户名与认证方式创建第一个会话。</li>
           </ol>
           <div class="callout callout--warn">
-            <strong>不要安装来自第三方的未签名构建。</strong>
+            <strong>当前构建为 ad-hoc 签名、未公证。</strong>
             <span>
-              只有从官方 GitHub Release 链接的产物才应被视为 TermFlow 构建。本站永远不会
-              托管镜像或快捷下载。
+              只有从官方 GitHub Release 获取的产物才应被视为 TermFlow 构建。本站不会托管
+              镜像或快捷下载。
             </span>
           </div>
         </div>
