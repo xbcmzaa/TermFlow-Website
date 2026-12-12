@@ -5,15 +5,16 @@ const base = import.meta.env.BASE_URL;
 
 const version = '0.41.0';
 const build = '293';
+const released = '2026-12-12';
 
 const arm64 = {
-  arch: 'Apple Silicon（arm64）',
+  label: 'Apple 芯片（M 系列）',
   dmgName: `TermFlow-${version}-macOS-arm64.dmg`,
   dmgSize: '19.7 MB',
   sha256: '094249cab1a725b79c0577cd425704d7e2963b340268bdbd121a0ac673606f8a',
 };
 const intel = {
-  arch: 'Intel（x86_64）',
+  label: 'Intel 芯片',
   dmgName: `TermFlow-${version}-macOS-x86_64.dmg`,
   dmgSize: '21.4 MB',
   sha256: 'ee4ff4f7cd79d8ea5eb785431e8d8165d22281568a3db4c6058711440dccf804',
@@ -22,164 +23,68 @@ const urlFor = (name: string) => `${SITE.releases}/download/v${version}/${name}`
 ---
 <BaseLayout
   title="下载"
-  description={`TermFlow ${version} 下载：macOS 15.0+，Apple Silicon（arm64）与 Intel（x86_64）双架构 DMG，ad-hoc 签名、未公证。`}
+  description={`下载 TermFlow ${version}：macOS 15.0 或更高版本，Apple 芯片与 Intel 芯片各一个安装包。`}
 >
   <header class="page-head">
     <div class="container">
       <h1>下载 TermFlow</h1>
-      <p class="lead">
-        TermFlow {version} 已发布。当前安装包为 ad-hoc 签名、尚未公证，首次启动需要在
-        Finder 中右键选择「打开」。
-      </p>
+      <p class="lead">选择你的架构。下载后打开安装包，按提示完成安装即可。</p>
     </div>
   </header>
 
   <section class="section section--tight section--flush">
     <div class="container">
-      <div class="download-card">
+      <p class="release-strip">
+        最新版本 <strong>{version}</strong>（build {build}）· {released} 发布 ·
+        <a href={withBase('/changelog/', base)}>这一版更新了什么</a>
+      </p>
+
+      <div class="download-card download-card--stacked">
         <div class="download-main">
-          <span class="download-status">最新版本</span>
-          <h2>TermFlow {version}（build {build}）</h2>
+          <span class="download-status">适合你的电脑</span>
+          <h2>macOS</h2>
           <p class="lead">
-            macOS 15.0 或更高版本。Apple Silicon（arm64）与 Intel（x86_64）各出一个独立
-            安装包，请按机型下载对应 DMG；安装后约 41 MB。
+            适用于 macOS 15.0 或更高版本。当前安装包为 ad-hoc 签名、未公证，首次打开需在
+            Finder 中右键选择「打开」。
           </p>
-          <div class="download-actions">
-            <a class="btn btn-primary" href={urlFor(arm64.dmgName)}>
-              下载 Apple Silicon 版 <span aria-hidden="true">→</span>
-            </a>
-            <a class="btn btn-primary" href={urlFor(intel.dmgName)}>
-              下载 Intel 版 <span aria-hidden="true">→</span>
-            </a>
-            <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
-              GitHub Releases <span aria-hidden="true">↗</span>
-            </a>
-            <a class="btn btn-secondary" href={withBase('/changelog/', base)}>更新日志</a>
-          </div>
-        </div>
-        <aside class="download-side" aria-label="发布信息">
-          <h3 style="margin-bottom:16px">发布信息</h3>
-          <dl class="meta-list">
-            <div>
-              <dt>当前公开版本</dt>
-              <dd>{version}</dd>
-            </div>
-            <div>
-              <dt>构建号</dt>
-              <dd>{build}</dd>
-            </div>
-            <div>
-              <dt>安装包（Apple Silicon）</dt>
-              <dd>{arm64.dmgName}</dd>
-            </div>
-            <div>
-              <dt>安装包（Intel）</dt>
-              <dd>{intel.dmgName}</dd>
-            </div>
-            <div>
-              <dt>大小</dt>
-              <dd>{arm64.dmgSize}（arm64）／{intel.dmgSize}（x86_64）</dd>
-            </div>
-            <div>
-              <dt>SHA-256（arm64）</dt>
-              <dd style="word-break:break-all;font-family:var(--mono,monospace);font-size:12px">
-                {arm64.sha256}
-              </dd>
-            </div>
-            <div>
-              <dt>SHA-256（x86_64）</dt>
-              <dd style="word-break:break-all;font-family:var(--mono,monospace);font-size:12px">
-                {intel.sha256}
-              </dd>
-            </div>
-            <div>
-              <dt>架构</dt>
-              <dd>Apple Silicon（arm64）、Intel（x86_64）</dd>
-            </div>
-            <div>
-              <dt>最低 macOS</dt>
-              <dd>15.0</dd>
-            </div>
-            <div>
-              <dt>签名</dt>
-              <dd>ad-hoc（未公证）</dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="two-col">
-        <div>
-          <h2>应用需要什么</h2>
-          <p class="lead" style="margin-top:14px">
-            TermFlow 是原生 macOS 应用，无需服务端组件或账号即可运行。
-          </p>
-          <div class="table-wrap" style="margin-top:24px">
-            <table class="status-table" style="min-width:0">
-              <tbody>
-                <tr>
-                  <td>操作系统</td>
-                  <td>macOS 15.0（Sequoia）或更高版本</td>
-                </tr>
-                <tr>
-                  <td>架构</td>
-                  <td>Apple Silicon（arm64）与 Intel（x86_64）分开发布</td>
-                </tr>
-                <tr>
-                  <td>Intel（x86_64）</td>
-                  <td>提供专用安装包 {intel.dmgName}</td>
-                </tr>
-                <tr>
-                  <td>磁盘</td>
-                  <td>安装后约 41 MB</td>
-                </tr>
-                <tr>
-                  <td>网络</td>
-                  <td>仅在你创建远程连接时需要</td>
-                </tr>
-                <tr>
-                  <td>账号</td>
-                  <td>不需要，配置保存在本地</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="arch-list">
+            <a class="arch-item" href={urlFor(arm64.dmgName)}>
+              <span class="arch-name">{arm64.label}</span>
+              <span class="arch-size">{arm64.dmgSize}</span>
+            </a>
+            <a class="arch-item" href={urlFor(intel.dmgName)}>
+              <span class="arch-name">{intel.label}</span>
+              <span class="arch-size">{intel.dmgSize}</span>
+            </a>
           </div>
-        </div>
 
-        <div>
-          <h2>安装步骤</h2>
-          <p class="lead" style="margin-top:14px">
-            适用于当前 {version} 公开 DMG。
+          <p class="hint">
+            不确定是哪种？点左上角苹果菜单 →「关于本机」，看「芯片」或「处理器」一栏。
           </p>
-          <ol class="feature-list" style="margin-top:24px">
-            <li>
-              按机型下载对应安装包：Apple Silicon 用 <code>{arm64.dmgName}</code>，
-              Intel 用 <code>{intel.dmgName}</code>。
-            </li>
-            <li>
-              在终端执行 <code>shasum -a 256 {arm64.dmgName}</code>（或 x86_64 文件名），
-              与上方同架构的 SHA-256 比对。
-            </li>
-            <li>打开 DMG，把 <strong>TermFlow</strong> 拖入 <code>/Applications</code>。</li>
-            <li>
-              首次启动：在 Finder 中右键 TermFlow 选择「打开」；若仍被拦截，执行
-              <code>xattr -dr com.apple.quarantine /Applications/TermFlow.app</code>。
-            </li>
-            <li>使用主机、端口、用户名与认证方式创建第一个会话。</li>
-          </ol>
-          <div class="callout callout--warn">
-            <strong>当前构建为 ad-hoc 签名、未公证。</strong>
-            <span>
-              只有从官方 GitHub Release 获取的产物才应被视为 TermFlow 构建。本站不会托管
-              镜像或快捷下载。
-            </span>
-          </div>
         </div>
       </div>
+
+      <p class="download-foot">
+        只有从官方 GitHub Release 获取的产物才应被视为 TermFlow 构建。
+        <a href={SITE.releases} target="_blank" rel="noopener noreferrer">全部版本 ↗</a>
+        ·
+        <a href={`${SITE.releases}/tag/v${version}`} target="_blank" rel="noopener noreferrer">v{version}</a>
+      </p>
+
+      <details class="checksums">
+        <summary>校验文件（SHA-256）</summary>
+        <dl class="meta-list">
+          <div>
+            <dt>{arm64.dmgName}</dt>
+            <dd>{arm64.sha256}</dd>
+          </div>
+          <div>
+            <dt>{intel.dmgName}</dt>
+            <dd>{intel.sha256}</dd>
+          </div>
+        </dl>
+      </details>
     </div>
   </section>
 </BaseLayout>

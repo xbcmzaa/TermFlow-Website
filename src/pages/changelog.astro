@@ -5,121 +5,93 @@ const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout
   title="更新日志"
-  description="TermFlow 更新日志：0.41.0（build 293）的变更、修复、已知限制与许可证说明。"
+  description="TermFlow 更新日志：每个版本的变更记录、构建号与发布日期。"
 >
   <header class="page-head">
     <div class="container">
       <h1>更新日志</h1>
-      <p class="lead">
-        这里记录已经公开发布的版本。完整文件见仓库中的
-        <a href="https://github.com/xbcmzaa/TermFlow/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">CHANGELOG.md</a>。
-      </p>
+      <p class="lead">TermFlow 每个版本的变化。</p>
     </div>
   </header>
 
   <section class="section section--tight section--flush">
     <div class="container">
-      <div class="prose">
-        <h2>0.41.0（build 293）<span style="font-size:0.55em;font-weight:400;opacity:0.6;margin-left:10px">2026-12-12</span></h2>
+      <div class="prose releases">
+        <article class="release" id="v0-41-0">
+          <h2 class="release-head">
+            <span class="release-version">0.41.0<small class="release-build">build 293</small></span>
+            <time class="release-date" datetime="2026-12-12">2026-12-12</time>
+          </h2>
 
-        <h3>新增</h3>
-        <ul>
-          <li>
-            命令补全支持参数与选项：输入 <code>docker ps -</code>、<code>netstat -</code>、
-            <code>tar -x</code> 等时按命令知识库列出可用短选项/长选项并附中文说明；短选项可组合
-            （<code>-n</code> + <code>-t</code> → <code>-nt</code>），已用选项不再重复推荐。
-          </li>
-          <li>
-            补全支持子命令与选项值：<code>systemctl restart</code>、<code>docker</code>、
-            <code>git</code> 等按子命令给候选，<code>--name=value</code> 与独立值参数按值类型
-            （端口/数字/布尔/枚举）插入。
-          </li>
-          <li>
-            补全支持动态参数值：服务名、容器、镜像、Git 分支等候选来自远端只读查询
-            （<code>systemctl list-units</code>、<code>docker ps</code>、<code>git branch</code> 等），
-            断线自动清空缓存，不执行任何写操作。
-          </li>
-          <li>
-            命令位置没有知识库候选时，改由 Shell 原生补全（bash <code>compgen</code> / zsh
-            <code>commands</code>）异步回填，可失败静默回退，不阻塞输入。
-          </li>
-          <li>
-            新增独立光学组件 <code>TermFlowOpticalGlass</code>：Liquid Glass 的几何、形变、参数与
-            Metal 着色器集中在该模块，供 App 与独立实验台共用。
-          </li>
-        </ul>
+          <h3>🚀 新功能</h3>
+          <ul>
+            <li>
+              命令补全支持参数与选项：输入 <code>docker ps -</code>、<code>netstat -</code>、
+              <code>tar -x</code> 等时按命令知识库列出可用短选项/长选项并附中文说明；短选项可组合
+              （<code>-n</code> + <code>-t</code> → <code>-nt</code>），已用选项不再重复推荐。
+            </li>
+            <li>
+              补全支持子命令与选项值：<code>systemctl restart</code>、<code>docker</code>、
+              <code>git</code> 等按子命令给候选，<code>--name=value</code> 与独立值参数按值类型
+              （端口/数字/布尔/枚举）插入。
+            </li>
+            <li>
+              补全支持动态参数值：服务名、容器、镜像、Git 分支等候选来自远端只读查询
+              （<code>systemctl list-units</code>、<code>docker ps</code>、<code>git branch</code> 等），
+              断线自动清空缓存，不执行任何写操作。
+            </li>
+            <li>
+              命令位置没有知识库候选时，改由 Shell 原生补全（bash <code>compgen</code> / zsh
+              <code>commands</code>）异步回填，可失败静默回退，不阻塞输入。
+            </li>
+            <li>
+              新增独立光学组件 <code>TermFlowOpticalGlass</code>：Liquid Glass 的几何、形变、参数与
+              Metal 着色器集中在该模块，供 App 与独立实验台共用。
+            </li>
+          </ul>
 
-        <h3>改进</h3>
-        <ul>
-          <li>液态玻璃透镜新增速度驱动形变：拖动时沿运动方向拉伸、停下后回弹收敛；「减弱动态效果」开启时完全不形变。</li>
-          <li>明暗模式改用两套独立光学参数（染色强度、边缘厚度、反射强度分别调校），浅色不再是暗色的取反；「降低透明度」「提高对比度」仍退回实心材质。</li>
-          <li>透镜折射与边缘光照改用 stitchable Metal 片段（distortionEffect 位移 + layerEffect 边缘），随资源包分发；缺失 metallib 时自动退化为无折射，界面不会消失。</li>
-          <li>命令行解析按 Shell 语法上下文（管道/重定向/命令分隔/引号）判断当前位置；<code>sudo</code>、<code>env</code>、<code>command</code>、<code>nohup</code>、<code>timeout</code> 等包装命令先剥离再识别真实命令，<code>git -C /tmp status</code> 这类全局选项不会吞掉子命令。</li>
-        </ul>
+          <h3>✨ 改进</h3>
+          <ul>
+            <li>液态玻璃透镜新增速度驱动形变：拖动时沿运动方向拉伸、停下后回弹收敛；「减弱动态效果」开启时完全不形变。</li>
+            <li>明暗模式改用两套独立光学参数（染色强度、边缘厚度、反射强度分别调校），浅色不再是暗色的取反；「降低透明度」「提高对比度」仍退回实心材质。</li>
+            <li>透镜折射与边缘光照改用 stitchable Metal 片段（distortionEffect 位移 + layerEffect 边缘），随资源包分发；缺失 metallib 时自动退化为无折射，界面不会消失。</li>
+            <li>命令行解析按 Shell 语法上下文（管道/重定向/命令分隔/引号）判断当前位置；<code>sudo</code>、<code>env</code>、<code>command</code>、<code>nohup</code>、<code>timeout</code> 等包装命令先剥离再识别真实命令，<code>git -C /tmp status</code> 这类全局选项不会吞掉子命令。</li>
+          </ul>
+        </article>
 
-        <h3>发布</h3>
-        <ul>
-          <li>同时提供 Apple Silicon（arm64）与 Intel（x86_64）两个安装包，DMG 文件名区分架构。</li>
-          <li>版本号升至 0.41.0，构建号 293。</li>
-        </ul>
+        <details class="more-releases">
+          <summary>更早的版本</summary>
 
-        <h3>已知限制</h3>
-        <ul>
-          <li>本构建使用 ad-hoc 签名且未公证；首次打开需在 Finder 中右键选择「打开」。</li>
-          <li>动态参数值依赖远端命令输出：服务器未安装对应命令时回退为普通候选。</li>
-        </ul>
+          <article class="release" id="v0-40-1">
+            <h2 class="release-head">
+              <span class="release-version">0.40.1<small class="release-build">build 285</small></span>
+              <time class="release-date" datetime="2026-12-11">2026-12-11</time>
+            </h2>
 
-        <h3>许可说明</h3>
-        <p>
-          许可证为 TermFlow Source Available License（TSAL）1.1：源码可见，但并非 OSI
-          认可的开源许可证；商业使用需另行授权。详见
-          <a href={withBase('/license/', base)}>许可证</a>页面。
-        </p>
+            <h3>🚀 新功能</h3>
+            <ul>
+              <li>
+                AI 助手支持将 RDP 会话作为视觉目标：发送提问时自动附带该会话当前画面，用于
+                界面、报错与状态分析；该模式下不执行远端命令。
+              </li>
+              <li>RDP 工具栏提供统一的截图与 AI 读屏入口，方便把远程画面送入右侧 AI 面板。</li>
+            </ul>
+
+            <h3>✨ 改进</h3>
+            <ul>
+              <li>RDP 协议核心迁移至 Rust IronRDP，动态库随应用分发，不再依赖 FreeRDP 运行时。</li>
+              <li>RDP 工具栏图标统一为单层 SF Symbols 风格（剪贴板、截图、AI 读屏）。</li>
+              <li>暗色模式下分段选择器的选中块改用系统玻璃，保留通透、边缘高光与轻微投影。</li>
+              <li>构建文档更新：明确 Xcode（含 Metal 编译器）与 Rust 工具链要求，补充 IronRDP 构建步骤。</li>
+            </ul>
+          </article>
+        </details>
 
         <div class="btn-row">
-          <a class="btn btn-secondary" href={`${SITE.releases}/tag/v0.41.0`} target="_blank" rel="noopener noreferrer">
-            GitHub Release <span aria-hidden="true">↗</span>
+          <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
+            全部版本 <span aria-hidden="true">↗</span>
           </a>
           <a class="btn btn-secondary" href={withBase('/download/', base)}>下载 0.41.0</a>
-        </div>
-
-        <h2>0.40.1（build 284）<span style="font-size:0.55em;font-weight:400;opacity:0.6;margin-left:10px">2026-12-11</span></h2>
-
-        <h3>新增</h3>
-        <ul>
-          <li>
-            AI 助手支持将 RDP 会话作为视觉目标：发送提问时自动附带该会话当前画面，用于
-            界面、报错与状态分析；该模式下不执行远端命令。
-          </li>
-          <li>RDP 工具栏提供统一的截图与 AI 读屏入口，方便把远程画面送入右侧 AI 面板。</li>
-        </ul>
-
-        <h3>改进</h3>
-        <ul>
-          <li>RDP 协议核心迁移至 Rust IronRDP，动态库随应用分发，不再依赖 FreeRDP 运行时。</li>
-          <li>RDP 工具栏图标统一为单层 SF Symbols 风格（剪贴板、截图、AI 读屏）。</li>
-          <li>构建文档更新：明确 Xcode（含 Metal 编译器）与 Rust 工具链要求，补充 IronRDP 构建步骤。</li>
-        </ul>
-
-        <h3>已知限制</h3>
-        <ul>
-          <li>RDP 暂不支持 Remote→Local 传输进度/取消、多显示器、Gateway、音频重定向与自动重连。</li>
-          <li>本构建使用 ad-hoc 签名且未公证；首次打开需在 Finder 中右键选择「打开」。</li>
-          <li>部分能力已实现但尚未完成真实设备端到端验收。</li>
-        </ul>
-
-        <h3>许可说明</h3>
-        <p>
-          许可证为 TermFlow Source Available License（TSAL）1.1：源码可见，但并非 OSI
-          认可的开源许可证；商业使用需另行授权。详见
-          <a href={withBase('/license/', base)}>许可证</a>页面。
-        </p>
-
-        <div class="btn-row">
-          <a class="btn btn-secondary" href={`${SITE.releases}/tag/v0.40.1`} target="_blank" rel="noopener noreferrer">
-            GitHub Release <span aria-hidden="true">↗</span>
-          </a>
-          <a class="btn btn-secondary" href={withBase('/download/', base)}>下载 0.40.1</a>
         </div>
       </div>
     </div>
