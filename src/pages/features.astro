@@ -78,11 +78,15 @@ const base = import.meta.env.BASE_URL;
       <div class="section-head">
         <h2>输入的时候少打断</h2>
         <p>
-          经常敲的命令可以补全，固定的操作存成快捷命令，长命令先在本地编辑器里写好。
+          经常敲的命令可以补全命令、子命令、参数与选项，固定的操作存成快捷命令，
+          长命令先在本地编辑器里写好。
         </p>
       </div>
       <ul class="feature-list">
-        <li>输入时给出命令建议。</li>
+        <li>输入时给出命令与子命令建议。</li>
+        <li>参数与选项补全：<code>docker ps -</code>、<code>netstat -</code> 直接列出可用选项并附中文说明。</li>
+        <li>短选项可组合（<code>-n</code> + <code>-t</code> → <code>-nt</code>），已用选项不再重复推荐。</li>
+        <li>服务名、容器、镜像与 Git 分支等动态值来自远端只读查询。</li>
         <li>快捷命令一键执行。</li>
         <li>多行本地命令编辑器，确认后再发送。</li>
         <li>按名称、主机、用户或分组搜索会话。</li>
@@ -124,6 +128,7 @@ const base = import.meta.env.BASE_URL;
       </div>
       <ul class="feature-list">
         <li>RDP 和 VNC 远程桌面由 Metal 渲染。</li>
+        <li>页签栏选中块使用 Liquid Glass 光学层（系统玻璃 + Metal 着色器），并随明暗外观切换参数。</li>
         <li>会话、密钥和设置保存在本机，诊断日志不会自动上传。</li>
         <li>不需要账号，也没有统计、广告或跟踪脚本。</li>
       </ul>

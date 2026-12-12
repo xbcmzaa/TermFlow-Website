@@ -12,6 +12,7 @@ const docs = [
   { id: 'telnet', title: 'Telnet 指南' },
   { id: 'serial', title: '串口指南' },
   { id: 'workspace', title: '工作区指南' },
+  { id: 'appearance', title: '外观' },
   { id: 'ai', title: 'AI 集成' },
   { id: 'faq', title: '常见问题' },
   { id: 'troubleshooting', title: '故障排查' },
@@ -83,6 +84,19 @@ const docs = [
             <li>拆分终端区域，并排比较两个 shell。</li>
             <li>使用广播输入，把同一命令发送到工作区中选定的 shell。</li>
             <li>按名称、主机、用户或分组搜索会话列表。</li>
+          </ul>
+          <h3>命令补全</h3>
+          <p>
+            输入时按命令知识库给出候选，选中后只把文本填入终端，是否回车仍由你决定。
+            不会自动执行命令。
+          </p>
+          <ul>
+            <li><strong>命令与子命令：</strong><code>systemctl restart</code>、<code>docker</code>、<code>git</code> 等按子命令给候选。</li>
+            <li><strong>参数与选项：</strong><code>docker ps -</code>、<code>netstat -</code>、<code>tar -x</code> 会列出可用短选项与长选项，并附中文说明。</li>
+            <li><strong>短选项组合：</strong>已输入的短选项可直接叠加（<code>-n</code> + <code>-t</code> → <code>-nt</code>），已用选项不再重复推荐。</li>
+            <li><strong>选项值：</strong><code>--name=value</code> 与独立值参数按值类型（端口、数字、布尔、枚举）插入。</li>
+            <li><strong>动态值：</strong>服务名、容器、镜像与 Git 分支等候选来自远端只读查询（如 <code>systemctl list-units</code>、<code>docker ps</code>、<code>git branch</code>）；断线自动清空缓存，不执行任何写操作。</li>
+            <li><strong>Shell 原生补全：</strong>知识库没有候选时改用 bash <code>compgen</code> / zsh <code>commands</code> 异步回填，失败静默回退，不阻塞输入。</li>
           </ul>
         </section>
 
@@ -184,6 +198,22 @@ const docs = [
             <li>当任务需要两到三个 shell 并排时，使用多终端视图。</li>
             <li>仅在当前工作区内广播，避免把命令发送到无关主机。</li>
             <li>切回已有工作区，而不是重新搭建相同的标签布局。</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="appearance">
+          <h2>外观</h2>
+          <p>
+            页签栏的选中块使用 Liquid Glass 光学层：系统玻璃负责透射，Metal 着色器负责折射与
+            边缘光照，形状与光学参数由独立的光学组件统一计算。
+          </p>
+          <h3>行为</h3>
+          <ul>
+            <li>切换页签时透镜沿运动方向拉伸、停下后回弹收敛。</li>
+            <li>「减弱动态效果」开启时完全关闭形变，位置立即到位。</li>
+            <li>浅色与深色使用两套独立光学参数（染色强度、边缘厚度、反射强度分别调校）。</li>
+            <li>「降低透明度」「提高对比度」开启时退回系统实心材质。</li>
+            <li>着色器随资源包分发，缺失时自动退化为无折射，界面不会消失。</li>
           </ul>
         </section>
 
