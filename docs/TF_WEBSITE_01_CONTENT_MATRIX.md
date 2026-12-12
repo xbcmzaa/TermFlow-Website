@@ -22,8 +22,8 @@
 | RDP 原生渲染 / 认证 / 键盘映射 / 文本剪贴板 / Local→Remote | B | 已实现，真机验收中 | Home、Features、Docs |
 | VNC RFB / 认证 / 帧缓冲 / 动态分辨率 / 多显示器 / 文件传输 | B | 已实现，真机验收中 | Home、Features、Docs |
 | RDP Remote→Local 进度/取消、多显示器、Gateway、音频、自动重连 | C | Not supported yet | Features、Docs |
-| Intel（x86_64）构建 | C | No Intel build | Download、Features、FAQ |
-| 公开安装包 / 版本号 / SHA-256 | C | Coming Soon | Download、Changelog |
+| Intel（x86_64）构建 | A | 0.41.0 起提供专用 x86_64 DMG | Download、Features、FAQ |
+| 公开安装包 / 版本号 / SHA-256 | A | 0.41.0（build 293）双架构发布 | Download、Changelog |
 | 内置本地 AI 模型 | C（不存在） | No built-in local model | Features、Docs、FAQ |
 | 命令块 / Shell Integration | D | 不出现 | — |
 | 运维中心（Ops） | D | 不出现 | — |
@@ -175,7 +175,7 @@
 | 版本号 | “Current public version: None” | 任何未发布版本号 |
 | SHA-256 | “Not available” | 编造校验值 |
 | Changelog | “No public releases” + 空状态 | 虚构发布日期/修复项 |
-| Intel 构建 | “No Intel build is available or verified” | “Universal Binary” |
+| Intel 构建 | 已交付：0.41.0 起提供 x86_64 专用 DMG（本行仅保留“禁止写法”约束） | “Universal Binary” |
 | RDP 高级能力 | “Not supported yet” | “即将支持”“已支持” |
 | 内置本地模型 | “No built-in local model is included” | “本地模型”“离线模型” |
 

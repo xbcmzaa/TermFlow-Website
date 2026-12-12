@@ -3,16 +3,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, withBase } from '../lib/site';
 const base = import.meta.env.BASE_URL;
 
-const version = '0.40.1';
-const build = '284';
-const dmgName = `TermFlow-${version}-macOS.dmg`;
-const dmgSize = '18.8 MB';
-const sha256 = '5ed06bca40198f2935579688428d01451c2c0d7b71d6a96c1ae37ac7d8885a87';
-const downloadUrl = `${SITE.releases}/download/v${version}/${dmgName}`;
+const version = '0.41.0';
+const build = '293';
+
+const arm64 = {
+  arch: 'Apple Silicon（arm64）',
+  dmgName: `TermFlow-${version}-macOS-arm64.dmg`,
+  dmgSize: '19.7 MB',
+  sha256: '094249cab1a725b79c0577cd425704d7e2963b340268bdbd121a0ac673606f8a',
+};
+const intel = {
+  arch: 'Intel（x86_64）',
+  dmgName: `TermFlow-${version}-macOS-x86_64.dmg`,
+  dmgSize: '21.4 MB',
+  sha256: 'ee4ff4f7cd79d8ea5eb785431e8d8165d22281568a3db4c6058711440dccf804',
+};
+const urlFor = (name: string) => `${SITE.releases}/download/v${version}/${name}`;
 ---
 <BaseLayout
   title="下载"
-  description={`TermFlow ${version} 下载：macOS 15.0+（Apple Silicon），DMG ${dmgSize}，ad-hoc 签名、未公证。`}
+  description={`TermFlow ${version} 下载：macOS 15.0+，Apple Silicon（arm64）与 Intel（x86_64）双架构 DMG，ad-hoc 签名、未公证。`}
 >
   <header class="page-head">
     <div class="container">
@@ -31,11 +41,15 @@ const downloadUrl = `${SITE.releases}/download/v${version}/${dmgName}`;
           <span class="download-status">最新版本</span>
           <h2>TermFlow {version}（build {build}）</h2>
           <p class="lead">
-            macOS 15.0 或更高版本，Apple Silicon（arm64）。DMG 约 {dmgSize}，安装后约 41 MB。
+            macOS 15.0 或更高版本。Apple Silicon（arm64）与 Intel（x86_64）各出一个独立
+            安装包，请按机型下载对应 DMG；安装后约 41 MB。
           </p>
           <div class="download-actions">
-            <a class="btn btn-primary" href={downloadUrl}>
-              下载 DMG <span aria-hidden="true">→</span>
+            <a class="btn btn-primary" href={urlFor(arm64.dmgName)}>
+              下载 Apple Silicon 版 <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-primary" href={urlFor(intel.dmgName)}>
+              下载 Intel 版 <span aria-hidden="true">→</span>
             </a>
             <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
               GitHub Releases <span aria-hidden="true">↗</span>
@@ -55,22 +69,32 @@ const downloadUrl = `${SITE.releases}/download/v${version}/${dmgName}`;
               <dd>{build}</dd>
             </div>
             <div>
-              <dt>安装包</dt>
-              <dd>{dmgName}</dd>
+              <dt>安装包（Apple Silicon）</dt>
+              <dd>{arm64.dmgName}</dd>
+            </div>
+            <div>
+              <dt>安装包（Intel）</dt>
+              <dd>{intel.dmgName}</dd>
             </div>
             <div>
               <dt>大小</dt>
-              <dd>{dmgSize}</dd>
+              <dd>{arm64.dmgSize}（arm64）／{intel.dmgSize}（x86_64）</dd>
             </div>
             <div>
-              <dt>SHA-256</dt>
+              <dt>SHA-256（arm64）</dt>
               <dd style="word-break:break-all;font-family:var(--mono,monospace);font-size:12px">
-                {sha256}
+                {arm64.sha256}
+              </dd>
+            </div>
+            <div>
+              <dt>SHA-256（x86_64）</dt>
+              <dd style="word-break:break-all;font-family:var(--mono,monospace);font-size:12px">
+                {intel.sha256}
               </dd>
             </div>
             <div>
               <dt>架构</dt>
-              <dd>Apple Silicon（arm64）</dd>
+              <dd>Apple Silicon（arm64）、Intel（x86_64）</dd>
             </div>
             <div>
               <dt>最低 macOS</dt>
@@ -103,11 +127,11 @@ const downloadUrl = `${SITE.releases}/download/v${version}/${dmgName}`;
                 </tr>
                 <tr>
                   <td>架构</td>
-                  <td>Apple Silicon（arm64）</td>
+                  <td>Apple Silicon（arm64）与 Intel（x86_64）分开发布</td>
                 </tr>
                 <tr>
                   <td>Intel（x86_64）</td>
-                  <td>不提供 Intel 版本</td>
+                  <td>提供专用安装包 {intel.dmgName}</td>
                 </tr>
                 <tr>
                   <td>磁盘</td>
@@ -132,8 +156,14 @@ const downloadUrl = `${SITE.releases}/download/v${version}/${dmgName}`;
             适用于当前 {version} 公开 DMG。
           </p>
           <ol class="feature-list" style="margin-top:24px">
-            <li>从上方按钮或 GitHub Releases 下载 <code>{dmgName}</code>。</li>
-            <li>在终端执行 <code>shasum -a 256 {dmgName}</code>，与上方 SHA-256 比对。</li>
+            <li>
+              按机型下载对应安装包：Apple Silicon 用 <code>{arm64.dmgName}</code>，
+              Intel 用 <code>{intel.dmgName}</code>。
+            </li>
+            <li>
+              在终端执行 <code>shasum -a 256 {arm64.dmgName}</code>（或 x86_64 文件名），
+              与上方同架构的 SHA-256 比对。
+            </li>
             <li>打开 DMG，把 <strong>TermFlow</strong> 拖入 <code>/Applications</code>。</li>
             <li>
               首次启动：在 Finder 中右键 TermFlow 选择「打开」；若仍被拦截，执行
