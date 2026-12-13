@@ -1567,3 +1567,36 @@ hr {
   color: var(--muted);
   word-break: break-all;
 }
+
+/* 下载页：未公证构建的拦截说明 */
+.quarantine-note {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber-line, var(--blue-line));
+  border-radius: var(--radius);
+  background: var(--panel-2);
+}
+
+.quarantine-note strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.quarantine-note p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.quarantine-note p:last-child {
+  margin-bottom: 0;
+}
+
+.quarantine-note code {
+  font-size: 0.82em;
+  word-break: break-all;
+}

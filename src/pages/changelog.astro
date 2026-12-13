@@ -5,8 +5,7 @@ const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout
   title="更新日志"
-  description="TermFlow 更新日志：每个版本的变更记录、构建号与发布日期。"
->
+  description="TermFlow 更新日志：每个版本的变更记录、构建号与发布日期。">
   <header class="page-head">
     <div class="container">
       <h1>更新日志</h1>
@@ -17,6 +16,23 @@ const base = import.meta.env.BASE_URL;
   <section class="section section--tight section--flush">
     <div class="container">
       <div class="prose releases">
+        <article class="release" id="v0-41-1">
+          <h2 class="release-head">
+            <span class="release-version">0.41.1<small class="release-build">build 305</small></span>
+            <time class="release-date" datetime="2026-12-13">2026-12-13</time>
+          </h2>
+
+          <h3>🩹 修复</h3>
+          <ul>
+            <li>
+              安装包内新增 <code>INSTALL.txt</code>：说明首次打开与覆盖安装被 Gatekeeper 拦截的原因，
+              给出右键「打开」与 <code>xattr -dr com.apple.quarantine /Applications/TermFlow.app</code>
+              两种处理方式，并附 DMG 的 SHA-256 校验命令。
+            </li>
+            <li>无功能变更；本次为分发内容重打包，arm64 与 x86_64 安装包同步更新为 build 305。</li>
+          </ul>
+        </article>
+
         <article class="release" id="v0-41-0">
           <h2 class="release-head">
             <span class="release-version">0.41.0<small class="release-build">build 293</small></span>
