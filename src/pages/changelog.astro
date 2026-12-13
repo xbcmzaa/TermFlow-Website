@@ -16,6 +16,70 @@ const base = import.meta.env.BASE_URL;
   <section class="section section--tight section--flush">
     <div class="container">
       <div class="prose releases">
+        <article class="release" id="v0-42-0">
+          <h2 class="release-head">
+            <span class="release-version">0.42.0<small class="release-build">build 306</small></span>
+            <time class="release-date" datetime="2026-12-13">2026-12-13</time>
+          </h2>
+
+          <h3>🚀 新功能</h3>
+          <ul>
+            <li>
+              运维工作台第二阶段：自定义监控面板可脱离活动会话打开，指标由 SSH 只读采集；
+              终端工具栏新增会话工具弹窗，一次进入监控 / 转发 / 代理 / 钥匙串 / 笔记。
+            </li>
+            <li>
+              笔记支持标签筛选，并与主机、监控面板建立关联；关闭标签时统一清理关联。
+            </li>
+            <li>
+              动态转发支持 SOCKS5 用户名密码认证：密码按凭据引用从钥匙串读取、不落库；
+              对外监听必须启用认证，未启用时只允许绑定 127.0.0.1。
+            </li>
+            <li>
+              SSH 身份与凭据：支持 ssh-agent 签名、OpenSSH 证书认证与自定义密钥类型；
+              会话引用身份后凭据只来自钥匙串，解析失败会明确报错，不再静默回退会话密码。
+            </li>
+            <li>
+              终端主题生态：22 套内置主题（含 Tokyo Night Storm），支持收藏与标签筛选、
+              编辑期临时预览、iTerm2 <code>.itermcolors</code> 导入与主题导入导出；
+              远端终端切换主题只重装颜色，不重建会话。
+            </li>
+            <li>
+              设置页终端外观新增 SwiftTerm 实时预览，可把当前外观应用到最近活动的终端会话。
+            </li>
+            <li>
+              应用内更新（Sparkle 2 + EdDSA）：设置页可开启自动检查 / 自动下载并手动检查。
+            </li>
+            <li>
+              RDP 多显示器：会话可下发显示器布局，工具栏提供统一入口；发送失败时回显具体原因。
+            </li>
+          </ul>
+
+          <h3>✨ 改进</h3>
+          <ul>
+            <li>
+              新增统一滑块控件 <code>TermFlowSlider</code>：行距、内边距、截图画质改为细胶囊轨道，
+              不再出现系统 Slider 的密集刻度线。
+            </li>
+            <li>
+              分段选择器的玻璃透镜按真实内容宽度收纳，窄侧栏下长文案不再溢出胶囊。
+            </li>
+            <li>
+              ProxyCommand 改为 argv 直启或受控 shell 模板，子进程统一回收，失败时保留 stderr 尾部。
+            </li>
+            <li>RDP 工具栏图标与 IP 地址行间距调整，窄窗口下不再拥挤。</li>
+          </ul>
+
+          <h3>📦 发布</h3>
+          <ul>
+            <li>版本号 0.42.0，构建号 306；arm64 与 x86_64 安装包由同一提交构建。</li>
+            <li>
+              版本号来源统一为仓库 <code>VERSION</code>；出包前强制重建 IronRDP 产物，
+              并校验关键符号与随包资源。
+            </li>
+          </ul>
+        </article>
+
         <article class="release" id="v0-41-1">
           <h2 class="release-head">
             <span class="release-version">0.41.1<small class="release-build">build 305</small></span>
@@ -107,7 +171,7 @@ const base = import.meta.env.BASE_URL;
           <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
             全部版本 <span aria-hidden="true">↗</span>
           </a>
-          <a class="btn btn-secondary" href={withBase('/download/', base)}>下载 0.41.0</a>
+          <a class="btn btn-secondary" href={withBase('/download/', base)}>下载 0.42.0</a>
         </div>
       </div>
     </div>
