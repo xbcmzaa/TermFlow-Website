@@ -16,6 +16,51 @@ const base = import.meta.env.BASE_URL;
   <section class="section section--tight section--flush">
     <div class="container">
       <div class="prose releases">
+        <article class="release" id="v0-43-15">
+          <h2 class="release-head">
+            <span class="release-version">0.43.15<small class="release-build">build 341</small></span>
+            <time class="release-date" datetime="2026-12-16">2026-12-16</time>
+          </h2>
+
+          <h3>🎨 界面</h3>
+          <ul>
+            <li>
+              VNC 工作区视觉统一：工具栏改为与 RDP 完全同一套设计规范——30pt 高、
+              同一背景色与分隔线、26×26 图标按钮、13pt 图标、统一的悬停 / 按下 / 选中 / 禁用反馈。
+            </li>
+            <li>
+              VNC 工具栏重排为三区：左侧「连接状态 · 目标系统图标 · 主机:端口 · 远端分辨率」，
+              中间桌面快捷操作，右侧会话功能入口；不再是满屏蓝色描边胶囊按钮。
+            </li>
+            <li>
+              按窗口宽度三级收纳（≥900 宽屏 / 620–899 紧凑 / &lt;620 窄屏），
+              被收起的入口全部能在「更多」菜单里找到，窄窗口不挤压、不缩小点击区域、不横向溢出。
+            </li>
+            <li>
+              VNC「会话信息」与「文件传输」由下拉菜单改为 RDP 风格浮层：分辨率、显示器、本地缩放、
+              画质、性能信息分组呈现，并区分「当前生效 / 请求中 / 服务端不支持 / 关联失效」。
+              文件传输明确标注为借用 SSH-SFTP 会话，不伪装成 VNC 原生通道。
+            </li>
+            <li>VNC 工具条补齐断开、重连、取消自动重连入口；连接状态统一为圆点 + 状态词 + 悬浮说明。</li>
+            <li>VNC 性能面板与独立窗口顶部条改用统一的配色、圆角与字号，与 RDP 视觉一致。</li>
+          </ul>
+
+          <h3>⚡ 性能</h3>
+          <ul>
+            <li>
+              VNC 性能面板改为分项可查：更新 / 解码 / 提交 / 上屏四段 FPS、渲染队列深度、
+              drawable 等待与 GPU 执行分位、提交到上屏延迟、单矩形与整帧解码耗时分位、
+              画面写入与锁等待、socket 等待耗时、进程 CPU 占用，并给出阈值化诊断结论。
+            </li>
+          </ul>
+
+          <h3>📦 发布</h3>
+          <ul>
+            <li>版本号 0.43.15，构建号 341；arm64 与 x86_64 安装包由同一提交构建。</li>
+            <li>本构建仍为 ad-hoc 签名、未公证，首次打开需在 Finder 中右键「打开」。</li>
+          </ul>
+        </article>
+
         <article class="release" id="v0-43-14">
           <h2 class="release-head">
             <span class="release-version">0.43.14<small class="release-build">build 339</small></span>
@@ -243,7 +288,7 @@ const base = import.meta.env.BASE_URL;
           <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
             全部版本 <span aria-hidden="true">↗</span>
           </a>
-          <a class="btn btn-secondary" href={withBase('/download/', base)}>下载 0.43.14</a>
+          <a class="btn btn-secondary" href={withBase('/download/', base)}>下载 0.43.15</a>
         </div>
       </div>
     </div>
