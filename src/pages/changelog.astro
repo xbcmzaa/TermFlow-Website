@@ -16,6 +16,78 @@ const base = import.meta.env.BASE_URL;
   <section class="section section--tight section--flush">
     <div class="container">
       <div class="prose releases">
+        <article class="release" id="v0-43-14">
+          <h2 class="release-head">
+            <span class="release-version">0.43.14<small class="release-build">build 339</small></span>
+            <time class="release-date" datetime="2026-12-15">2026-12-15</time>
+          </h2>
+
+          <h3>🚀 新功能</h3>
+          <ul>
+            <li>
+              文件与 SFTP 全面重做：双栏窗口改为左右镜像的本机 / 远端浏览器，工具栏按宽度自适应，
+              路径栏支持常用位置下拉、手动输入与中间截断，文件列表按宽度收起「修改日期 / 类型 / 大小」；
+              传输列表改为卡片式，支持全部开始 / 暂停 / 取消 / 清除完成。
+            </li>
+            <li>
+              文件面板新增图标视图、树形视图与语法高亮预览（29 种语言）；远端搜索按广度优先遍历，
+              逐层给出扫描量并支持随时取消。
+            </li>
+            <li>
+              传输任务显示预计剩余时间与错误归因短标签：失败原因直接写成「权限不足 / 路径不存在 /
+              磁盘已满 / 网络中断」等中文短语，原始报错保留在悬浮提示里。
+            </li>
+            <li>
+              会话可显式指定目标系统（自动 / macOS / Windows / Linux / Unix / 网络设备）：
+              标签、侧边列表与 VNC 工具栏统一显示对应系统图标，VNC 桌面动作集合也按系统过滤。
+            </li>
+            <li>
+              VNC 工具栏整体上移到画面顶部并参照 RDP 布局：状态点、连接阶段、目标系统、主机、
+              远端分辨率在左，桌面动作、系统键、刷新、截图、文件传输、独立窗口在右，窄窗口自动收进溢出菜单。
+            </li>
+            <li>
+              VNC 支持截图（剪贴板 / PNG）、断线自动重连（2s / 4s / 8s 退避，可取消）、
+              运行时切换画质与刷新画面，并补齐 Super / Alt+F4 / PrintScreen / ⌘Space / Ctrl+Alt+F3–F7 等特殊键。
+            </li>
+          </ul>
+
+          <h3>⚡ 性能</h3>
+          <ul>
+            <li>
+              VNC（RFB / ZRLE）解码链路按帧重新流水化：整块矩形只锁一次 IOSurface，解码缓冲按
+              宽 × 高 × 4 预分配，读取块提升到 1 MB 并始终保持读取在途；收到 FramebufferUpdate 后
+              先发出下一帧请求再解码本帧，让服务端编码传输与本地解压并行。
+            </li>
+            <li>发送队列轮询 10ms → 2ms，TCP 关闭 Nagle，减少每个往返叠加的固定延迟。</li>
+            <li>
+              新增轻量性能面板（会话信息 →「显示性能信息」）：帧率、更新间隔、等待网络、解码 CPU、
+              渲染提交、编码与推送状态，并区分峰值；RTT 与带宽因 RFB 没有统计通道，明确标注为不可测。
+            </li>
+            <li>所有优化都在保持远端分辨率不变的前提下进行，不以降低分辨率换取流畅度。</li>
+          </ul>
+
+          <h3>✨ 改进</h3>
+          <ul>
+            <li>
+              新建 / 编辑会话页面统一设计规范：尺寸常量集中管理，高级项统一为「图标标题 + 单行说明 + 表单」分组，
+              下拉控件统一为同一款菜单标签，编辑器宽度改为 560–680pt 自适应。
+            </li>
+            <li>SFTP 双栏「发送」按钮可用时改为品牌蓝实心，与不可用的中性灰形成明确对比。</li>
+            <li>SFTP 双栏窗口标题栏与内容融合，红绿灯直接悬浮在内容背景上，不再有独立灰色标题条。</li>
+            <li>
+              VNC 剪贴板修复：不再抢占被控端剪贴板，远端复制 / 粘贴恢复正常；
+              ⌘A / ⌘C / ⌘V / ⌘X / ⌘Z 始终转发给远端，不被本机菜单截获。
+            </li>
+            <li>VNC 认证按服务端要求提交「用户名 + 密码」，macOS ARD 登录不再因缺少用户名失败。</li>
+          </ul>
+
+          <h3>📦 发布</h3>
+          <ul>
+            <li>版本号 0.43.14，构建号 339；arm64 与 x86_64 安装包由同一提交构建。</li>
+            <li>本构建仍为 ad-hoc 签名、未公证，首次打开需在 Finder 中右键「打开」。</li>
+          </ul>
+        </article>
+
         <article class="release" id="v0-42-0">
           <h2 class="release-head">
             <span class="release-version">0.42.0<small class="release-build">build 306</small></span>
@@ -171,7 +243,7 @@ const base = import.meta.env.BASE_URL;
           <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
             全部版本 <span aria-hidden="true">↗</span>
           </a>
-          <a class="btn btn-secondary" href={withBase('/download/', base)}>下载 0.42.0</a>
+          <a class="btn btn-secondary" href={withBase('/download/', base)}>下载 0.43.14</a>
         </div>
       </div>
     </div>

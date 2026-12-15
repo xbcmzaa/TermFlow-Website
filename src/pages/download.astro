@@ -3,21 +3,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, withBase } from '../lib/site';
 const base = import.meta.env.BASE_URL;
 
-const version = '0.42.0';
-const build = '306';
-const released = '2026-12-13';
+const version = '0.43.14';
+const build = '339';
+const released = '2026-12-15';
 
 const arm64 = {
   label: 'Apple 芯片（M 系列）',
   dmgName: `TermFlow-${version}-macOS-arm64.dmg`,
-  dmgSize: '22.2 MB',
-  sha256: 'eb45894e7e41b95cb006e9132725a82cc52688557a394b06d8ce1e357e04f509',
+  dmgSize: '21.5 MB',
+  sha256: '1079cc1eb141a110f2533747c8a659b3440c438ddeac5daa77f9e648dee50055',
 };
 const intel = {
   label: 'Intel 芯片',
   dmgName: `TermFlow-${version}-macOS-x86_64.dmg`,
-  dmgSize: '24.0 MB',
-  sha256: 'e55d7a76303f53c755bcea47947c7ead60777e1bcf1091e24408842770255e5d',
+  dmgSize: '23.2 MB',
+  sha256: '38da53a24cab5ead1136dc428fdc329ef7519c4170f2dea4ff6986383c098743',
 };
 const urlFor = (name: string) => `${SITE.releases}/download/v${version}/${name}`;
 ---
