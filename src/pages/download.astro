@@ -85,6 +85,11 @@ const urlFor = (name: string) => `${SITE.releases}/download/v${version}/${name}`
         <a href={`${SITE.releases}/tag/v${version}`} target="_blank" rel="noopener noreferrer">v{version}</a>
       </p>
 
+      <p class="hint">
+        TermFlow 仅面向 macOS。如果你需要 Windows、Linux 或其他跨平台 SSH 客户端，欢迎使用
+        <a href={SITE.termx} target="_blank" rel="noopener noreferrer">TermX</a>。
+      </p>
+
       <details class="checksums">
         <summary>校验文件（SHA-256）</summary>
         <dl class="meta-list">

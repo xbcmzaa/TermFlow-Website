@@ -10,6 +10,7 @@ export const SITE = {
   license: 'https://github.com/xbcmzaa/TermFlow/blob/main/LICENSE',
   commercial: 'https://github.com/xbcmzaa/TermFlow/blob/main/COMMERCIAL-LICENSING.md',
   thirdParty: 'https://github.com/xbcmzaa/TermFlow/blob/main/THIRD_PARTY_NOTICES.md',
+  termx: 'https://termx.cn/',
 } as const;
 
 export const NAV = [
