@@ -16,6 +16,47 @@ const base = import.meta.env.BASE_URL;
   <section class="section section--tight section--flush">
     <div class="container">
       <div class="prose releases">
+        <article class="release" id="v0-43-16">
+          <h2 class="release-head">
+            <span class="release-version">0.43.16<small class="release-build">build 346</small></span>
+            <time class="release-date" datetime="2026-12-19">2026-12-19</time>
+          </h2>
+
+          <h3>🎨 界面</h3>
+          <ul>
+            <li>
+              青音液态玻璃 2.0：分段页签选中透镜、滑块圆钮与服务器列表连接按钮接入青音光学层与
+              弹簧手感，默认采用「自然融合」（soft 反光 + 常驻显现）；保留轻点一次、拖动折返、
+              松手回弹、取消、键盘与读屏。
+            </li>
+            <li>
+              分段页签支持横向拖动预览、最近页签吸附与无效松手回弹；滑块与连接按钮随按压和拖动
+              产生形变，按钮拖出后松手不触发点击。
+            </li>
+            <li>
+              新增光学参数分层与 soft / subtle / crystal 三档反光；按钮与滑块使用轻量玻璃，
+              分段页签沿用 Metal 折射层；macOS &lt; 26、降低透明度、提高对比度、减少动态效果
+              均保留降级路径。
+            </li>
+            <li>
+              设置页改为居中圆角弹层，主页面背景以轻度虚化 + 半透明玻璃压暗呈现；支持右上角关闭
+              按钮、点击空白处与 Esc 关闭，保留原独立窗口用于离屏快照与无主窗口回退，关闭弹层后
+              主页面立即恢复，无残留虚化。
+            </li>
+          </ul>
+
+          <h3>🧪 测试</h3>
+          <ul>
+            <li>新增青音光学与手势测试 20 项；设置窗口与相关快照回归 7 项通过。</li>
+          </ul>
+
+          <h3>📦 发布</h3>
+          <ul>
+            <li>版本号 0.43.16，构建号 346；arm64 与 x86_64 安装包由同一提交构建。</li>
+            <li>本构建仍为 ad-hoc 签名、未公证，首次打开需在 Finder 中右键「打开」。</li>
+          </ul>
+        </article>
+
         <article class="release" id="v0-43-15">
           <h2 class="release-head">
             <span class="release-version">0.43.15<small class="release-build">build 341</small></span>
@@ -288,7 +329,7 @@ const base = import.meta.env.BASE_URL;
           <a class="btn btn-secondary" href={SITE.releases} target="_blank" rel="noopener noreferrer">
             全部版本 <span aria-hidden="true">↗</span>
           </a>
-          <a class="btn btn-secondary" href={withBase('/download/', base)}>下载 0.43.15</a>
+          <a class="btn btn-secondary" href={withBase('/download/', base)}>下载 0.43.16</a>
         </div>
       </div>
     </div>
